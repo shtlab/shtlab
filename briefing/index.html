@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shtlab · Briefing do seu site</title>
+<meta name="claude:search" content="Formulário de briefing para clientes que querem um site. O cliente preenche dados do negócio, contato, serviços, estilo, cores, material, pacote e domínio, e envia as respostas por WhatsApp. Visual escuro com verde-limão e logo em fonte gótica.">
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unifrakturcook@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+  :root{
+    --black:#0A0A0C; --panel:#141417; --line:#2a2a30; --white:#fff;
+    --muted:#9a9aa3; --lime:#A3E635; --lime-dim:rgba(163,230,53,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--black);color:var(--white);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,rgba(10,10,12,.55),var(--black) 70%);z-index:-1}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .mark{position:relative;width:52px;height:52px;display:grid;place-items:center;font-size:28px}
+  .mark i{position:absolute;width:12px;height:12px;border-color:var(--lime);border-style:solid}
+  .mark i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}
+  .mark i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
+  .mark i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}
+  .mark i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
+  .logo{font-family:'UnifrakturCook',serif;font-size:44px;line-height:1}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  h1{font-size:30px;font-weight:600;margin:28px 0 8px}
+  .intro{color:var(--muted);margin-bottom:28px}
+  .progress{position:sticky;top:0;z-index:5;background:var(--black);padding:10px 0;margin-bottom:20px}
+  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+  .progress small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px;position:relative}
+  section::before,section::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--lime);border-style:solid}
+  section::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:14px}
+  section::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:14px}
+  .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--lime)}
+  h2{font-size:20px;font-weight:600;margin:2px 0 4px}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+  label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+  label .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=tel],input[type=url],select,textarea{width:100%;background:var(--black);border:1px solid var(--line);
+    color:var(--white);border-radius:10px;padding:12px 14px;font:inherit;font-size:15px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip input{display:none}
+  .chip span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;
+    background:var(--black);transition:.15s;user-select:none}
+  .chip input:checked+span{border-color:var(--lime);background:var(--lime-dim);color:var(--lime)}
+  .colors{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+  .color{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+  .color input{width:56px;height:56px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;padding:3px}
+  .colors.off{opacity:.3;pointer-events:none}
+  .check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer}
+  .check input{accent-color:var(--lime);width:18px;height:18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .card input{display:none}
+  .card div{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;height:100%;background:var(--black);transition:.15s}
+  .card b{display:block;font-size:15px}
+  .card small{color:var(--muted);font-size:13px}
+  .card input:checked+div{border-color:var(--lime);background:var(--lime-dim)}
+  .send{width:100%;margin-top:10px;padding:18px;border:none;border-radius:12px;background:var(--lime);color:var(--black);
+    font:600 17px 'Space Grotesk',sans-serif;cursor:pointer;transition:.15s}
+  .send:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .ghost{width:100%;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);
+    font:inherit;cursor:pointer}
+  .err{color:#ff7a7a;font-size:13px;margin-top:6px;display:none}
+  .invalid{border-color:#ff7a7a!important}
+  footer{text-align:center;margin-top:30px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--lime);color:var(--black);
+    padding:12px 20px;border-radius:10px;font-weight:600;transition:.3s;opacity:0}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">shtlab</div>
+      <div class="tag">// sites e experimentos digitais</div>
+    </div>
+  </header>
+
+  <h1>Vamos montar o seu site</h1>
+  <p class="intro">Leva uns 5 minutos. Quanto mais você contar, mais o site fica com a sua cara. No final, as respostas vão direto pro nosso WhatsApp.</p>
+
+  <div class="progress"><div class="bar"><span id="bar"></span></div><small id="ptext">0% preenchido</small></div>
+
+  <form id="f" novalidate>
+    <section>
+      <div class="num">01</div><h2>Seu negócio</h2>
+      <p class="hint">O básico pra gente entender quem você é.</p>
+      <label>Nome do negócio</label>
+      <input type="text" name="Nome do negócio" required>
+      <div class="err">Preenche o nome do negócio.</div>
+      <label>Ramo</label>
+      <select name="Ramo" required>
+        <option value="">Escolha uma opção</option>
+        <option>Saúde e bem-estar</option><option>Beleza e estética</option><option>Barbearia</option>
+        <option>Restaurante, bar ou lanchonete</option><option>Loja ou comércio</option><option>Serviços profissionais</option>
+        <option>Educação ou cursos</option><option>Esporte e fitness</option><option>Outro</option>
+      </select>
+      <div class="err">Escolhe o ramo.</div>
+      <label>Cidade</label>
+      <input type="text" name="Cidade" required>
+      <div class="err">Diz a cidade.</div>
+      <label>O que você faz, em poucas palavras</label>
+      <textarea name="Descrição" placeholder="Ex: Barbearia de bairro, corte clássico e degradê, atendimento sem pressa." required></textarea>
+      <div class="err">Conta um pouquinho do que você faz.</div>
+      <label>Quem é o seu cliente ideal? <span class="opt">(opcional)</span></label>
+      <input type="text" name="Público" placeholder="Ex: homens de 20 a 40 anos, moradores da região">
+    </section>
+
+    <section>
+      <div class="num">02</div><h2>Contato</h2>
+      <p class="hint">O que vai aparecer no site pro cliente te achar.</p>
+      <label>Seu nome</label>
+      <input type="text" name="Responsável" required>
+      <div class="err">Diz seu nome.</div>
+      <label>WhatsApp do negócio</label>
+      <input type="tel" name="WhatsApp" placeholder="(81) 9 0000-0000" required>
+      <div class="err">Coloca o WhatsApp.</div>
+      <label>Instagram <span class="opt">(opcional)</span></label>
+      <input type="text" name="Instagram" placeholder="@seunegocio">
+      <label>Endereço <span class="opt">(opcional)</span></label>
+      <input type="text" name="Endereço">
+      <label>Horário de funcionamento <span class="opt">(opcional)</span></label>
+      <input type="text" name="Horário" placeholder="Ex: seg a sex 9h às 19h, sáb 9h às 14h">
+    </section>
+
+    <section>
+      <div class="num">03</div><h2>Serviços ou produtos</h2>
+      <p class="hint">Um por linha. Se quiser, coloca o preço do lado.</p>
+      <label>O que você oferece</label>
+      <textarea name="Serviços" placeholder="Corte — R$ 35&#10;Barba — R$ 25&#10;Corte + barba — R$ 50" required></textarea>
+      <div class="err">Lista pelo menos um serviço ou produto.</div>
+      <label>Quer mostrar os preços no site?</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="Mostrar preços" value="Sim"><span>Sim</span></label>
+        <label class="chip"><input type="radio" name="Mostrar preços" value="Não"><span>Não</span></label>
+        <label class="chip"><input type="radio" name="Mostrar preços" value="Alguns"><span>Só alguns</span></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">04</div><h2>O estilo do seu site</h2>
+      <p class="hint">Aqui é onde o site ganha personalidade. Marca até 3 palavras que combinam com o seu negócio.</p>
+      <label>Personalidade</label>
+      <div class="chips" id="vibe">
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Moderno"><span>Moderno</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Clássico"><span>Clássico</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Divertido"><span>Divertido</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Luxuoso"><span>Luxuoso</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Minimalista"><span>Minimalista</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Ousado"><span>Ousado</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Acolhedor"><span>Acolhedor</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Rústico"><span>Rústico</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Natural"><span>Natural</span></label>
+        <label class="chip"><input type="checkbox" name="Personalidade" value="Esportivo"><span>Esportivo</span></label>
+      </div>
+      <label>Fundo do site</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="Fundo" value="Claro"><span>Claro</span></label>
+        <label class="chip"><input type="radio" name="Fundo" value="Escuro"><span>Escuro</span></label>
+        <label class="chip"><input type="radio" name="Fundo" value="Tanto faz"><span>Tanto faz</span></label>
+      </div>
+      <label>Cores da sua marca</label>
+      <div class="colors" id="colors">
+        <div class="color"><input type="color" id="c1" value="#1a1a1a"><span>principal</span></div>
+        <div class="color"><input type="color" id="c2" value="#c9a227"><span>destaque</span></div>
+        <div class="color"><input type="color" id="c3" value="#f5f5f5"><span>apoio</span></div>
+      </div>
+      <label class="check"><input type="checkbox" id="nocolor"> Não tenho cores definidas, podem escolher pra mim</label>
+      <label>Sites ou perfis que você acha bonitos <span class="opt">(opcional)</span></label>
+      <textarea name="Referências" placeholder="Cola links de sites ou @ de Instagram que você curte"></textarea>
+      <label>O que você NÃO quer no site? <span class="opt">(opcional)</span></label>
+      <input type="text" name="Evitar" placeholder="Ex: nada de rosa, nada muito infantil">
+    </section>
+
+    <section>
+      <div class="num">05</div><h2>Material</h2>
+      <p class="hint">Depois de enviar, você manda logo e fotos direto no WhatsApp.</p>
+      <label>Tem logo?</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="Logo" value="Sim, em boa qualidade"><span>Sim, em boa qualidade</span></label>
+        <label class="chip"><input type="radio" name="Logo" value="Sim, mas só print ou foto"><span>Só print ou foto</span></label>
+        <label class="chip"><input type="radio" name="Logo" value="Não tenho"><span>Não tenho</span></label>
+      </div>
+      <label>Fotos</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="Fotos" value="Tenho fotos profissionais"><span>Tenho profissionais</span></label>
+        <label class="chip"><input type="radio" name="Fotos" value="Tenho fotos de celular"><span>Tenho de celular</span></label>
+        <label class="chip"><input type="radio" name="Fotos" value="Não tenho, preciso de ajuda"><span>Não tenho</span></label>
+      </div>
+      <label>Textos do site</label>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="Textos" value="Eu escrevo"><span>Eu escrevo</span></label>
+        <label class="chip"><input type="radio" name="Textos" value="Vocês escrevem"><span>Vocês escrevem</span></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">06</div><h2>Pacote e endereço</h2>
+      <p class="hint">Se estiver em dúvida, a gente te ajuda a escolher.</p>
+      <label>Pacote</label>
+      <div class="cards">
+        <label class="card"><input type="radio" name="Pacote" value="Vitrine"><div><b>Vitrine</b><small>Uma página com tudo: apresentação, serviços, fotos, mapa e WhatsApp.</small></div></label>
+        <label class="card"><input type="radio" name="Pacote" value="Completo"><div><b>Completo</b><small>Até 5 páginas, galeria, formulário e mais espaço pra contar sua história.</small></div></label>
+        <label class="card"><input type="radio" name="Pacote" value="Ainda não sei"><div><b>Ainda não sei</b><small>Me ajudem a escolher.</small></div></label>
+      </div>
+      <label>Endereço do site</label>
+      <div class="cards">
+        <label class="card"><input type="radio" name="Domínio" value="Já tenho domínio"><div><b>Já tenho domínio</b><small>Ex: seunegocio.com.br</small></div></label>
+        <label class="card"><input type="radio" name="Domínio" value="Quero domínio próprio"><div><b>Quero um próprio</b><small>A gente registra e configura no seu nome.</small></div></label>
+        <label class="card"><input type="radio" name="Domínio" value="Endereço da shtlab"><div><b>Endereço da shtlab</b><small>shtlab.com.br/seunegocio, sem custo extra.</small></div></label>
+      </div>
+      <label>Qual domínio você tem ou quer? <span class="opt">(opcional)</span></label>
+      <input type="text" name="Nome do domínio" placeholder="seunegocio.com.br">
+      <label>Prazo ideal <span class="opt">(opcional)</span></label>
+      <input type="text" name="Prazo" placeholder="Ex: até o fim do mês">
+      <label>Mais alguma coisa? <span class="opt">(opcional)</span></label>
+      <textarea name="Observações"></textarea>
+    </section>
+
+    <button type="submit" class="send">Enviar pelo WhatsApp</button>
+    <a id="go" class="send" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">Abrir WhatsApp com as respostas</a>
+    <button type="button" class="ghost" id="copy">Copiar respostas</button>
+  </form>
+
+  <footer>shtlab.com.br</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ====== NÚMERO DO WHATSAPP (55 + DDD + número, só dígitos) ======
+  const WHATSAPP = "558194465372";
+
+  const f = document.getElementById('f');
+  const nocolor = document.getElementById('nocolor');
+  const colors = document.getElementById('colors');
+  nocolor.addEventListener('change', () => colors.classList.toggle('off', nocolor.checked));
+
+  // até 3 personalidades
+  document.querySelectorAll('#vibe input').forEach(cb => cb.addEventListener('change', () => {
+    const on = document.querySelectorAll('#vibe input:checked');
+    if (on.length > 3) { cb.checked = false; toast('Escolhe no máximo 3'); }
+  }));
+
+  // progresso
+  const tracked = [...f.querySelectorAll('input[type=text],input[type=tel],select,textarea')];
+  const groups = ['Mostrar preços','Personalidade','Fundo','Logo','Fotos','Textos','Pacote','Domínio'];
+  function progress(){
+    let done = tracked.filter(e => e.value.trim()).length;
+    done += groups.filter(g => f.querySelector(`[name="${g}"]:checked`)).length;
+    const p = Math.round(done / (tracked.length + groups.length) * 100);
+    document.getElementById('bar').style.width = p + '%';
+    document.getElementById('ptext').textContent = p + '% preenchido';
+  }
+  f.addEventListener('input', progress); f.addEventListener('change', progress);
+
+  function collect(){
+    const lines = ['*Briefing de site · shtlab*', ''];
+    const seen = new Set();
+    f.querySelectorAll('[name]').forEach(el => {
+      const n = el.name; if (seen.has(n)) return;
+      let v;
+      if (el.type === 'radio') v = (f.querySelector(`[name="${n}"]:checked`) || {}).value;
+      else if (el.type === 'checkbox') v = [...f.querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value).join(', ');
+      else v = el.value.trim();
+      seen.add(n);
+      if (v) lines.push(`*${n}:* ${v}`);
+      if (n === 'Fundo') lines.push(`*Cores:* ${nocolor.checked ? 'Podem escolher' : ['c1','c2','c3'].map(id => document.getElementById(id).value).join(' / ')}`);
+    });
+    return lines.join('\n');
+  }
+
+  function validate(){
+    let ok = true, first = null;
+    f.querySelectorAll('[required]').forEach(el => {
+      const bad = !el.value.trim();
+      el.classList.toggle('invalid', bad);
+      const msg = el.nextElementSibling;
+      if (msg && msg.classList.contains('err')) msg.style.display = bad ? 'block' : 'none';
+      if (bad && !first) first = el;
+      if (bad) ok = false;
+    });
+    if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    return ok;
+  }
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) return;
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(collect())}`;
+    const go = document.getElementById('go');
+    go.href = url; go.style.display = 'block';
+    let w = null; try { w = window.open(url, '_blank'); } catch {}
+    if (!w) { go.scrollIntoView({behavior:'smooth', block:'center'}); toast('Toca em "Abrir WhatsApp"'); }
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(collect()); toast('Respostas copiadas'); }
+    catch { toast('Não deu pra copiar'); }
+  });
+
+  function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }
+</script>
+</body>
+</html>

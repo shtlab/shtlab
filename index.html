@@ -1,0 +1,531 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>shtlab · Soluções para os seus problemas</title>
+<meta name="description" content="Sites profissionais e vitrines rápidas para pequenos negócios. Aceitamos cartão em até 10x. Fale com a shtlab no WhatsApp.">
+<meta name="theme-color" content="#1B1C22">
+<link rel="canonical" href="https://www.shtlab.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="shtlab">
+<meta property="og:url" content="https://www.shtlab.com.br/">
+<meta property="og:title" content="shtlab · Soluções para os seus problemas">
+<meta property="og:description" content="Sites profissionais e vitrines rápidas para pequenos negócios. Aceitamos cartão em até 10x. Fale com a shtlab no WhatsApp.">
+<meta property="og:image" content="https://www.shtlab.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-top:#2A2B33;--bg-mid:#1B1C22;--bg-bot:#111216;
+  --card:#17181E;--card-2:#1F2027;--card-3:#0F1013;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.15);
+  --ink:#FFFFFF;--muted:#A9ABB8;--soft:#D6D8E1;
+  --lime:#A3E635;--lime-hi:#BEF264;--lime-dim:rgba(163,230,53,.12);
+  --r:16px;--r-sm:10px;--wrap:1080px;--pad:20px;--sec:96px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--goth:'UnifrakturCook',serif;
+  --mx:50%;--my:20%;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg-bot)}
+body{color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden;min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+
+/* ---------- fundo: degradê cinza -> chumbo + grade fina ---------- */
+.bg{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 42%,var(--bg-bot) 100%)}
+.grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:32px 32px;background-position:center top;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%)}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(163,230,53,.08),transparent 70%)}
+.frame{position:fixed;inset:12px;pointer-events:none;z-index:30}
+.frame i{position:absolute;width:20px;height:20px;border:0 solid var(--lime);opacity:.7}
+.frame i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}.frame i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
+.frame i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}.frame i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--lime);z-index:60}
+
+/* ---------- nav ---------- */
+.nav-wrap{position:sticky;top:0;z-index:40;padding:14px var(--pad) 0}
+.nav{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(17,18,22,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;box-shadow:0 16px 40px -18px rgba(0,0,0,.7)}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.brand img{width:30px;height:30px}
+.brand span{font-family:var(--goth);font-size:24px;line-height:1}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;text-decoration:none;border-radius:var(--r-sm);cursor:pointer;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn-lime{background:var(--lime);color:#111216}
+.btn-lime:hover{background:var(--lime-hi)}
+.btn-line{background:rgba(255,255,255,.03);border-color:var(--line-2);color:var(--ink)}
+.btn-line:hover{border-color:var(--lime);color:var(--lime)}
+.btn-sm{font-size:12.5px;padding:9px 14px;min-height:38px}
+.btn-lg{font-size:15px;padding:14px 22px;min-height:52px}
+
+/* ---------- layout ---------- */
+main{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+section{padding-top:var(--sec)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.label{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.label b{color:var(--lime);font-weight:700}
+.title{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.rule{height:1px;background:var(--line-2);margin-bottom:28px;position:relative}
+.rule::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:3px;background:var(--lime)}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(88svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0 24px}
+.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,22px);perspective:900px}
+.lockup-in{display:flex;align-items:center;gap:clamp(10px,2.4vw,22px);will-change:transform;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.lockup .mark{width:clamp(78px,20vw,150px);height:auto;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.wordmark{font-family:var(--goth);font-weight:700;font-size:clamp(62px,17vw,136px);line-height:.9;letter-spacing:.005em;text-shadow:0 14px 34px rgba(0,0,0,.5)}
+.slogan{margin-top:20px;font-size:clamp(16px,3.8vw,20px);font-weight:500;color:var(--soft);max-width:420px;text-wrap:balance}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px;width:100%;max-width:440px}
+.hero-btns .btn{flex:1 1 190px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:11.5px;color:var(--soft);background:rgba(15,16,19,.6);border:1px solid var(--line);padding:6px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:7px}
+.tag::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--lime)}
+.scroll-hint{margin-top:40px;width:22px;height:34px;border:1.5px solid var(--line-2);border-radius:12px;position:relative}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--lime);animation:hint 1.8s ease-in-out infinite}
+
+/* ---------- cards base ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -28px rgba(0,0,0,.75)}
+
+/* ---------- cases ---------- */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;position:relative;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.case:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.45)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--card-3);border-bottom:1px solid var(--line)}
+.bar-l{display:flex;align-items:center;gap:5px;min-width:0}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);flex-shrink:0}
+.url{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--lime);background:var(--lime-dim);padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);animation:blink 2s infinite}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0E0F12}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.case:hover .thumb img{transform:scale(1.04)}
+.thumb::before,.thumb::after{content:"";position:absolute;width:22px;height:22px;border:0 solid var(--lime);opacity:0;transition:opacity .25s,transform .25s;z-index:2}
+.thumb::before{top:12px;left:12px;border-width:2px 0 0 2px;transform:translate(6px,6px)}
+.thumb::after{bottom:12px;right:12px;border-width:0 2px 2px 0;transform:translate(-6px,-6px)}
+.case:hover .thumb::before,.case:hover .thumb::after{opacity:1;transform:none}
+.fb{height:100%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.case-body{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.case-tag{display:block;font-family:var(--mono);font-size:11px;color:var(--lime);margin-bottom:2px}
+.case-name{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.arrow{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--lime);flex-shrink:0;transition:background .2s,color .2s,border-color .2s}
+.arrow svg{width:16px;height:16px}
+.case:hover .arrow{background:var(--lime);color:#111216;border-color:var(--lime)}
+
+/* ---------- fluxo com linha de circuito ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;padding-top:26px}
+.circuit{position:absolute;left:24px;right:24px;top:6px;height:2px;background:var(--line-2);overflow:hidden;border-radius:2px}
+.circuit::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--lime),transparent);animation:flow 3.2s linear infinite}
+.step{padding:22px 20px;position:relative}
+.node{position:absolute;top:-27px;left:22px;width:12px;height:12px;border-radius:50%;background:var(--bg-mid);border:2px solid var(--lime);box-shadow:0 0 0 4px rgba(163,230,53,.12)}
+.step-num{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--lime);letter-spacing:.04em}
+.step h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.step p{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* ---------- valores ---------- */
+.switch{display:inline-flex;gap:4px;background:var(--card-3);border:1px solid var(--line);padding:4px;border-radius:12px}
+.switch button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .18s,color .18s;min-height:38px}
+.switch button[aria-pressed="true"]{background:var(--lime);color:#111216}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;padding-top:12px}
+.plan{padding:24px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.plan:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.plan.pop{border:1.5px solid var(--lime);background:linear-gradient(180deg,rgba(163,230,53,.07),var(--card) 45%)}
+.plan.pop:hover{border-color:var(--lime-hi)}
+.badge{position:absolute;top:-12px;right:18px;background:var(--lime);color:#111216;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:7px}
+.plan-num{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--lime)}
+.plan h3{font-size:22px;font-weight:800;letter-spacing:-.025em;margin-top:6px}
+.plan-desc{font-size:14px;color:var(--muted);margin-top:6px;min-height:42px}
+.price{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.price-main{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;transition:opacity .15s}
+.price-main small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.price-alt{font-family:var(--mono);font-size:12px;color:var(--lime);margin-top:8px;transition:opacity .15s}
+.feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:14px;color:var(--soft)}
+.feats li{display:flex;gap:9px;align-items:flex-start}
+.feats svg{width:16px;height:16px;color:var(--lime);margin-top:3px;flex-shrink:0}
+.plan .btn{width:100%;font-size:14px;min-height:48px;padding:12px 16px}
+.plan:not(.pop) .btn{background:var(--card-2);border-color:var(--line-2);color:var(--ink)}
+.plan:not(.pop) .btn:hover{background:var(--lime);border-color:var(--lime);color:#111216}
+.terms-bar{margin-top:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.terms-bar strong{color:var(--ink)}
+.dots{display:none}
+
+/* ---------- briefing + faq ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.box{padding:24px 20px}
+.box .title,.faq-col .title{font-size:clamp(24px,4vw,30px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:700;color:var(--soft)}
+.field input,.field select{width:100%;min-height:48px;background:var(--card-3);border:1px solid var(--line-2);color:var(--ink);padding:11px 13px;border-radius:var(--r-sm);font-family:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;color-scheme:dark}
+.field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.15)}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--muted);cursor:pointer;line-height:1.45}
+.check input{accent-color:var(--lime);width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.link{background:none;border:0;color:var(--lime);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.form .btn{width:100%}
+.faq{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.faq-item{overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(163,230,53,.35)}
+.faq-q{width:100%;background:none;border:0;color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;min-height:56px}
+.plus{width:26px;height:26px;border-radius:7px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--lime);font-family:var(--mono);font-size:16px;flex-shrink:0;transition:transform .25s,background .2s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--lime-dim)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 18px 16px;font-size:14px;color:var(--muted);line-height:1.6}
+.faq-a strong{color:var(--ink)}
+
+/* ---------- extras / depoimentos / pendências ---------- */
+.sub{margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.extra{padding:18px}
+.extra .plan-num{display:block;margin-bottom:6px}
+.extra h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+.extra p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.legal{font-size:11.5px;color:var(--muted);font-family:var(--mono);flex-basis:100%;line-height:1.6}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(8,9,11,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#1A1B21;border:1px solid var(--line-2);border-radius:18px;max-width:560px;width:100%;max-height:86svh;display:flex;flex-direction:column;overflow:hidden;animation:pop .25s cubic-bezier(.16,1,.3,1)}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h3{font-size:16px;font-weight:800}
+.modal-x{width:40px;height:40px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.modal-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted);line-height:1.6;overscroll-behavior:contain}
+.clause{background:var(--card-3);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.clause strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.clause b{color:var(--lime)}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+
+/* ---------- footer ---------- */
+footer{max-width:var(--wrap);margin:var(--sec) auto 0;padding:22px var(--pad) 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+footer .brand img{width:22px;height:22px}
+footer .brand span{font-size:18px;color:var(--ink)}
+
+/* ---------- revelar no scroll ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes hint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes flow{0%{left:-30%}100%{left:100%}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px){
+  :root{--sec:80px}
+  .nav-links{display:none}
+  .split{grid-template-columns:1fr;row-gap:56px}
+}
+@media (max-width:720px){
+  :root{--sec:64px;--pad:16px}
+  .cases{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;padding-top:0;padding-left:28px;gap:12px}
+  .circuit{left:5px;right:auto;top:20px;bottom:20px;width:2px;height:auto}
+  .circuit::after{left:0;top:-30%;width:100%;height:30%;background:linear-gradient(180deg,transparent,var(--lime),transparent);animation-name:flowv}
+  .node{top:24px;left:-29px}
+  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:16px var(--pad) 8px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;scroll-padding:0 var(--pad)}
+  .plans::-webkit-scrollbar{display:none}
+  .plan{flex:0 0 84%;scroll-snap-align:center}
+  .plan:hover{transform:none}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .dots span{width:6px;height:6px;border-radius:3px;background:var(--line-2);transition:width .25s,background .25s}
+  .dots span.on{width:20px;background:var(--lime)}
+  .form{grid-template-columns:1fr}
+  .extras{grid-template-columns:1fr}
+  .hero{min-height:auto;padding:64px 0 8px}
+  .scroll-hint{display:none}
+  .sec-head{margin-bottom:22px}
+  .switch{width:100%}
+  .switch button{flex:1}
+}
+@media (max-width:420px){
+  .frame{inset:7px}.frame i{width:14px;height:14px}
+  .nav{padding:6px 6px 6px 10px}
+  .brand span{font-size:21px}
+  .nav-actions .btn-line{display:none}
+  .hero-btns .btn{flex-basis:100%}
+  .title{font-size:clamp(26px,8vw,32px)}
+}
+@keyframes flowv{0%{top:-30%}100%{top:100%}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="nav-wrap">
+  <header class="nav">
+    <a class="brand" href="#inicio" aria-label="shtlab, voltar ao início"><img src="img/mark.webp" alt="" width="30" height="30"><span>shtlab</span></a>
+    <nav class="nav-links" aria-label="Seções"><a href="#projetos">Projetos</a><a href="#valores">Valores</a><a href="#briefing">Briefing</a></nav>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-line btn-sm" data-open-terms>Termos</button>
+      <a class="btn btn-lime btn-sm" href="https://wa.me/558194465372?text=Oi!%20Vim%20pelo%20site%20da%20shtlab%20e%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="lockup rv" id="lockup">
+      <div class="lockup-in" id="lockupIn">
+        <img class="mark" src="img/mark.webp" alt="Mão de caveira fazendo joinha, símbolo da shtlab" width="320" height="320" fetchpriority="high">
+        <h1 class="wordmark">shtlab</h1>
+      </div>
+    </div>
+    <p class="slogan rv" style="--d:90ms">Soluções para os seus problemas.</p>
+    <p class="sub rv" style="--d:120ms">Sites, landing pages e vitrines que vendem pelo WhatsApp.</p>
+    <div class="hero-btns rv" style="--d:160ms">
+      <a class="btn btn-lime btn-lg" href="#valores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>Ver Modelos e Valores</a>
+      <a class="btn btn-line btn-lg" href="#projetos">Projetos no ar</a>
+    </div>
+    <div class="tags rv" style="--d:230ms"><span class="tag">100% Mobile-First</span><span class="tag">Sem mensalidade</span><span class="tag">Cartão até 10x</span></div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <section id="projetos">
+    <div class="sec-head rv"><div><span class="label"><b>01</b> / Portfólio</span><h2 class="title">Projetos no ar</h2></div></div>
+    <div class="rule rv"></div>
+    <div class="cases">
+      <a class="case card rv" href="https://www.jacksendew.com.br/" target="_blank" rel="noopener noreferrer">
+        <div class="bar"><div class="bar-l"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">jacksendew.com.br</span></div><span class="live">ONLINE</span></div>
+        <div class="thumb"><img src="img/case-jacks.webp" alt="Site Jacks Endew Personal" width="1200" height="588" loading="lazy" decoding="async"></div>
+        <div class="case-body"><div><span class="case-tag">LANDING PAGE</span><div class="case-name">Jacks Endew Personal</div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="case card rv" style="--d:90ms" href="https://shitbotcoral.com.br/loja/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="bar"><div class="bar-l"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">shitbotcoral.com.br/loja</span></div><span class="live">ONLINE</span></div>
+        <div class="thumb"><img src="img/case-npstore.webp" alt="Vitrine NP Store" width="1200" height="681" loading="lazy" decoding="async"></div>
+        <div class="case-body"><div><span class="case-tag">SITE + VITRINE</span><div class="case-name">NP Store</div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="processo">
+    <div class="sec-head rv"><div><span class="label"><b>02</b> / Fluxo</span><h2 class="title">Como funciona</h2></div></div>
+    <div class="rule rv"></div>
+    <div class="steps">
+      <span class="circuit" aria-hidden="true"></span>
+      <div class="step card rv"><span class="node" aria-hidden="true"></span><span class="step-num">01 / BRIEFING</span><h3>Material no Zap</h3><p>Envie logo, fotos e serviços em 5 minutos.</p></div>
+      <div class="step card rv" style="--d:90ms"><span class="node" aria-hidden="true"></span><span class="step-num">02 / REVISÃO</span><h3>Criação + 2 Ajustes</h3><p>Link de teste pra aprovar com 2 rodadas inclusas.</p></div>
+      <div class="step card rv" style="--d:180ms"><span class="node" aria-hidden="true"></span><span class="step-num">03 / NO AR</span><h3>Sem mensalidade</h3><p>Publicado rápido e pronto pra fechar clientes.</p></div>
+    </div>
+  </section>
+
+  <section id="valores">
+    <div class="sec-head rv">
+      <div><span class="label"><b>03</b> / Investimento</span><h2 class="title">Modelos &amp; Valores</h2></div>
+      <div class="switch" role="group" aria-label="Forma de pagamento"><button type="button" data-mode="pix" aria-pressed="true">PIX à vista</button><button type="button" data-mode="card" aria-pressed="false">Cartão até 10x</button></div>
+    </div>
+    <div class="rule rv"></div>
+    <div class="plans" id="plans">
+      <article class="plan card rv">
+        <div>
+          <span class="plan-num">01 · ENTRADA</span><h3>Bio Link Pro</h3><p class="plan-desc">Página única rápida para Instagram e agendamentos.</p>
+          <div class="price" data-pix="R$ 247|no PIX|ou 10x de R$ 29,70 no cartão (total R$ 297)" data-card="10x de R$ 29,70|total R$ 297|ou R$ 247 à vista no PIX"><div class="price-main"><span>R$ 247</span><small>no PIX</small></div><div class="price-alt">ou 10x de R$ 29,70 no cartão (total R$ 297)</div></div>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Prioridade mobile</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Botões diretos pro WhatsApp</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Entrega em 1 a 2 dias úteis</span></li>
+          </ul>
+        </div>
+        <a class="btn" href="https://wa.me/558194465372?text=Oi!%20Tenho%20interesse%20no%20modelo%20*01%20Bio%20Link%20Pro*%20(R%24%20247%20no%20PIX%20ou%2010x%20no%20cart%C3%A3o)." target="_blank" rel="noopener noreferrer">Escolher Bio Link</a>
+      </article>
+      <article class="plan card pop rv" style="--d:90ms">
+        <span class="badge">Mais Escolhido</span>
+        <div>
+          <span class="plan-num">02 · CONVERSÃO</span><h3>Landing Page Pro</h3><p class="plan-desc">Site completo de vendas para serviços e negócios locais.</p>
+          <div class="price" data-pix="R$ 417|no PIX|ou 10x de R$ 49,70 no cartão (total R$ 497)" data-card="10x de R$ 49,70|total R$ 497|ou R$ 417 à vista no PIX"><div class="price-main"><span>R$ 417</span><small>no PIX</small></div><div class="price-alt">ou 10x de R$ 49,70 no cartão (total R$ 497)</div></div>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Seções estratégicas + preços</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Prova social, FAQ e briefing</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Entrega em 3 a 5 dias úteis</span></li>
+          </ul>
+        </div>
+        <a class="btn btn-lime" href="https://wa.me/558194465372?text=Oi!%20Tenho%20interesse%20no%20modelo%20*02%20Landing%20Page%20Pro*%20(R%24%20417%20no%20PIX%20ou%2010x%20no%20cart%C3%A3o)." target="_blank" rel="noopener noreferrer">Escolher Landing Page</a>
+      </article>
+      <article class="plan card rv" style="--d:180ms">
+        <div>
+          <span class="plan-num">03 · CATÁLOGO</span><h3>Site + Vitrine</h3><p class="plan-desc">Vitrine visual de produtos com pedido direto no WhatsApp.</p>
+          <div class="price" data-pix="R$ 697|no PIX|ou 10x de R$ 83,70 no cartão (total R$ 837)" data-card="10x de R$ 83,70|total R$ 837|ou R$ 697 à vista no PIX"><div class="price-main"><span>R$ 697</span><small>no PIX</small></div><div class="price-alt">ou 10x de R$ 83,70 no cartão (total R$ 837)</div></div>
+          <ul class="feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Até 15 itens cadastrados inclusos</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Pedido pronto direto no Zap</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Entrega em 5 a 7 dias úteis</span></li>
+          </ul>
+        </div>
+        <a class="btn" href="https://wa.me/558194465372?text=Oi!%20Tenho%20interesse%20no%20modelo%20*03%20Site%20%2B%20Vitrine*%20(R%24%20697%20no%20PIX%20ou%2010x%20no%20cart%C3%A3o)." target="_blank" rel="noopener noreferrer">Escolher Vitrine</a>
+      </article>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="terms-bar card rv"><span><strong>Hospedagem sem mensalidade inclusa.</strong> Domínio .com.br opcional: <strong>+ R$ 100</strong> (1º ano + DNS/SSL).</span><button type="button" class="btn btn-line btn-sm" data-open-terms>Termos de Serviço</button></div>
+    <div class="extras">
+      <div class="extra card rv"><span class="plan-num">+ EXTRA</span><h3>Imagens e textos com IA</h3><p>Sem fotos ou textos? Criamos thumbs, cards e imagens com IA e escrevemos os textos com você. Orçado à parte.</p></div>
+      <div class="extra card rv" style="--d:90ms"><span class="plan-num">+ EXTRA</span><h3>Manutenção mensal</h3><p>R$ 49/mês com até 3 alterações simples por mês. Opcional, cancela quando quiser.</p></div>
+      <div class="extra card rv" style="--d:180ms"><span class="plan-num">+ EXTRA</span><h3>Itens extras na Vitrine</h3><p>Acima dos 15 itens inclusos: R$ 10 por item cadastrado.</p></div>
+    </div>
+  </section>
+
+  <section id="briefing" class="split">
+    <div class="box card rv">
+      <span class="label"><b>04</b> / Comece Agora</span><h2 class="title">Pré-Briefing Rápido</h2>
+      <form class="form" id="briefForm" novalidate>
+        <div class="field"><label for="bNome">Seu Nome</label><input type="text" id="bNome" placeholder="Ex: Maria" required maxlength="60" autocomplete="name"></div>
+        <div class="field"><label for="bNegocio">Negócio / Instagram</label><input type="text" id="bNegocio" placeholder="Ex: @minhaloja" required maxlength="80" autocomplete="organization"></div>
+        <div class="field"><label for="bPlano">Modelo de Site</label><select id="bPlano"><option value="02 Landing Page Pro (R$ 417 PIX / 10x R$ 49,70)">02 · Landing Page Pro (R$ 417)</option><option value="01 Bio Link Pro (R$ 247 PIX / 10x R$ 29,70)">01 · Bio Link Pro (R$ 247)</option><option value="03 Site + Vitrine (R$ 697 PIX / 10x R$ 83,70)">03 · Site + Vitrine (R$ 697)</option></select></div>
+        <div class="field"><label for="bDominio">Domínio .com.br</label><select id="bDominio"><option value="Endereco gratis shtlab.com.br/seunegocio">Endereço grátis (shtlab.com.br/seunegocio)</option><option value="Quero registrar .com.br (+ R$ 100)">Registrar .com.br (+ R$ 100)</option><option value="Ja tenho dominio proprio">Já tenho domínio</option></select></div>
+        <div class="field full"><label class="check"><input type="checkbox" id="bAgree" required><span>Concordo com os <button type="button" class="link" data-open-terms>Termos de Serviço &amp; Alterações</button></span></label></div>
+        <div class="field full"><button type="submit" class="btn btn-lime btn-lg">Enviar no WhatsApp ↗</button></div>
+      </form>
+    </div>
+    <div class="faq-col rv" style="--d:90ms">
+      <span class="label"><b>05</b> / Dúvidas</span><h2 class="title">Perguntas Rápidas</h2>
+      <div class="faq">
+        <div class="faq-item card open"><button type="button" class="faq-q" aria-expanded="true" aria-controls="fa1"><span>Preciso pagar mensalidade?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa1"><div><p>Não. A hospedagem estática rápida não tem mensalidade. Domínio próprio (.com.br) é opcional por + R$ 100 no 1º ano (registro + DNS/SSL) e depois apenas renovação anual no Registro.br (~R$ 40/ano).</p></div></div></div>
+        <div class="faq-item card"><button type="button" class="faq-q" aria-expanded="false" aria-controls="fa2"><span>Como funcionam as alterações?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa2"><div><p>Você tem <strong>2 rodadas de ajustes inclusas</strong> antes da publicação final. Depois que o site estiver no ar, cada pedido de alteração simples (até 3 ajustes pontuais de texto, preço, foto ou link) tem taxa fixa de <strong>R$ 50</strong>. Erro técnico nos primeiros 30 dias a gente corrige sem custo.</p></div></div></div>
+        <div class="faq-item card"><button type="button" class="faq-q" aria-expanded="false" aria-controls="fa3"><span>Qual a forma de pagamento?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa3"><div><p>Cartão em até 10x via link seguro (o total parcelado aparece em cada plano), ou PIX com desconto (100% no Bio Link; 50% de entrada + 50% na aprovação nos planos Landing Page e Vitrine).</p></div></div></div>
+        <div class="faq-item card"><button type="button" class="faq-q" aria-expanded="false" aria-controls="fa4"><span>Quando começa o prazo de entrega?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa4"><div><p>Após confirmação do pagamento e envio completo do material básico. <button type="button" class="link" data-open-terms>Ver todas as regras.</button></p></div></div></div>
+        <div class="faq-item card"><button type="button" class="faq-q" aria-expanded="false" aria-controls="fa5"><span>Não tenho fotos nem textos. E agora?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa5"><div><p>Sem problema. A gente cria imagens, thumbs e cards com IA e escreve os textos com você. É orçado à parte e você aprova tudo antes de ir pro ar.</p></div></div></div>
+        <div class="faq-item card"><button type="button" class="faq-q" aria-expanded="false" aria-controls="fa6"><span>Posso desistir depois de contratar?</span><span class="plus" aria-hidden="true">+</span></button><div class="faq-a" id="fa6"><div><p>Pode. Em até <strong>7 dias</strong> da contratação você recebe 100% de volta. Depois disso, com a produção iniciada, fica retido só o valor do trabalho já feito. <button type="button" class="link" data-open-terms>Ver os termos.</button></p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rv"><a class="brand" href="#inicio" aria-label="shtlab, voltar ao início"><img src="img/mark.webp" alt="" width="22" height="22" loading="lazy"><span>shtlab.com.br</span></a><span>Sites e experimentos digitais • Recife, PE</span><span class="legal">SHITBOT LTDA · CNPJ 54.094.814/0001-61 · WhatsApp (81) 9446-5372</span></footer>
+
+<div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
+  <div class="modal-card" tabindex="-1">
+    <div class="modal-head"><h3 id="termsTitle">Termos de Serviço • shtlab</h3><button type="button" class="modal-x" id="closeTerms" aria-label="Fechar termos">×</button></div>
+    <div class="modal-body">
+      <p>A shtlab é uma marca da <b>SHITBOT LTDA</b>, CNPJ 54.094.814/0001-61, Recife/PE. Contato: WhatsApp (81) 9446-5372.</p>
+      <div class="clause"><strong>1. Início e Pagamento</strong>A produção inicia após confirmação do pagamento (100% no cartão em até 10x ou no Bio Link PIX; <b>50% de entrada + 50% na aprovação final</b> antes da publicação nos planos Landing Page e Site + Vitrine no PIX). No cartão, o valor parcelado já inclui as taxas do parcelamento e o total aparece em cada plano.</div>
+      <div class="clause"><strong>2. Prazos e Envio de Material</strong>Os prazos (1–2, 3–5 ou 5–7 dias úteis) contam a partir do envio completo dos materiais pelo cliente. Caso o envio leve mais de <b>20 dias</b>, o projeto entra em pausa e retorna conforme disponibilidade da agenda.</div>
+      <div class="clause"><strong>3. Rodadas de Revisão</strong>Estão inclusas <b>2 rodadas de revisão</b> antes de colocar o site no ar. Cada rodada é <b>uma lista única de ajustes enviada de uma vez</b>, dentro do escopo do modelo contratado.</div>
+      <div class="clause"><strong>4. Alterações Pós-Publicação</strong>Após a publicação oficial, cada solicitação de alteração simples de conteúdo (até 3 ajustes pontuais de texto, preço, foto ou link) tem valor fixo de <b>R$ 50</b>. Novas seções ou mudanças estruturais são orçadas à parte.</div>
+      <div class="clause"><strong>5. Garantia de 30 Dias</strong>Durante <b>30 dias</b> após a publicação, qualquer erro técnico (link ou botão que não funciona, layout quebrado no celular) é corrigido sem custo. Mudanças de conteúdo não entram na garantia.</div>
+      <div class="clause"><strong>6. Escopo do Site + Vitrine</strong>Inclui o cadastro inicial de <b>até 15 produtos/serviços</b> com redirecionamento direto para o WhatsApp. Itens adicionais: <b>R$ 10 por item</b>. Não inclui gateway de pagamento integrado ou sistema complexo de estoque.</div>
+      <div class="clause"><strong>7. Fotos, Textos e Imagens com IA</strong>Se o cliente não tiver fotos ou textos, a shtlab pode criar imagens, thumbs e cards com inteligência artificial e redigir os textos (orçado à parte). Imagens feitas com IA são ilustrativas: <b>não substituem a foto real de produtos à venda</b>, e não usamos rosto de pessoas reais nem marcas de terceiros sem autorização. Tudo é aprovado pelo cliente antes da publicação.</div>
+      <div class="clause"><strong>8. Domínio e Hospedagem</strong>Hospedagem estática sem mensalidade inclusa. Sem domínio próprio, o site é publicado gratuitamente no endereço <b>shtlab.com.br/seunegocio</b>, hospedado pela shtlab. O registro opcional de domínio <b>.com.br (+ R$ 100)</b> é feito no CPF/CNPJ do cliente (1º ano + DNS/SSL inclusos; renovação anual seguinte a cargo do titular). A hospedagem gratuita usa plataforma de terceiros: se ela mudar as regras ou sair do ar, o cliente recebe os arquivos do site e pode publicá-lo em outro serviço.</div>
+      <div class="clause"><strong>9. Propriedade e Portfólio</strong>Após a quitação, os arquivos do site são do cliente. A shtlab pode exibir o projeto no portfólio, a menos que o cliente peça para não exibir.</div>
+      <div class="clause"><strong>10. Direito de Arrependimento</strong>Contratações feitas pelo site ou pelo WhatsApp podem ser canceladas em até <b>7 dias corridos</b> da contratação, com devolução integral do valor pago (art. 49 do Código de Defesa do Consumidor).</div>
+      <div class="clause"><strong>11. Cancelamento Após 7 Dias</strong>Depois desse prazo, com a produção já iniciada: no PIX, o <b>sinal de 50% não é reembolsável</b> por cobrir as horas técnicas já executadas; no cartão, é estornado o valor pago descontado o trabalho já executado, limitado a <b>50% do valor do modelo</b>.</div>
+      <div class="clause"><strong>12. Responsabilidade pelo Conteúdo</strong>Textos, marcas e imagens enviados pelo cliente são de responsabilidade do contratante.</div>
+      <div class="clause"><strong>13. Privacidade (LGPD)</strong>Os dados do pré-briefing vão direto para o WhatsApp da shtlab e são usados só para responder o orçamento e executar o projeto. Não vendemos nem compartilhamos seus dados. Para pedir a exclusão, é só chamar no WhatsApp.</div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-lime btn-sm" id="acceptTerms">Li e Concordo</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* barra de progresso */
+  var bar=document.getElementById('progress');
+  function onScroll(){var max=doc.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(window.scrollY/max,1):0)+')'}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* brilho + inclinação do lockup: só desktop, só enquanto o mouse mexe */
+  if(fine&&!reduce){
+    var lock=document.getElementById('lockupIn'),tx=0,ty=0,cx=0,cy=0,px=50,py=20,cpx=50,cpy=20,running=false;
+    function step(){
+      cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;cpx+=(px-cpx)*.1;cpy+=(py-cpy)*.1;
+      doc.style.setProperty('--mx',cpx.toFixed(1)+'%');doc.style.setProperty('--my',cpy.toFixed(1)+'%');
+      lock.style.transform='rotateY('+(cx*10).toFixed(2)+'deg) rotateX('+(-cy*8).toFixed(2)+'deg)';
+      if(Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(px-cpx)/50+Math.abs(py-cpy)/50>.002){requestAnimationFrame(step)}else{running=false}
+    }
+    window.addEventListener('mousemove',function(e){
+      var w=window.innerWidth,h=window.innerHeight;tx=e.clientX/w-.5;ty=e.clientY/h-.5;px=e.clientX/w*100;py=e.clientY/h*100;
+      if(!running){running=true;requestAnimationFrame(step)}
+    },{passive:true});
+  }
+
+  /* revelar no scroll (uma vez só) */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+
+  /* PIX / cartão: texto montado sem innerHTML */
+  var btns=document.querySelectorAll('.switch button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var mode=b.dataset.mode;
+    document.querySelectorAll('.price').forEach(function(p){
+      var parts=p.dataset[mode].split('|'),main=p.querySelector('.price-main'),alt=p.querySelector('.price-alt');
+      main.style.opacity=alt.style.opacity='.3';
+      setTimeout(function(){
+        main.querySelector('span').textContent=parts[0];
+        var sm=main.querySelector('small');sm.textContent=parts[1];sm.hidden=!parts[1];
+        alt.textContent=parts[2];main.style.opacity=alt.style.opacity='1';
+      },120);
+    });
+  })});
+
+  /* carrossel no celular: abre no Mais Escolhido + bolinhas */
+  var plans=document.getElementById('plans'),cards=plans.querySelectorAll('.plan'),dots=document.querySelectorAll('#dots span');
+  function center(el){plans.scrollLeft=el.offsetLeft-(plans.clientWidth-el.offsetWidth)/2}
+  function mark(){
+    var mid=plans.scrollLeft+plans.clientWidth/2,best=0,bd=1e9;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===best)});
+  }
+  function init(){if(plans.scrollWidth>plans.clientWidth+4){center(plans.querySelector('.pop'))}mark()}
+  plans.addEventListener('scroll',function(){window.requestAnimationFrame(mark)},{passive:true});
+  init();window.addEventListener('load',init);
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){
+    var it=q.parentElement,open=!it.classList.contains('open');it.classList.toggle('open',open);q.setAttribute('aria-expanded',open?'true':'false');
+  })});
+
+  /* modal de termos */
+  var modal=document.getElementById('termsModal'),card=modal.querySelector('.modal-card'),last=null;
+  function openM(e){last=e.currentTarget;modal.hidden=false;modal.classList.add('open');document.body.style.overflow='hidden';card.focus()}
+  function closeM(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');modal.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  document.querySelectorAll('[data-open-terms]').forEach(function(b){b.addEventListener('click',openM)});
+  document.getElementById('closeTerms').addEventListener('click',closeM);
+  document.getElementById('acceptTerms').addEventListener('click',function(){document.getElementById('bAgree').checked=true;closeM()});
+  modal.addEventListener('click',function(e){if(e.target===modal)closeM()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+
+  /* briefing -> WhatsApp */
+  var form=document.getElementById('briefForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return}
+    function v(id){return document.getElementById(id).value.trim().slice(0,80)}
+    var msg='Oi! Vim pelo site da *shtlab* e preenchi o pré-briefing:\n• *Nome:* '+v('bNome')+'\n• *Negócio:* '+v('bNegocio')+'\n• *Modelo:* '+v('bPlano')+'\n• *Domínio:* '+v('bDominio')+'\n• *Termos:* Sim';
+    window.open('https://wa.me/558194465372?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

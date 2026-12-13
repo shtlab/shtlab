@@ -1,316 +1,805 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>shtlab · Briefing do seu site</title>
-<meta name="claude:search" content="Formulário de briefing para clientes que querem um site. O cliente preenche dados do negócio, contato, serviços, estilo, cores, material, pacote e domínio, e envia as respostas por WhatsApp. Visual escuro com verde-limão e logo em fonte gótica.">
-<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unifrakturcook@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<meta name="description" content="Monte o briefing do seu site com a shtlab em poucos minutos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1C22">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --black:#0A0A0C; --panel:#141417; --line:#2a2a30; --white:#fff;
-    --muted:#9a9aa3; --lime:#A3E635; --lime-dim:rgba(163,230,53,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--black);color:var(--white);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:48px 48px;background-attachment:fixed}
-  body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at top,rgba(10,10,12,.55),var(--black) 70%);z-index:-1}
-  .wrap{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-  .mark{position:relative;width:52px;height:52px;display:grid;place-items:center;font-size:28px}
-  .mark i{position:absolute;width:12px;height:12px;border-color:var(--lime);border-style:solid}
-  .mark i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}
-  .mark i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
-  .mark i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}
-  .mark i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
-  .logo{font-family:'UnifrakturCook',serif;font-size:44px;line-height:1}
-  .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.04em}
-  h1{font-size:30px;font-weight:600;margin:28px 0 8px}
-  .intro{color:var(--muted);margin-bottom:28px}
-  .progress{position:sticky;top:0;z-index:5;background:var(--black);padding:10px 0;margin-bottom:20px}
-  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
-  .bar span{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
-  .progress small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px;position:relative}
-  section::before,section::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--lime);border-style:solid}
-  section::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:14px}
-  section::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:14px}
-  .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--lime)}
-  h2{font-size:20px;font-weight:600;margin:2px 0 4px}
-  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
-  label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
-  label .opt{font-weight:400;color:var(--muted)}
-  input[type=text],input[type=tel],input[type=url],select,textarea{width:100%;background:var(--black);border:1px solid var(--line);
-    color:var(--white);border-radius:10px;padding:12px 14px;font:inherit;font-size:15px}
-  textarea{min-height:90px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-dim)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip input{display:none}
-  .chip span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;
-    background:var(--black);transition:.15s;user-select:none}
-  .chip input:checked+span{border-color:var(--lime);background:var(--lime-dim);color:var(--lime)}
-  .colors{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
-  .color{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
-  .color input{width:56px;height:56px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;padding:3px}
-  .colors.off{opacity:.3;pointer-events:none}
-  .check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer}
-  .check input{accent-color:var(--lime);width:18px;height:18px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-  .card input{display:none}
-  .card div{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;height:100%;background:var(--black);transition:.15s}
-  .card b{display:block;font-size:15px}
-  .card small{color:var(--muted);font-size:13px}
-  .card input:checked+div{border-color:var(--lime);background:var(--lime-dim)}
-  .send{width:100%;margin-top:10px;padding:18px;border:none;border-radius:12px;background:var(--lime);color:var(--black);
-    font:600 17px 'Space Grotesk',sans-serif;cursor:pointer;transition:.15s}
-  .send:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .ghost{width:100%;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);
-    font:inherit;cursor:pointer}
-  .err{color:#ff7a7a;font-size:13px;margin-top:6px;display:none}
-  .invalid{border-color:#ff7a7a!important}
-  footer{text-align:center;margin-top:30px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--lime);color:var(--black);
-    padding:12px 20px;border-radius:10px;font-weight:600;transition:.3s;opacity:0}
-  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+:root{
+  --bg-top:#2A2B33;--bg-mid:#1B1C22;--bg-bot:#111216;
+  --card:#17181E;--card-2:#1F2027;--card-3:#0F1013;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.15);
+  --ink:#fff;--muted:#A9ABB8;--soft:#D6D8E1;--red:#FF7A7A;
+  --lime:#A3E635;--lime-hi:#BEF264;--lime-dim:rgba(163,230,53,.12);
+  --r:16px;--r-sm:10px;--pad:20px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--goth:'UnifrakturCook',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg-bot)}
+body{color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden;min-height:100svh}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.bg{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 42%,var(--bg-bot) 100%)}
+.grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%)}
+
+.top{position:sticky;top:0;z-index:40;padding:12px var(--pad) 0}
+.nav{max-width:720px;margin:0 auto;background:rgba(17,18,22,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 16px 40px -18px rgba(0,0,0,.7)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.brand img{width:28px;height:28px}
+.brand span{font-family:var(--goth);font-size:22px;line-height:1}
+.stepname{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.stepname b{color:var(--lime)}
+.segs{display:flex;gap:4px;margin-top:10px}
+.segs i{flex:1;height:4px;border-radius:3px;background:var(--line-2);transition:background .25s}
+.segs i.on{background:var(--lime)}
+
+main{max-width:720px;margin:0 auto;padding:0 var(--pad) 140px}
+.step{display:none;padding-top:30px;animation:in .35s cubic-bezier(.16,1,.3,1)}
+.step.on{display:block}
+.label{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.label b{color:var(--lime)}
+h1,h2{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.lead{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:560px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-top:18px;box-shadow:0 24px 48px -28px rgba(0,0,0,.75)}
+.q{margin-top:18px}
+.q:first-child{margin-top:0}
+.ql{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:8px}
+.opt{font-weight:500;color:var(--muted)}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;background:var(--card-3);border:1px solid var(--line-2);color:var(--ink);border-radius:var(--r-sm);padding:12px 14px;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;color-scheme:dark}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.15)}
+.invalid{border-color:var(--red)!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .q{margin-top:18px}
+.err{color:var(--red);font-size:14px;margin-top:12px;font-weight:700}
+.err:empty{display:none}
+.count{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span,.chipbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 14px;border:1px solid var(--line-2);border-radius:10px;font-size:14px;cursor:pointer;background:var(--card-3);color:var(--ink);transition:.15s;user-select:none}
+.chip input:checked+span{border-color:var(--lime);background:var(--lime-dim);color:var(--lime)}
+.chip input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
+.chipbtn:hover{border-color:var(--lime);color:var(--lime)}
+.chipbtn.used{opacity:.4}
+
+.plans{display:grid;gap:10px;margin-top:20px}
+.plan{position:relative;display:block}
+.plan input{position:absolute;opacity:0;width:1px;height:1px}
+.plan>div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;border:1px solid var(--line-2);border-radius:14px;padding:16px;background:var(--card);cursor:pointer;transition:.15s}
+.plan input:checked+div{border-color:var(--lime);background:linear-gradient(180deg,rgba(163,230,53,.1),var(--card) 70%);box-shadow:0 0 0 1px var(--lime)}
+.plan input:focus-visible+div{outline:2px solid var(--lime);outline-offset:2px}
+.plan b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.plan .pr{font-family:var(--mono);font-size:12px;color:var(--lime);text-align:right;white-space:nowrap}
+.plan small{grid-column:1/-1;color:var(--muted);font-size:13.5px;line-height:1.45}
+.plan .pop{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--lime);color:#111216;padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:3px}
+.plan .ok{grid-column:1/-1;font-family:var(--mono);font-size:11.5px;color:var(--soft);margin-top:4px}
+
+.items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{background:var(--card);border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.item.open{border-color:rgba(163,230,53,.55)}
+.ihead{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;cursor:pointer}
+.ithumb{width:44px;height:44px;border-radius:9px;background:var(--card-3);border:1px solid var(--line);flex-shrink:0;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:11px}
+.ithumb img{width:100%;height:100%;object-fit:cover}
+.imeta{flex:1;min-width:0;display:flex;flex-direction:column}
+.iname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iname.empty{color:var(--muted);font-weight:500}
+.isub{font-family:var(--mono);font-size:12px;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isub i{font-style:normal;color:var(--muted)}
+.iacts{display:flex;gap:4px;flex-shrink:0}
+.ib{width:38px;height:38px;border-radius:9px;border:1px solid var(--line-2);background:var(--card-2);color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.ib:hover{border-color:var(--lime);color:var(--lime)}
+.ib.del:hover{border-color:var(--red);color:var(--red)}
+.ib svg{width:16px;height:16px}
+.ib[disabled]{opacity:.3;pointer-events:none}
+.ibody{padding:4px 12px 14px;border-top:1px solid var(--line);display:grid;gap:4px}
+.ibody .ql{margin:12px 0 6px;font-size:13px}
+.seg{display:flex;background:var(--card-3);border:1px solid var(--line-2);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:0 6px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--lime);color:#111216}
+.money{position:relative;margin-top:8px}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.money input{padding-left:44px;font-family:var(--mono);font-size:18px}
+.photo-btn{display:flex;align-items:center;gap:10px;min-height:52px;margin-top:12px;border:1.5px dashed var(--line-2);border-radius:10px;padding:8px 12px;background:var(--card-3);cursor:pointer;color:var(--soft);font-size:14px;position:relative}
+.photo-btn:hover{border-color:var(--lime)}
+.photo-btn input{position:absolute;opacity:0;width:1px;height:1px}
+.photo-btn img{width:40px;height:40px;border-radius:7px;object-fit:cover}
+.ibtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}
+.ibtns .ghost,.ibtns .btn{min-height:46px;font-size:14px;padding:0 10px}
+.ibtns .rm{color:#FF9B9B}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:12px;border:1.5px dashed var(--lime);border-radius:14px;background:var(--lime-dim);color:var(--lime);font-size:15px;font-weight:800;cursor:pointer}
+.add[disabled]{opacity:.4;cursor:not-allowed}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.meter:empty{display:none}
+.meter b{color:var(--ink)}
+.notice{margin-top:10px;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.08);color:#FDE68A;border-radius:10px;padding:10px 12px;font-size:13px}
+.empty-st{text-align:center;color:var(--muted);font-size:14px;padding:22px 12px;border:1px dashed var(--line-2);border-radius:14px;margin-top:16px}
+
+.lrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.ltag{font-family:var(--mono);font-size:12px;color:var(--lime);background:var(--lime-dim);border-radius:8px;padding:8px 10px;white-space:nowrap}
+
+.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pal{position:relative}
+.pal input{position:absolute;opacity:0;width:1px;height:1px}
+.pal>div{border:1px solid var(--line-2);border-radius:12px;padding:8px;background:var(--card-3);cursor:pointer;text-align:center;font-size:12px;color:var(--soft);transition:.15s;height:100%}
+.pal .sw{display:flex;height:28px;border-radius:7px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}
+.pal .sw i{flex:1}
+.pal input:checked+div{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);color:var(--lime)}
+.pal input:focus-visible+div{outline:2px solid var(--lime);outline-offset:2px}
+.custom{display:flex;gap:14px;margin-top:12px}
+.custom label{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.custom input{width:58px;height:58px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-3);padding:4px;cursor:pointer}
+
+.drop{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line-2);border-radius:12px;padding:14px;background:var(--card-3);cursor:pointer;position:relative}
+.drop:hover,.drop.over{border-color:var(--lime);background:var(--lime-dim)}
+.drop svg{width:24px;height:24px;color:var(--lime);flex-shrink:0}
+.drop b{display:block;font-size:14px}
+.drop small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}
+.thumbs:empty{display:none}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:var(--card-3)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.logo img{object-fit:contain;padding:6px}
+.th button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:7px;border:0;background:rgba(10,10,12,.85);color:#fff;font-size:16px;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);cursor:pointer;line-height:1.45}
+.check input{accent-color:var(--lime);width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.check a{color:var(--lime);font-weight:700}
+.ia{border:1px solid rgba(163,230,53,.35);background:var(--lime-dim);border-radius:12px;padding:14px}
+.ia small{display:block;color:var(--muted);font-size:12.5px;margin:6px 0 0 30px}
+
+.rv-sec{border-top:1px solid var(--line);padding:14px 0}
+.rv-sec:first-child{border-top:0;padding-top:0}
+.rv-sec:last-child{padding-bottom:0}
+.rv-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rv-h b{font-family:var(--mono);font-size:12px;color:var(--lime);letter-spacing:.06em;text-transform:uppercase}
+.rv-h button{border:0;background:none;color:var(--soft);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.rv-l{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:14px}
+.rv-l dt{color:var(--muted)}
+.rv-l dd{word-break:break-word}
+.rv-items{list-style:none;display:grid;gap:6px;font-size:14px}
+.rv-items li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.rv-items span{font-family:var(--mono);font-size:12.5px;color:var(--lime);white-space:nowrap}
+.rv-none{color:var(--muted);font-size:14px}
+.sw-dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2);vertical-align:-2px;margin-right:4px}
+
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px var(--pad) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(17,18,22,0),rgba(17,18,22,.95) 35%)}
+.actions-in{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:12px;background:var(--lime);color:#111216;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s;flex:1;padding:0 18px}
+.btn:hover{background:var(--lime-hi)}.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ghost{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border:1px solid var(--line-2);border-radius:12px;background:rgba(15,16,19,.92);color:var(--soft);font-size:15px;font-weight:700;cursor:pointer;padding:0 18px;text-decoration:none}
+.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(17,18,22,.3);border-top-color:#111216;border-radius:50%;animation:spin .8s linear infinite;display:none}
+.btn[disabled] .spin{display:inline-block}
+.status{margin-top:12px;font-size:14px;color:var(--red)}
+.status:empty{display:none}
+.linkbtn{border:0;background:none;color:var(--lime);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.draft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.draft button{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font:inherit}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+.done{text-align:center;padding-top:56px}
+.done .big{width:68px;height:68px;margin:0 auto 16px;border-radius:18px;background:var(--lime-dim);border:1px solid var(--lime);display:grid;place-items:center;color:var(--lime)}
+.done .big svg{width:32px;height:32px}
+.done code{font-family:var(--mono);color:var(--lime)}
+.done .btn,.done .ghost{margin-top:14px;width:100%}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--lime);color:#111216;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px;transition:.25s;opacity:0;z-index:90;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  :root{--pad:16px}
+  .two{grid-template-columns:1fr;gap:0}
+  .pals{grid-template-columns:repeat(2,1fr)}
+  .rv-l{grid-template-columns:1fr;gap:0}
+  .rv-l dt{margin-top:8px}
+  .box{padding:18px 14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="logo">shtlab</div>
-      <div class="tag">// sites e experimentos digitais</div>
+<div class="bg" aria-hidden="true"></div>
+<div class="grid" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="nav">
+    <div class="nav-row">
+      <a class="brand" href="../" aria-label="shtlab, ir para o site"><img src="../img/mark.webp" alt="" width="28" height="28"><span>shtlab</span></a>
+      <div class="stepname" id="stepName" aria-live="polite"></div>
     </div>
-  </header>
-
-  <h1>Vamos montar o seu site</h1>
-  <p class="intro">Leva uns 5 minutos. Quanto mais você contar, mais o site fica com a sua cara. No final, as respostas vão direto pro nosso WhatsApp.</p>
-
-  <div class="progress"><div class="bar"><span id="bar"></span></div><small id="ptext">0% preenchido</small></div>
-
-  <form id="f" novalidate>
-    <section>
-      <div class="num">01</div><h2>Seu negócio</h2>
-      <p class="hint">O básico pra gente entender quem você é.</p>
-      <label>Nome do negócio</label>
-      <input type="text" name="Nome do negócio" required>
-      <div class="err">Preenche o nome do negócio.</div>
-      <label>Ramo</label>
-      <select name="Ramo" required>
-        <option value="">Escolha uma opção</option>
-        <option>Saúde e bem-estar</option><option>Beleza e estética</option><option>Barbearia</option>
-        <option>Restaurante, bar ou lanchonete</option><option>Loja ou comércio</option><option>Serviços profissionais</option>
-        <option>Educação ou cursos</option><option>Esporte e fitness</option><option>Outro</option>
-      </select>
-      <div class="err">Escolhe o ramo.</div>
-      <label>Cidade</label>
-      <input type="text" name="Cidade" required>
-      <div class="err">Diz a cidade.</div>
-      <label>O que você faz, em poucas palavras</label>
-      <textarea name="Descrição" placeholder="Ex: Barbearia de bairro, corte clássico e degradê, atendimento sem pressa." required></textarea>
-      <div class="err">Conta um pouquinho do que você faz.</div>
-      <label>Quem é o seu cliente ideal? <span class="opt">(opcional)</span></label>
-      <input type="text" name="Público" placeholder="Ex: homens de 20 a 40 anos, moradores da região">
-    </section>
-
-    <section>
-      <div class="num">02</div><h2>Contato</h2>
-      <p class="hint">O que vai aparecer no site pro cliente te achar.</p>
-      <label>Seu nome</label>
-      <input type="text" name="Responsável" required>
-      <div class="err">Diz seu nome.</div>
-      <label>WhatsApp do negócio</label>
-      <input type="tel" name="WhatsApp" placeholder="(81) 9 0000-0000" required>
-      <div class="err">Coloca o WhatsApp.</div>
-      <label>Instagram <span class="opt">(opcional)</span></label>
-      <input type="text" name="Instagram" placeholder="@seunegocio">
-      <label>Endereço <span class="opt">(opcional)</span></label>
-      <input type="text" name="Endereço">
-      <label>Horário de funcionamento <span class="opt">(opcional)</span></label>
-      <input type="text" name="Horário" placeholder="Ex: seg a sex 9h às 19h, sáb 9h às 14h">
-    </section>
-
-    <section>
-      <div class="num">03</div><h2>Serviços ou produtos</h2>
-      <p class="hint">Um por linha. Se quiser, coloca o preço do lado.</p>
-      <label>O que você oferece</label>
-      <textarea name="Serviços" placeholder="Corte — R$ 35&#10;Barba — R$ 25&#10;Corte + barba — R$ 50" required></textarea>
-      <div class="err">Lista pelo menos um serviço ou produto.</div>
-      <label>Quer mostrar os preços no site?</label>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="Mostrar preços" value="Sim"><span>Sim</span></label>
-        <label class="chip"><input type="radio" name="Mostrar preços" value="Não"><span>Não</span></label>
-        <label class="chip"><input type="radio" name="Mostrar preços" value="Alguns"><span>Só alguns</span></label>
-      </div>
-    </section>
-
-    <section>
-      <div class="num">04</div><h2>O estilo do seu site</h2>
-      <p class="hint">Aqui é onde o site ganha personalidade. Marca até 3 palavras que combinam com o seu negócio.</p>
-      <label>Personalidade</label>
-      <div class="chips" id="vibe">
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Moderno"><span>Moderno</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Clássico"><span>Clássico</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Divertido"><span>Divertido</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Luxuoso"><span>Luxuoso</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Minimalista"><span>Minimalista</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Ousado"><span>Ousado</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Acolhedor"><span>Acolhedor</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Rústico"><span>Rústico</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Natural"><span>Natural</span></label>
-        <label class="chip"><input type="checkbox" name="Personalidade" value="Esportivo"><span>Esportivo</span></label>
-      </div>
-      <label>Fundo do site</label>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="Fundo" value="Claro"><span>Claro</span></label>
-        <label class="chip"><input type="radio" name="Fundo" value="Escuro"><span>Escuro</span></label>
-        <label class="chip"><input type="radio" name="Fundo" value="Tanto faz"><span>Tanto faz</span></label>
-      </div>
-      <label>Cores da sua marca</label>
-      <div class="colors" id="colors">
-        <div class="color"><input type="color" id="c1" value="#1a1a1a"><span>principal</span></div>
-        <div class="color"><input type="color" id="c2" value="#c9a227"><span>destaque</span></div>
-        <div class="color"><input type="color" id="c3" value="#f5f5f5"><span>apoio</span></div>
-      </div>
-      <label class="check"><input type="checkbox" id="nocolor"> Não tenho cores definidas, podem escolher pra mim</label>
-      <label>Sites ou perfis que você acha bonitos <span class="opt">(opcional)</span></label>
-      <textarea name="Referências" placeholder="Cola links de sites ou @ de Instagram que você curte"></textarea>
-      <label>O que você NÃO quer no site? <span class="opt">(opcional)</span></label>
-      <input type="text" name="Evitar" placeholder="Ex: nada de rosa, nada muito infantil">
-    </section>
-
-    <section>
-      <div class="num">05</div><h2>Material</h2>
-      <p class="hint">Depois de enviar, você manda logo e fotos direto no WhatsApp.</p>
-      <label>Tem logo?</label>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="Logo" value="Sim, em boa qualidade"><span>Sim, em boa qualidade</span></label>
-        <label class="chip"><input type="radio" name="Logo" value="Sim, mas só print ou foto"><span>Só print ou foto</span></label>
-        <label class="chip"><input type="radio" name="Logo" value="Não tenho"><span>Não tenho</span></label>
-      </div>
-      <label>Fotos</label>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="Fotos" value="Tenho fotos profissionais"><span>Tenho profissionais</span></label>
-        <label class="chip"><input type="radio" name="Fotos" value="Tenho fotos de celular"><span>Tenho de celular</span></label>
-        <label class="chip"><input type="radio" name="Fotos" value="Não tenho, preciso de ajuda"><span>Não tenho</span></label>
-      </div>
-      <label>Textos do site</label>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="Textos" value="Eu escrevo"><span>Eu escrevo</span></label>
-        <label class="chip"><input type="radio" name="Textos" value="Vocês escrevem"><span>Vocês escrevem</span></label>
-      </div>
-    </section>
-
-    <section>
-      <div class="num">06</div><h2>Pacote e endereço</h2>
-      <p class="hint">Se estiver em dúvida, a gente te ajuda a escolher.</p>
-      <label>Pacote</label>
-      <div class="cards">
-        <label class="card"><input type="radio" name="Pacote" value="Vitrine"><div><b>Vitrine</b><small>Uma página com tudo: apresentação, serviços, fotos, mapa e WhatsApp.</small></div></label>
-        <label class="card"><input type="radio" name="Pacote" value="Completo"><div><b>Completo</b><small>Até 5 páginas, galeria, formulário e mais espaço pra contar sua história.</small></div></label>
-        <label class="card"><input type="radio" name="Pacote" value="Ainda não sei"><div><b>Ainda não sei</b><small>Me ajudem a escolher.</small></div></label>
-      </div>
-      <label>Endereço do site</label>
-      <div class="cards">
-        <label class="card"><input type="radio" name="Domínio" value="Já tenho domínio"><div><b>Já tenho domínio</b><small>Ex: seunegocio.com.br</small></div></label>
-        <label class="card"><input type="radio" name="Domínio" value="Quero domínio próprio"><div><b>Quero um próprio</b><small>A gente registra e configura no seu nome.</small></div></label>
-        <label class="card"><input type="radio" name="Domínio" value="Endereço da shtlab"><div><b>Endereço da shtlab</b><small>shtlab.com.br/seunegocio, sem custo extra.</small></div></label>
-      </div>
-      <label>Qual domínio você tem ou quer? <span class="opt">(opcional)</span></label>
-      <input type="text" name="Nome do domínio" placeholder="seunegocio.com.br">
-      <label>Prazo ideal <span class="opt">(opcional)</span></label>
-      <input type="text" name="Prazo" placeholder="Ex: até o fim do mês">
-      <label>Mais alguma coisa? <span class="opt">(opcional)</span></label>
-      <textarea name="Observações"></textarea>
-    </section>
-
-    <button type="submit" class="send">Enviar pelo WhatsApp</button>
-    <a id="go" class="send" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">Abrir WhatsApp com as respostas</a>
-    <button type="button" class="ghost" id="copy">Copiar respostas</button>
-  </form>
-
-  <footer>shtlab.com.br</footer>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+  </div>
 </div>
-<div class="toast" id="toast"></div>
+
+<main>
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label for="website">Não preencha</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+
+  <!-- 1. PLANO -->
+  <section class="step" data-name="Plano">
+    <span class="label"><b>//</b> Briefing do seu site</span>
+    <h1>Qual site você quer?</h1>
+    <p class="lead">Escolhe o modelo e o resto se adapta a ele. Leva uns 5 minutos e fica salvo neste aparelho se você precisar parar no meio.</p>
+    <div class="plans" role="radiogroup" aria-label="Modelo de site">
+      <label class="plan"><input type="radio" name="plano" value="bio"><div><b>Bio Link Pro</b><span class="pr">R$ 247 PIX<br>10x R$ 29,70</span><small>Página única pro link do Instagram, com botões pro WhatsApp, agendamento e redes.</small><span class="ok">Entrega em 1 a 2 dias úteis</span></div></label>
+      <label class="plan"><input type="radio" name="plano" value="landing"><div><b>Landing Page Pro<span class="pop">MAIS ESCOLHIDO</span></b><span class="pr">R$ 417 PIX<br>10x R$ 49,70</span><small>Site completo pra vender serviço: apresentação, serviços com preço, prova social, FAQ e WhatsApp.</small><span class="ok">Entrega em 3 a 5 dias úteis</span></div></label>
+      <label class="plan"><input type="radio" name="plano" value="vitrine"><div><b>Site + Vitrine</b><span class="pr">R$ 697 PIX<br>10x R$ 83,70</span><small>Catálogo de produtos com foto e preço, e pedido pronto direto no WhatsApp. Até 15 itens inclusos.</small><span class="ok">Entrega em 5 a 7 dias úteis</span></div></label>
+      <label class="plan"><input type="radio" name="plano" value="nao-sei"><div><b>Ainda não sei</b><span class="pr">a gente ajuda</span><small>Conta do seu negócio que a gente indica o melhor modelo.</small></div></label>
+    </div>
+    <p class="err" data-err></p>
+    <div class="draft" id="draftBar" hidden><span>Rascunho recuperado deste aparelho.</span><button type="button" id="clearDraft">Começar do zero</button></div>
+  </section>
+
+  <!-- 2. NEGÓCIO -->
+  <section class="step" data-name="Negócio">
+    <span class="label"><b>02</b> / Negócio</span>
+    <h2>Sobre o seu negócio</h2>
+    <div class="box">
+      <div class="q"><label class="ql" for="negocio">Nome do negócio</label><input type="text" id="negocio" data-k="negocio" maxlength="60" autocomplete="organization"></div>
+      <div class="q"><span class="ql">Ramo</span>
+        <div class="chips" role="radiogroup" aria-label="Ramo">
+          <label class="chip"><input type="radio" name="ramo" value="Beleza e estética"><span>Beleza e estética</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Barbearia"><span>Barbearia</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Saúde e bem-estar"><span>Saúde e bem-estar</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Esporte e fitness"><span>Esporte e fitness</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Comida e bebida"><span>Comida e bebida</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Loja e moda"><span>Loja e moda</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Serviços profissionais"><span>Serviços profissionais</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Educação e cursos"><span>Educação e cursos</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Outro"><span>Outro</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="ql" for="frase">Em uma frase, o que você faz?</label><input type="text" id="frase" data-k="frase" maxlength="140" placeholder="Ex: Barbearia de bairro, corte clássico e degradê sem pressa."><div class="count" id="fraseCount"></div></div>
+      <div class="two">
+        <div class="q"><label class="ql" for="cidade">Cidade</label><input type="text" id="cidade" data-k="cidade" maxlength="50" autocomplete="address-level2"></div>
+        <div class="q"><label class="ql" for="bairro">Bairro <span class="opt">(opcional)</span></label><input type="text" id="bairro" data-k="bairro" maxlength="50"></div>
+      </div>
+      <div class="q"><span class="ql">Como você atende? <span class="opt">(pode marcar mais de um)</span></span>
+        <div class="chips" role="group" aria-label="Como atende">
+          <label class="chip"><input type="checkbox" name="atende" value="Local físico"><span>Local físico</span></label>
+          <label class="chip"><input type="checkbox" name="atende" value="Delivery"><span>Delivery</span></label>
+          <label class="chip"><input type="checkbox" name="atende" value="A domicílio"><span>A domicílio</span></label>
+          <label class="chip"><input type="checkbox" name="atende" value="Online"><span>Online</span></label>
+          <label class="chip"><input type="checkbox" name="atende" value="Envio pelos Correios"><span>Envio pelos Correios</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="two" style="margin-top:-18px">
+        <div class="q"><label class="ql" for="responsavel">Seu nome</label><input type="text" id="responsavel" data-k="responsavel" maxlength="50" autocomplete="name" placeholder="Ex: Maria"></div>
+        <div class="q"><label class="ql" for="whatsapp">WhatsApp do negócio</label><input type="tel" id="whatsapp" data-k="whatsapp" maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="(81) 9 0000-0000"></div>
+      </div>
+      <div class="q"><label class="ql" for="instagram">Instagram <span class="opt">(opcional)</span></label><input type="text" id="instagram" data-k="instagram" maxlength="31" placeholder="@seunegocio" autocapitalize="off" autocomplete="off"></div>
+      <div class="q" data-for="landing vitrine nao-sei"><label class="ql" for="endereco">Endereço <span class="opt">(opcional, aparece com mapa)</span></label><input type="text" id="endereco" data-k="endereco" maxlength="140" autocomplete="street-address"></div>
+      <div class="q"><label class="ql" for="horario">Horário <span class="opt">(opcional)</span></label><input type="text" id="horario" data-k="horario" maxlength="100" placeholder="Ex: seg a sex 9h–19h · sáb 9h–14h"></div>
+    </div>
+    <p class="err" data-err></p>
+  </section>
+
+  <!-- 3. CONTEÚDO -->
+  <section class="step" data-name="Conteúdo">
+    <span class="label"><b>03</b> / <span id="contLabel">Conteúdo</span></span>
+    <h2 id="contTitle">O que você oferece</h2>
+    <p class="lead" id="contLead"></p>
+    <div id="linksArea" hidden>
+      <div class="box">
+        <span class="ql">Toca pra adicionar os botões da sua página</span>
+        <div class="chips" id="linkChips"></div>
+        <div class="items" id="links"></div>
+      </div>
+    </div>
+    <div id="itemsArea">
+      <div class="items" id="items"></div>
+      <div class="empty-st" id="itemsEmpty">Nenhum item ainda. Toca no botão abaixo pra adicionar o primeiro.</div>
+      <button type="button" class="add" id="addItem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addTxt">Adicionar serviço</span></button>
+      <div class="meter" id="meter"></div>
+      <div class="notice" id="extraNotice" hidden></div>
+    </div>
+    <datalist id="catList"></datalist>
+    <p class="err" data-err></p>
+  </section>
+
+  <!-- 4. VISUAL -->
+  <section class="step" data-name="Visual">
+    <span class="label"><b>04</b> / Visual</span>
+    <h2>A cara do seu site</h2>
+    <div class="box">
+      <div class="q"><span class="ql">Logo <span class="opt">(opcional · PNG, JPG ou WEBP)</span></span>
+        <label class="drop" data-drop="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><b>Enviar logo</b><small>PNG com fundo transparente é o ideal</small></div><input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="thumbs" id="logoThumbs"></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="semLogo"> Não tenho logo</label>
+      </div>
+      <div class="q"><span class="ql">Cores</span>
+        <div class="pals" role="radiogroup" aria-label="Cores">
+          <label class="pal"><input type="radio" name="pal" value="Preto + dourado" data-c="#111111 / #C9A227"><div><span class="sw"><i style="background:#111111"></i><i style="background:#C9A227"></i></span>Preto + dourado</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Branco + verde" data-c="#FFFFFF / #16A34A"><div><span class="sw"><i style="background:#fff"></i><i style="background:#16A34A"></i></span>Branco + verde</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Azul + laranja" data-c="#1E3A8A / #F97316"><div><span class="sw"><i style="background:#1E3A8A"></i><i style="background:#F97316"></i></span>Azul + laranja</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Nude + rosé" data-c="#F5E6DA / #C97B84"><div><span class="sw"><i style="background:#F5E6DA"></i><i style="background:#C97B84"></i></span>Nude + rosé</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Preto + vermelho" data-c="#0A0A0A / #DC2626"><div><span class="sw"><i style="background:#0A0A0A"></i><i style="background:#DC2626"></i></span>Preto + vermelho</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Minhas cores" data-c=""><div><span class="sw"><i style="background:conic-gradient(#f43f5e,#facc15,#a3e635,#22d3ee,#6366f1,#f43f5e)"></i></span>Minhas cores</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Tirar do logo" data-c=""><div><span class="sw"><i style="background:linear-gradient(90deg,#2A2B33,#3a3b45)"></i></span>Tirar do logo</div></label>
+          <label class="pal"><input type="radio" name="pal" value="Vocês escolhem" data-c=""><div><span class="sw"><i style="background:repeating-linear-gradient(45deg,#2A2B33 0 6px,#1B1C22 6px 12px)"></i></span>Vocês escolhem</div></label>
+        </div>
+        <div class="custom" id="customCores" hidden>
+          <label><input type="color" id="c1" value="#111216">principal</label>
+          <label><input type="color" id="c2" value="#A3E635">destaque</label>
+        </div>
+      </div>
+      <div class="q"><span class="ql">Estilo <span class="opt">(até 3)</span></span>
+        <div class="chips" role="group" aria-label="Estilo, até 3">
+          <label class="chip"><input type="checkbox" name="vibe" value="Moderno"><span>Moderno</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Clássico"><span>Clássico</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Minimalista"><span>Minimalista</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Luxuoso"><span>Luxuoso</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Divertido"><span>Divertido</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Ousado"><span>Ousado</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Acolhedor"><span>Acolhedor</span></label>
+          <label class="chip"><input type="checkbox" name="vibe" value="Natural"><span>Natural</span></label>
+        </div>
+      </div>
+      <div class="q"><span class="ql">Fundo</span>
+        <div class="chips" role="radiogroup" aria-label="Fundo">
+          <label class="chip"><input type="radio" name="fundo" value="Claro"><span>Claro</span></label>
+          <label class="chip"><input type="radio" name="fundo" value="Escuro"><span>Escuro</span></label>
+          <label class="chip"><input type="radio" name="fundo" value="Tanto faz"><span>Tanto faz</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="q"><span class="ql">Fotos do negócio <span class="opt">(ambiente, equipe, trabalhos · até 10)</span></span>
+        <label class="drop" data-drop="fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></svg><div><b>Enviar fotos</b><small>Foto de celular serve, a gente ajusta</small></div><input type="file" id="fotoIn" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <div class="thumbs" id="fotoThumbs"></div>
+      </div>
+      <div class="q ia">
+        <label class="check"><input type="checkbox" id="ia"> Quero imagens, thumbs e cards criados com IA</label>
+        <small>Orçado à parte. São ilustrativas e não substituem a foto real de produto à venda. Você aprova tudo antes de ir pro ar.</small>
+      </div>
+      <div class="q"><span class="ql">Textos do site</span>
+        <div class="chips" role="radiogroup" aria-label="Textos">
+          <label class="chip"><input type="radio" name="textos" value="Vocês escrevem"><span>Vocês escrevem</span></label>
+          <label class="chip"><input type="radio" name="textos" value="Eu mando os textos"><span>Eu mando os textos</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="ql" for="ref">Um site ou @ que você curte <span class="opt">(opcional)</span></label><input type="text" id="ref" data-k="referencia" maxlength="200" placeholder="@perfil ou link" autocapitalize="off"></div>
+    </div>
+  </section>
+
+  <!-- 5. ENDEREÇO E PAGAMENTO -->
+  <section class="step" data-name="Endereço">
+    <span class="label"><b>05</b> / Endereço e pagamento</span>
+    <h2>Onde o site vai morar</h2>
+    <div class="box">
+      <div class="plans" style="margin-top:0" role="radiogroup" aria-label="Endereço do site">
+        <label class="plan"><input type="radio" name="dominio" value="Endereço grátis shtlab.com.br/seunegocio"><div><b>Endereço grátis</b><span class="pr">R$ 0</span><small>shtlab.com.br/<span id="slug">seunegocio</span> · sem mensalidade</small></div></label>
+        <label class="plan"><input type="radio" name="dominio" value="Registrar .com.br (+ R$ 100)"><div><b>Quero um .com.br</b><span class="pr">+ R$ 100</span><small>A gente registra no seu CPF/CNPJ e configura. Renovação ~R$ 40/ano.</small></div></label>
+        <label class="plan"><input type="radio" name="dominio" value="Já tenho domínio"><div><b>Já tenho domínio</b><span class="pr">R$ 0</span><small>A gente aponta o site pro seu endereço.</small></div></label>
+      </div>
+      <div class="q" id="domNomeQ" hidden><label class="ql" for="domNome">Qual domínio?</label><input type="text" id="domNome" data-k="dominio_nome" maxlength="60" placeholder="seunegocio.com.br" autocapitalize="off"></div>
+    </div>
+    <div class="box">
+      <div class="q"><span class="ql">Como prefere pagar?</span>
+        <div class="chips" role="radiogroup" aria-label="Pagamento">
+          <label class="chip"><input type="radio" name="pagamento" value="PIX à vista"><span>PIX à vista</span></label>
+          <label class="chip"><input type="radio" name="pagamento" value="Cartão até 10x"><span>Cartão até 10x</span></label>
+          <label class="chip"><input type="radio" name="pagamento" value="Quero conversar"><span>Quero conversar</span></label>
+        </div>
+      </div>
+      <div class="q"><span class="ql">Prazo</span>
+        <div class="chips" role="radiogroup" aria-label="Prazo">
+          <label class="chip"><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label>
+          <label class="chip"><input type="radio" name="prazo" value="Prazo normal do plano"><span>Prazo normal</span></label>
+          <label class="chip"><input type="radio" name="prazo" value="Urgente"><span>Urgente</span></label>
+        </div>
+      </div>
+      <div class="q"><label class="ql" for="obs">Algo mais que a gente precisa saber? <span class="opt">(opcional)</span></label><textarea id="obs" data-k="obs" maxlength="500"></textarea></div>
+    </div>
+    <p class="err" data-err></p>
+  </section>
+
+  <!-- 6. REVISÃO -->
+  <section class="step" data-name="Revisão">
+    <span class="label"><b>06</b> / Revisão</span>
+    <h2>Confere antes de enviar</h2>
+    <div class="box" id="review"></div>
+    <div class="box">
+      <label class="check"><input type="checkbox" id="termos"> <span>Li e concordo com os <a href="../#valores" target="_blank" rel="noopener">Termos de Serviço</a> da shtlab.</span></label>
+      <label class="check" style="margin-top:12px"><input type="checkbox" id="lgpd"> <span>Autorizo a shtlab a guardar estas respostas e imagens só para o orçamento e o meu site (LGPD). Posso pedir a exclusão a qualquer momento pelo WhatsApp.</span></label>
+    </div>
+    <p class="err" data-err></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+</form>
+
+<section class="step done" id="done" tabindex="-1">
+  <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <h2>Briefing recebido!</h2>
+  <p class="lead" id="doneTxt" style="margin:10px auto 0">Seu código é <code id="doneId">-</code>. Toca abaixo pra avisar a gente no WhatsApp.</p>
+  <a class="btn" id="go" href="#" target="_blank" rel="noopener noreferrer">Avisar no WhatsApp ↗</a>
+  <a class="ghost" href="../">Voltar ao site</a>
+</section>
+</main>
+
+<div class="actions" id="actions">
+  <div class="actions-in">
+    <button type="button" class="ghost" id="back">← Voltar</button>
+    <button type="button" class="btn" id="next"><span class="spin" aria-hidden="true"></span><span id="nextTxt">Continuar</span></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // ====== NÚMERO DO WHATSAPP (55 + DDD + número, só dígitos) ======
-  const WHATSAPP = "558194465372";
+(function(){
+'use strict';
+/* ======= CONFIGURAÇÃO =======
+   ENDPOINT: link do App da Web do Google Apps Script (termina em /exec).
+   Vazio = o briefing vai só como texto pelo WhatsApp (sem imagens). */
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPeb1xAEXtZ9OmnHvcjjhBzAG5csCkxANz-mkymsDU7T36WWdvesZ3Fnm3_UEfQLkU/exec';
+var WHATSAPP = '558194465372';
+var LIM = {fotos:10, mb:5, lado:1600, ladoItem:1200, itensMax:40, inclusos:15, links:8};
+var TIPOS = ['image/png','image/jpeg','image/webp'];
+var KEY = 'shtlab-briefing-v2';
 
-  const f = document.getElementById('f');
-  const nocolor = document.getElementById('nocolor');
-  const colors = document.getElementById('colors');
-  nocolor.addEventListener('change', () => colors.classList.toggle('off', nocolor.checked));
+function $(id){return document.getElementById(id)}
+var f=$('f'), steps=[].slice.call(document.querySelectorAll('#f .step')), cur=0, t0=Date.now();
+var S={itens:[],links:[]};
+var IMG={logo:null,fotos:[],item:{}};
+var openId=null;
 
-  // até 3 personalidades
-  document.querySelectorAll('#vibe input').forEach(cb => cb.addEventListener('change', () => {
-    const on = document.querySelectorAll('#vibe input:checked');
-    if (on.length > 3) { cb.checked = false; toast('Escolhe no máximo 3'); }
-  }));
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},2400)}
+function radio(n){var el=f.querySelector('[name="'+n+'"]:checked');return el?el.value:''}
+function checks(n){return [].map.call(f.querySelectorAll('[name="'+n+'"]:checked'),function(x){return x.value})}
+function plano(){return radio('plano')}
+function uid(){return Math.random().toString(36).slice(2,9)}
 
-  // progresso
-  const tracked = [...f.querySelectorAll('input[type=text],input[type=tel],select,textarea')];
-  const groups = ['Mostrar preços','Personalidade','Fundo','Logo','Fotos','Textos','Pacote','Domínio'];
-  function progress(){
-    let done = tracked.filter(e => e.value.trim()).length;
-    done += groups.filter(g => f.querySelector(`[name="${g}"]:checked`)).length;
-    const p = Math.round(done / (tracked.length + groups.length) * 100);
-    document.getElementById('bar').style.width = p + '%';
-    document.getElementById('ptext').textContent = p + '% preenchido';
-  }
-  f.addEventListener('input', progress); f.addEventListener('change', progress);
+/* ---------- máscaras ---------- */
+function maskTel(v){var d=v.replace(/\D/g,'').slice(0,11);if(d.length<3)return d;if(d.length<7)return '('+d.slice(0,2)+') '+d.slice(2);if(d.length<11)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+') '+d.slice(2,3)+' '+d.slice(3,7)+'-'+d.slice(7)}
+function maskMoney(v){var d=v.replace(/\D/g,'').replace(/^0+/,'').slice(0,8);if(!d)return '';while(d.length<3)d='0'+d;return d.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d.slice(-2)}
+function slugify(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30)||'seunegocio'}
+$('whatsapp').addEventListener('input',function(){this.value=maskTel(this.value)});
+$('instagram').addEventListener('blur',function(){var v=this.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?].*$/,'').replace(/^@+/,'').replace(/[^\w.]/g,'');this.value=v?'@'+v:'';save()});
+$('negocio').addEventListener('input',function(){$('slug').textContent=slugify(this.value)});
+function fraseCount(){$('fraseCount').textContent=$('frase').value.length+'/140'}
+$('frase').addEventListener('input',fraseCount);
 
-  function collect(){
-    const lines = ['*Briefing de site · shtlab*', ''];
-    const seen = new Set();
-    f.querySelectorAll('[name]').forEach(el => {
-      const n = el.name; if (seen.has(n)) return;
-      let v;
-      if (el.type === 'radio') v = (f.querySelector(`[name="${n}"]:checked`) || {}).value;
-      else if (el.type === 'checkbox') v = [...f.querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value).join(', ');
-      else v = el.value.trim();
-      seen.add(n);
-      if (v) lines.push(`*${n}:* ${v}`);
-      if (n === 'Fundo') lines.push(`*Cores:* ${nocolor.checked ? 'Podem escolher' : ['c1','c2','c3'].map(id => document.getElementById(id).value).join(' / ')}`);
-    });
-    return lines.join('\n');
-  }
+/* ---------- textos por plano ---------- */
+var COPY={
+  bio:{label:'Links',title:'Os botões da sua página',lead:'Escolhe os botões que vão aparecer no seu Bio Link. Dá pra reordenar.'},
+  landing:{label:'Serviços',title:'Seus serviços',lead:'Um card por serviço. Se o preço varia, usa "A partir de". Se não quer mostrar, "Sob consulta".',add:'Adicionar serviço',unit:'serviço',ex:['Ex: Corte + barba','Ex: Cabelo','Ex: 40 min, inclui lavagem']},
+  vitrine:{label:'Produtos',title:'Seus produtos',lead:'Cada produto vira um card na vitrine, com foto, preço e botão de pedido no WhatsApp. 15 itens inclusos.',add:'Adicionar produto',unit:'produto',ex:['Ex: Camisa preta oversized','Ex: Camisas','Ex: Algodão, tamanhos P ao GG']},
+  'nao-sei':{label:'Oferta',title:'O que você vende ou oferece',lead:'Coloca seus principais serviços ou produtos. Pode ser só o nome, o resto a gente vê junto.',add:'Adicionar item',unit:'item',ex:['Ex: Corte masculino','Ex: Cabelo','Ex: descrição curta']}
+};
+var LINKTYPES=[['WhatsApp','Entra automático com o seu número'],['Instagram','@perfil'],['Agendamento','link do app de agenda'],['Localização','endereço ou link do Maps'],['Cardápio','link, ou deixa vazio que a gente monta'],['Catálogo','link, ou deixa vazio que a gente monta'],['TikTok','@perfil'],['YouTube','link do canal'],['Site','link'],['Outro','nome e link']];
+function applyPlano(){
+  var p=plano()||'landing',c=COPY[p];
+  $('contLabel').textContent=c.label;$('contTitle').textContent=c.title;$('contLead').textContent=c.lead;
+  $('linksArea').hidden=p!=='bio';$('itemsArea').hidden=p==='bio';
+  if(c.add)$('addTxt').textContent=c.add;
+  document.querySelectorAll('[data-for]').forEach(function(el){el.hidden=el.dataset.for.split(' ').indexOf(p)<0});
+  renderItems();renderLinks();
+}
 
-  function validate(){
-    let ok = true, first = null;
-    f.querySelectorAll('[required]').forEach(el => {
-      const bad = !el.value.trim();
-      el.classList.toggle('invalid', bad);
-      const msg = el.nextElementSibling;
-      if (msg && msg.classList.contains('err')) msg.style.display = bad ? 'block' : 'none';
-      if (bad && !first) first = el;
-      if (bad) ok = false;
-    });
-    if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
-    return ok;
-  }
+/* ---------- ícones ---------- */
+var IC={
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  dup:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+  del:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  pic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></svg>'
+};
 
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!validate()) return;
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(collect())}`;
-    const go = document.getElementById('go');
-    go.href = url; go.style.display = 'block';
-    let w = null; try { w = window.open(url, '_blank'); } catch {}
-    if (!w) { go.scrollIntoView({behavior:'smooth', block:'center'}); toast('Toca em "Abrir WhatsApp"'); }
+/* ---------- links (Bio Link) ---------- */
+LINKTYPES.forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.className='chipbtn';b.dataset.t=t[0];b.textContent='+ '+t[0];
+  b.addEventListener('click',function(){addLink(t[0])});$('linkChips').appendChild(b);
+});
+function addLink(tipo){
+  if(S.links.length>=LIM.links)return toast('Máximo de '+LIM.links+' botões');
+  if(tipo!=='Outro'&&S.links.some(function(l){return l.tipo===tipo}))return toast(tipo+' já está na lista');
+  S.links.push({id:uid(),tipo:tipo,valor:''});renderLinks();save();
+  var inp=document.querySelector('#links .lrow:last-child input');if(inp&&tipo!=='WhatsApp')inp.focus();
+}
+function renderLinks(){
+  var box=$('links');box.innerHTML='';
+  document.querySelectorAll('#linkChips .chipbtn').forEach(function(b){b.classList.toggle('used',b.dataset.t!=='Outro'&&S.links.some(function(l){return l.tipo===b.dataset.t}))});
+  S.links.forEach(function(l,i){
+    var hint=(LINKTYPES.filter(function(t){return t[0]===l.tipo})[0]||['',''])[1],wa=l.tipo==='WhatsApp';
+    var row=document.createElement('div');row.className='lrow';
+    row.innerHTML='<span class="ltag">'+esc(l.tipo)+'</span><input type="text" maxlength="200" aria-label="'+esc(l.tipo)+'" placeholder="'+esc(hint)+'" value="'+esc(wa?'Número do negócio':l.valor)+'"'+(wa?' readonly':'')+'><span class="iacts"><button type="button" class="ib" data-a="up" aria-label="Subir '+esc(l.tipo)+'"'+(i===0?' disabled':'')+'>'+IC.up+'</button><button type="button" class="ib del" data-a="del" aria-label="Remover '+esc(l.tipo)+'">'+IC.del+'</button></span>';
+    row.querySelector('input').addEventListener('input',function(){l.valor=this.value;save()});
+    row.querySelector('[data-a=up]').addEventListener('click',function(){S.links.splice(i-1,0,S.links.splice(i,1)[0]);renderLinks();save()});
+    row.querySelector('[data-a=del]').addEventListener('click',function(){S.links.splice(i,1);renderLinks();save()});
+    box.appendChild(row);
   });
+}
 
-  document.getElementById('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(collect()); toast('Respostas copiadas'); }
-    catch { toast('Não deu pra copiar'); }
+/* ---------- itens (serviços / produtos) ---------- */
+function precoTxt(it){
+  if(it.tipo==='consulta')return 'Sob consulta';
+  if(!it.preco)return '';
+  return (it.tipo==='apartir'?'a partir de ':'')+'R$ '+it.preco;
+}
+function newItem(){return{id:uid(),nome:'',tipo:'fixo',preco:'',desc:'',cat:'',foto:false}}
+function metaHtml(it){var p=precoTxt(it);return '<span class="iname'+(it.nome?'':' empty')+'">'+esc(it.nome||'Sem nome ainda')+'</span><span class="isub">'+esc(p||'sem preço')+(it.cat?' <i>· '+esc(it.cat)+'</i>':'')+'</span>'}
+$('addItem').addEventListener('click',function(){
+  if(S.itens.length>=LIM.itensMax)return toast('Máximo de '+LIM.itensMax+' por aqui. O resto a gente vê no Zap.');
+  var it=newItem(),last=S.itens[S.itens.length-1];if(last&&last.cat)it.cat=last.cat;
+  S.itens.push(it);openId=it.id;renderItems();save();focusItem(it.id);
+});
+function focusItem(id){setTimeout(function(){var el=document.querySelector('[data-id="'+id+'"] input[data-f=nome]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}},60)}
+function renderItems(){
+  var p=plano()||'landing',c=COPY[p]||COPY.landing,isVit=p==='vitrine',box=$('items');box.innerHTML='';
+  $('itemsEmpty').hidden=S.itens.length>0;
+  var cs={};S.itens.forEach(function(i){if(i.cat)cs[i.cat]=1});
+  $('catList').innerHTML=Object.keys(cs).map(function(x){return '<option value="'+esc(x)+'">'}).join('');
+  S.itens.forEach(function(it,i){
+    var open=openId===it.id,img=IMG.item[it.id];
+    var el=document.createElement('div');el.className='item'+(open?' open':'');el.dataset.id=it.id;
+    var h='<div class="ihead" data-a="toggle" role="button" tabindex="0" aria-expanded="'+open+'" aria-label="Editar item '+(i+1)+'"><span class="ithumb">'+(img?'<img src="'+img.preview+'" alt="">':String(i+1).padStart(2,'0'))+'</span><span class="imeta">'+metaHtml(it)+'</span><span class="iacts"><button type="button" class="ib" data-a="up" aria-label="Subir"'+(i===0?' disabled':'')+'>'+IC.up+'</button><button type="button" class="ib" data-a="down" aria-label="Descer"'+(i===S.itens.length-1?' disabled':'')+'>'+IC.down+'</button></span></div>';
+    if(open){
+      h+='<div class="ibody">'+
+        '<label class="ql" for="n-'+it.id+'">Nome</label><input type="text" id="n-'+it.id+'" data-f="nome" maxlength="60" value="'+esc(it.nome)+'" placeholder="'+esc(c.ex[0])+'">'+
+        '<span class="ql">Preço</span><div class="seg" role="group" aria-label="Tipo de preço"><button type="button" data-t="fixo" aria-pressed="'+(it.tipo==='fixo')+'">Preço fixo</button><button type="button" data-t="apartir" aria-pressed="'+(it.tipo==='apartir')+'">A partir de</button><button type="button" data-t="consulta" aria-pressed="'+(it.tipo==='consulta')+'">Sob consulta</button></div>'+
+        (it.tipo!=='consulta'?'<div class="money"><span>R$</span><input type="text" data-f="preco" inputmode="numeric" value="'+esc(it.preco)+'" placeholder="0,00" aria-label="Valor em reais"></div>':'')+
+        '<label class="ql" for="c-'+it.id+'">Categoria <span class="opt">(opcional, agrupa no site)</span></label><input type="text" id="c-'+it.id+'" data-f="cat" maxlength="30" list="catList" value="'+esc(it.cat)+'" placeholder="'+esc(c.ex[1])+'">'+
+        '<label class="ql" for="d-'+it.id+'">Descrição curta <span class="opt">(opcional)</span></label><input type="text" id="d-'+it.id+'" data-f="desc" maxlength="120" value="'+esc(it.desc)+'" placeholder="'+esc(c.ex[2])+'">'+
+        '<label class="photo-btn">'+(img?'<img src="'+img.preview+'" alt="">':IC.pic)+'<span>'+(img?'Trocar foto':'Foto '+(isVit?'do produto':'')+' <span class="opt">(opcional)</span>')+'</span><input type="file" data-f="foto" accept="image/png,image/jpeg,image/webp"></label>'+
+        (img?'<button type="button" class="linkbtn" data-a="rmfoto" style="margin-top:8px;font-size:13px;justify-self:start">Remover foto</button>':'')+
+        '<div class="ibtns"><button type="button" class="ghost" data-a="dup">'+IC.dup+' Duplicar</button><button type="button" class="ghost rm" data-a="del">'+IC.del+' Apagar</button><button type="button" class="btn" data-a="ok">Pronto</button></div>'+
+      '</div>';
+    }
+    el.innerHTML=h;box.appendChild(el);
+    el.addEventListener('click',function(e){
+      var a=e.target.closest('[data-a]');if(!a)return;var act=a.dataset.a;
+      if(act==='toggle'){openId=open?null:it.id;renderItems();if(!open)focusItem(it.id);return}
+      if(act==='ok'){openId=null;renderItems();return}
+      if(act==='up'||act==='down'){e.stopPropagation();var j=act==='up'?i-1:i+1;S.itens.splice(j,0,S.itens.splice(i,1)[0]);renderItems();save();return}
+      if(act==='dup'){if(S.itens.length>=LIM.itensMax)return toast('Limite de itens atingido');var cp=JSON.parse(JSON.stringify(it));cp.id=uid();cp.nome=it.nome?it.nome+' (cópia)':'';cp.foto=false;S.itens.splice(i+1,0,cp);openId=cp.id;renderItems();save();toast('Item duplicado');focusItem(cp.id);return}
+      if(act==='del'){if(it.nome&&!window.confirm('Apagar "'+it.nome+'"?'))return;S.itens.splice(i,1);delete IMG.item[it.id];idb.del('item-'+it.id);openId=null;renderItems();save();toast('Item apagado');return}
+      if(act==='rmfoto'){delete IMG.item[it.id];it.foto=false;idb.del('item-'+it.id);renderItems();save()}
+    });
+    el.querySelector('.ihead').addEventListener('keydown',function(e){if(e.target===this&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openId=open?null:it.id;renderItems()}});
+    if(!open)return;
+    el.querySelectorAll('input[data-f]').forEach(function(inp){
+      var k=inp.dataset.f;
+      if(k==='foto'){inp.addEventListener('change',function(){var file=inp.files[0];if(!file)return;shrink(file,false,LIM.ladoItem).then(function(x){IMG.item[it.id]=x;it.foto=true;idb.set('item-'+it.id,x);renderItems();save()},toast)});return}
+      inp.addEventListener('input',function(){if(k==='preco')inp.value=maskMoney(inp.value);it[k]=inp.value;el.querySelector('.imeta').innerHTML=metaHtml(it);save()});
+      if(k==='nome')inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var m=el.querySelector('[data-f=preco]');if(m)m.focus()}});
+    });
+    el.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){it.tipo=b.dataset.t;if(it.tipo==='consulta')it.preco='';renderItems();save();var m=document.querySelector('[data-id="'+it.id+'"] [data-f=preco]');if(m)m.focus()})});
   });
+  var n=S.itens.length,u=c.unit||'item';
+  $('meter').innerHTML=n?('<span><b>'+n+'</b> '+u+(n>1?'s':'')+'</span>'+(isVit?'<span>'+Math.min(n,LIM.inclusos)+'/'+LIM.inclusos+' inclusos no plano</span>':'')):'';
+  var extra=isVit?Math.max(0,n-LIM.inclusos):0;
+  $('extraNotice').hidden=!extra;
+  if(extra)$('extraNotice').textContent='Passou dos 15 inclusos: '+extra+(extra>1?' itens extras':' item extra')+' × R$ 10 = + R$ '+(extra*10)+',00 no valor do site.';
+  $('addItem').disabled=n>=LIM.itensMax;
+}
 
-  function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }
+/* ---------- imagens: reduz no próprio aparelho ---------- */
+function shrink(file,keepPng,lado){
+  return new Promise(function(res,rej){
+    if(TIPOS.indexOf(file.type)<0)return rej('Formato não aceito. Usa PNG, JPG ou WEBP.');
+    if(file.size>25*1048576)return rej('Arquivo grande demais.');
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,lado/Math.max(w,h));
+      var png=keepPng&&file.type==='image/png',out=png?'image/png':'image/jpeg';
+      var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+      var g=c.getContext('2d');if(!png){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}
+      g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      c.toBlob(function(b){
+        if(!b)return rej('Não deu pra ler essa imagem.');
+        if(b.size>LIM.mb*1048576)return rej('Imagem grande demais mesmo depois de reduzir.');
+        var r=new FileReader();r.onload=function(){var s=String(r.result);res({type:out,b64:s.slice(s.indexOf(',')+1),preview:s})};r.onerror=function(){rej('Erro ao ler a imagem.')};r.readAsDataURL(b);
+      },out,.84);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej('Não deu pra abrir essa imagem. Se for do iPhone, tenta salvar como JPG.')};
+    img.src=url;
+  });
+}
+function thumb(box,src,isLogo,onRm){var d=document.createElement('div');d.className='th'+(isLogo?' logo':'');d.innerHTML='<img alt="" src="'+src+'"><button type="button" aria-label="Remover imagem">×</button>';d.querySelector('button').addEventListener('click',function(){onRm()});box.appendChild(d)}
+function drawLogo(){$('logoThumbs').innerHTML='';if(IMG.logo)thumb($('logoThumbs'),IMG.logo.preview,true,function(){IMG.logo=null;idb.del('logo');drawLogo()})}
+function drawFotos(){$('fotoThumbs').innerHTML='';IMG.fotos.forEach(function(x,i){thumb($('fotoThumbs'),x.preview,false,function(){IMG.fotos.splice(i,1);idb.set('fotos',IMG.fotos);drawFotos()})})}
+function addLogo(files){if(!files||!files[0])return;shrink(files[0],true,LIM.lado).then(function(x){IMG.logo=x;$('semLogo').checked=false;idb.set('logo',x);drawLogo();save()},toast)}
+function addFotos(files){
+  var l=[].slice.call(files||[]),room=LIM.fotos-IMG.fotos.length;
+  if(l.length>room){toast('Máximo de '+LIM.fotos+' fotos');l=l.slice(0,Math.max(0,room))}
+  l.reduce(function(pr,file){return pr.then(function(){return shrink(file,false,LIM.lado).then(function(x){if(IMG.fotos.length<LIM.fotos)IMG.fotos.push(x)},toast)})},Promise.resolve()).then(function(){idb.set('fotos',IMG.fotos);drawFotos()});
+}
+$('logoIn').addEventListener('change',function(){addLogo(this.files);this.value=''});
+$('fotoIn').addEventListener('change',function(){addFotos(this.files);this.value=''});
+document.querySelectorAll('[data-drop]').forEach(function(el){
+  var fn=el.dataset.drop==='logo'?addLogo:addFotos;
+  el.addEventListener('dragover',function(e){e.preventDefault();el.classList.add('over')});
+  el.addEventListener('dragleave',function(){el.classList.remove('over')});
+  el.addEventListener('drop',function(e){e.preventDefault();el.classList.remove('over');fn(e.dataTransfer.files)});
+});
+
+f.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.name==='pal')$('customCores').hidden=t.value!=='Minhas cores';
+  if(t.name==='vibe'&&checks('vibe').length>3){t.checked=false;toast('Escolhe no máximo 3')}
+  if(t.name==='dominio')$('domNomeQ').hidden=t.value.indexOf('grátis')>-1;
+  if(t.id==='semLogo'&&t.checked&&radio('pal')==='Tirar do logo')toast('Sem logo: escolhe outra opção de cor');
+  if(t.name==='plano'){applyPlano();setErr('');setTimeout(function(){if(cur===0)go(1)},260)}
+  save();
+});
+f.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.k)save()});
+
+/* ---------- rascunho neste aparelho (nada sai daqui até enviar) ---------- */
+var idb=(function(){
+  var dbp=null;
+  function db(){if(!dbp)dbp=new Promise(function(res,rej){if(!window.indexedDB)return rej();var r=indexedDB.open('shtlab-briefing',1);r.onupgradeneeded=function(){r.result.createObjectStore('img')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej()}});return dbp}
+  function tx(mode,fn){return db().then(function(d){return new Promise(function(res){var t=d.transaction('img',mode),q=fn(t.objectStore('img'));t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){res(null)}})}).catch(function(){return null})}
+  return{set:function(k,v){return tx('readwrite',function(s){return s.put(v,k)})},get:function(k){return tx('readonly',function(s){return s.get(k)})},del:function(k){return tx('readwrite',function(s){return s.delete(k)})},clear:function(){return tx('readwrite',function(s){return s.clear()})}};
+})();
+var saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(function(){
+  var o={itens:S.itens,links:S.links,v:{},r:{},c:{},c1:$('c1').value,c2:$('c2').value};
+  f.querySelectorAll('[data-k]').forEach(function(e){o.v[e.id]=e.value});
+  f.querySelectorAll('input[type=radio]:checked').forEach(function(e){o.r[e.name]=e.value});
+  f.querySelectorAll('input[type=checkbox]').forEach(function(e){if(e.checked&&e.id!=='termos'&&e.id!=='lgpd')o.c[(e.name||e.id)+'|'+e.value]=1});
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(err){}
+},250)}
+function restore(){
+  var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!o)return;
+  Object.keys(o.v||{}).forEach(function(id){var el=$(id);if(el&&el.dataset.k)el.value=String(o.v[id]).slice(0,el.maxLength>0?el.maxLength:500)});
+  Object.keys(o.r||{}).forEach(function(n){f.querySelectorAll('input[type=radio][name="'+n+'"]').forEach(function(e){e.checked=e.value===o.r[n]})});
+  f.querySelectorAll('input[type=checkbox]').forEach(function(e){if(e.id!=='termos'&&e.id!=='lgpd')e.checked=!!(o.c||{})[(e.name||e.id)+'|'+e.value]});
+  if(/^#[0-9a-f]{6}$/i.test(o.c1||''))$('c1').value=o.c1;if(/^#[0-9a-f]{6}$/i.test(o.c2||''))$('c2').value=o.c2;
+  function okItem(i){return i&&typeof i==='object'&&typeof i.id==='string'}
+  S.itens=(Array.isArray(o.itens)?o.itens.filter(okItem):[]).slice(0,LIM.itensMax).map(function(i){return{id:i.id,nome:String(i.nome||''),tipo:['fixo','apartir','consulta'].indexOf(i.tipo)>-1?i.tipo:'fixo',preco:String(i.preco||''),desc:String(i.desc||''),cat:String(i.cat||''),foto:!!i.foto}});
+  S.links=(Array.isArray(o.links)?o.links.filter(okItem):[]).slice(0,LIM.links).map(function(l){return{id:l.id,tipo:String(l.tipo||'Outro'),valor:String(l.valor||'')}});
+  $('customCores').hidden=radio('pal')!=='Minhas cores';
+  $('domNomeQ').hidden=!radio('dominio')||radio('dominio').indexOf('grátis')>-1;
+  $('slug').textContent=slugify($('negocio').value);
+  $('draftBar').hidden=false;
+  idb.get('logo').then(function(x){if(x&&x.preview){IMG.logo=x;drawLogo()}});
+  idb.get('fotos').then(function(x){if(Array.isArray(x)){IMG.fotos=x.slice(0,LIM.fotos);drawFotos()}});
+  Promise.all(S.itens.filter(function(i){return i.foto}).map(function(i){return idb.get('item-'+i.id).then(function(x){if(x&&x.preview)IMG.item[i.id]=x;else i.foto=false})})).then(renderItems);
+}
+$('clearDraft').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}idb.clear().then(function(){location.reload()})});
+
+/* ---------- validação por etapa ---------- */
+function setErr(msg){var e=steps[cur].querySelector('[data-err]');if(e)e.textContent=msg||''}
+function valid(){
+  var s=steps[cur],first=null;
+  s.querySelectorAll('.invalid').forEach(function(e){e.classList.remove('invalid')});
+  function need(el,ok){if(!ok){el.classList.add('invalid');if(!first)first=el}}
+  if(cur===0&&!plano()){setErr('Escolhe um modelo pra continuar.');return false}
+  if(cur===1){
+    ['negocio','frase','cidade','responsavel'].forEach(function(id){need($(id),!!$(id).value.trim())});
+    need($('whatsapp'),$('whatsapp').value.replace(/\D/g,'').length>=10);
+    if(first){setErr(first.id==='whatsapp'&&$('negocio').value.trim()?'Coloca o WhatsApp com DDD.':'Preenche os campos destacados em vermelho.');first.focus();return false}
+    if(!radio('ramo')){setErr('Escolhe o ramo do negócio.');return false}
+  }
+  if(cur===2){
+    if(plano()==='bio'){if(!S.links.length){setErr('Adiciona pelo menos um botão.');return false}}
+    else{
+      if(!S.itens.length){setErr('Adiciona pelo menos um item.');return false}
+      var sem=S.itens.filter(function(i){return !i.nome.trim()})[0];
+      if(sem){openId=sem.id;renderItems();focusItem(sem.id);setErr('Tem item sem nome. Preenche ou apaga.');return false}
+    }
+  }
+  if(cur===4){
+    if(!radio('dominio')){setErr('Escolhe o endereço do site.');return false}
+    if(radio('dominio').indexOf('grátis')<0&&!$('domNome').value.trim()){need($('domNome'),false);setErr('Diz qual domínio.');$('domNome').focus();return false}
+  }
+  if(cur===5&&(!$('termos').checked||!$('lgpd').checked)){setErr('Marca as duas caixinhas pra enviar.');return false}
+  setErr('');return true;
+}
+
+/* ---------- navegação ---------- */
+steps.forEach(function(){$('segs').appendChild(document.createElement('i'))});
+function go(d){
+  if(d>0&&!valid())return;
+  if(d>0&&cur===steps.length-1)return send();
+  show(Math.max(0,Math.min(steps.length-1,cur+d)));
+}
+function show(n){
+  if(cur===2&&n!==2)openId=null;
+  cur=n;steps.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  [].forEach.call($('segs').children,function(x,i){x.classList.toggle('on',i<=cur)});
+  $('stepName').innerHTML='<b>'+(cur+1)+'</b>/'+steps.length+' · '+esc(steps[cur].dataset.name);
+  $('back').hidden=cur===0;
+  $('nextTxt').textContent=cur===steps.length-1?'Enviar briefing':'Continuar';
+  if(cur===2)applyPlano();
+  if(cur===5)renderReview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('next').addEventListener('click',function(){go(1)});
+$('back').addEventListener('click',function(){go(-1)});
+
+/* ---------- dados ---------- */
+var PLN={bio:'01 Bio Link Pro (R$ 247 PIX / 10x R$ 29,70)',landing:'02 Landing Page Pro (R$ 417 PIX / 10x R$ 49,70)',vitrine:'03 Site + Vitrine (R$ 697 PIX / 10x R$ 83,70)','nao-sei':'Ainda não sei'};
+function cores(){var el=f.querySelector('[name=pal]:checked');if(!el)return '';if(el.value==='Minhas cores')return 'Minhas cores: '+$('c1').value+' / '+$('c2').value;return el.value+(el.dataset.c?' ('+el.dataset.c+')':'')}
+function data(){
+  var p=plano(),o={plano:PLN[p]||''};
+  f.querySelectorAll('[data-k]').forEach(function(e){if(!e.closest('[hidden]'))o[e.dataset.k]=e.value.trim()});
+  o.ramo=radio('ramo');o.atende=checks('atende').join(', ');o.cores=cores();o.estilo=checks('vibe').join(', ');o.fundo=radio('fundo');
+  o.logo=IMG.logo?'Enviado':($('semLogo').checked?'Não tem logo':'');o.ia=$('ia').checked?'Sim':'';o.textos=radio('textos');
+  o.dominio=radio('dominio');if(o.dominio.indexOf('grátis')>-1)o.dominio='shtlab.com.br/'+slugify(o.negocio);
+  o.pagamento=radio('pagamento');o.prazo=radio('prazo');
+  o.itens=p==='bio'?[]:S.itens.map(function(i){return{nome:i.nome.trim(),preco:precoTxt(i),categoria:i.cat.trim(),descricao:i.desc.trim(),foto:!!IMG.item[i.id]}});
+  o.links=p==='bio'?S.links.map(function(l){return{tipo:l.tipo,valor:l.tipo==='WhatsApp'?o.whatsapp:(l.valor||'').trim()}}):[];
+  o.itens_extras=p==='vitrine'?Math.max(0,o.itens.length-LIM.inclusos):0;
+  return o;
+}
+var ROT=[['plano','Plano'],['negocio','Negócio'],['ramo','Ramo'],['frase','O que faz'],['cidade','Cidade'],['bairro','Bairro'],['atende','Atende'],['responsavel','Responsável'],['whatsapp','WhatsApp'],['instagram','Instagram'],['endereco','Endereço'],['horario','Horário'],['logo','Logo'],['cores','Cores'],['estilo','Estilo'],['fundo','Fundo'],['ia','Imagens com IA'],['textos','Textos'],['referencia','Referência'],['dominio','Endereço do site'],['dominio_nome','Domínio'],['pagamento','Pagamento'],['prazo','Prazo'],['obs','Observações']];
+function lab(k){return (ROT.filter(function(x){return x[0]===k})[0]||[k,k])[1]}
+function resumo(o,id){
+  var L=['*Briefing de site · shtlab*'];if(id)L.push('Código: '+id);L.push('');
+  ROT.forEach(function(r){if(o[r[0]])L.push('*'+r[1]+':* '+o[r[0]])});
+  if(o.links.length){L.push('','*Botões:*');o.links.forEach(function(l){L.push('• '+l.tipo+(l.valor?': '+l.valor:''))})}
+  if(o.itens.length){L.push('','*Itens ('+o.itens.length+'):*');o.itens.forEach(function(i){L.push('• '+i.nome+(i.preco?' · '+i.preco:'')+(i.categoria?' ['+i.categoria+']':''))})}
+  if(o.itens_extras)L.push('Itens extras: '+o.itens_extras+' × R$ 10');
+  L.push('',id?'(Logo e fotos já foram enviados pelo site)':'(Vou mandar logo e fotos aqui no Zap)');
+  return L.join('\n');
+}
+function renderReview(){
+  var o=data(),h='';
+  function rows(keys){return keys.map(function(k){return o[k]?'<dt>'+esc(lab(k))+'</dt><dd>'+(k==='cores'&&radio('pal')==='Minhas cores'?'<span class="sw-dot" style="background:'+esc($('c1').value)+'"></span><span class="sw-dot" style="background:'+esc($('c2').value)+'"></span>':'')+esc(o[k])+'</dd>':''}).join('')}
+  function sec(t,step,inner){h+='<div class="rv-sec"><div class="rv-h"><b>'+esc(t)+'</b><button type="button" data-go="'+step+'">Editar</button></div>'+(inner||'<p class="rv-none">Nada preenchido.</p>')+'</div>'}
+  function dl(keys){var r=rows(keys);return r?'<dl class="rv-l">'+r+'</dl>':''}
+  sec('Plano',0,dl(['plano']));
+  sec('Negócio',1,dl(['negocio','ramo','frase','cidade','bairro','atende','responsavel','whatsapp','instagram','endereco','horario']));
+  if(plano()==='bio')sec('Botões',2,o.links.length?'<ul class="rv-items">'+o.links.map(function(l){return '<li>'+esc(l.tipo)+'<span>'+esc(l.valor||'a gente monta')+'</span></li>'}).join('')+'</ul>':'');
+  else sec((COPY[plano()]||COPY.landing).label+' · '+o.itens.length,2,o.itens.length?'<ul class="rv-items">'+o.itens.map(function(i){return '<li><span style="color:inherit;font-family:inherit;white-space:normal">'+esc(i.nome)+(i.categoria?' <small style="color:var(--muted)">· '+esc(i.categoria)+'</small>':'')+(i.foto?' <small style="color:var(--muted)">· foto</small>':'')+'</span><span>'+esc(i.preco||'—')+'</span></li>'}).join('')+'</ul>'+(o.itens_extras?'<p class="notice">'+o.itens_extras+' item(s) extra(s) × R$ 10 = + R$ '+(o.itens_extras*10)+',00</p>':''):'');
+  var fotos=IMG.fotos.length?'<dt>Fotos</dt><dd>'+IMG.fotos.length+' enviada(s)</dd>':'';
+  var v=rows(['logo','cores','estilo','fundo','ia','textos','referencia'])+fotos;
+  sec('Visual',3,v?'<dl class="rv-l">'+v+'</dl>':'');
+  sec('Endereço e pagamento',4,dl(['dominio','dominio_nome','pagamento','prazo','obs']));
+  $('review').innerHTML=h;
+  $('review').querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
+}
+
+/* ---------- envio ---------- */
+var sending=false;
+function finish(id){
+  $('go').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(resumo(data(),id));
+  if(id)$('doneId').textContent=id;else $('doneTxt').textContent='Toca abaixo pra mandar o resumo no WhatsApp e, em seguida, o logo e as fotos.';
+  try{localStorage.removeItem(KEY)}catch(e){}idb.clear();
+  f.hidden=true;$('actions').hidden=true;$('done').classList.add('on');$('done').focus();
+  [].forEach.call($('segs').children,function(x){x.classList.add('on')});$('stepName').innerHTML='<b>✓</b> Enviado';window.scrollTo(0,0);
+}
+function send(){
+  if(sending)return;
+  if(!ENDPOINT){finish('');return}
+  sending=true;$('next').disabled=true;$('nextTxt').textContent='Enviando… não feche';$('status').textContent='';
+  var o=data(),itemFotos=[];
+  if(plano()!=='bio')S.itens.forEach(function(it,i){var x=IMG.item[it.id];if(x)itemFotos.push({i:i,type:x.type,b64:x.b64})});
+  var payload={v:2,website:$('website').value,ms:Date.now()-t0,termos:$('termos').checked,lgpd:$('lgpd').checked,dados:o,
+    logo:IMG.logo?{type:IMG.logo.type,b64:IMG.logo.b64}:null,fotos:IMG.fotos.map(function(x){return{type:x.type,b64:x.b64}}),itemFotos:itemFotos};
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){if(j&&j.ok)finish(j.id);else throw new Error(j&&j.erro?j.erro:'falha no envio')})
+    .catch(function(err){
+      var st=$('status');st.textContent='';
+      st.appendChild(document.createTextNode('Não deu pra enviar ('+(err&&err.message?err.message:'sem conexão')+'). Tenta de novo ou '));
+      var a=document.createElement('button');a.type='button';a.className='linkbtn';a.textContent='manda pelo WhatsApp sem as imagens';a.addEventListener('click',function(){finish('')});st.appendChild(a);
+    })
+    .then(function(){sending=false;$('next').disabled=false;$('nextTxt').textContent='Enviar briefing'});
+}
+
+restore();fraseCount();applyPlano();show(0);
+})();
 </script>
 </body>
 </html>

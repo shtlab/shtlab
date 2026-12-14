@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -102,30 +102,41 @@ section{padding-top:var(--sec)}
 /* ---------- cards base ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -28px rgba(0,0,0,.75)}
 
-/* ---------- cases ---------- */
+/* ---------- cases: celular rolando sozinho ---------- */
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.case{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;position:relative;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
-.case:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.45)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--card-3);border-bottom:1px solid var(--line)}
-.bar-l{display:flex;align-items:center;gap:5px;min-width:0}
-.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);flex-shrink:0}
-.url{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case{display:grid;grid-template-columns:auto 1fr;overflow:hidden;text-decoration:none;position:relative;transition:border-color .4s ease,box-shadow .4s ease}
+.case:hover{border-color:rgba(163,230,53,.45)}
+.stage{position:relative;padding:18px 20px;background:var(--card-3);border-right:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:16px 16px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
+.phone{--pw:150px;position:relative;width:var(--pw);padding:5px;border-radius:24px;background:#0B0C0F;border:1.5px solid #2E3039;box-shadow:0 22px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.case:hover .phone{transform:translateY(-3px) rotate(-1.2deg)}
+.notch{position:absolute;top:9px;left:50%;width:34%;height:9px;margin-left:-17%;border-radius:6px;background:#0B0C0F;z-index:3}
+.screen{position:relative;aspect-ratio:300/558;border-radius:19px;overflow:hidden;background:#0E0F12;isolation:isolate}
+.feed{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;will-change:transform;animation:feed 18s cubic-bezier(.65,0,.35,1) infinite;animation-play-state:paused}
+.case.on .feed{animation-play-state:running}
+.case:hover .feed,.case:focus-visible .feed{animation-play-state:paused}
+.touch{position:absolute;left:58%;top:62%;width:18px;height:18px;margin:-9px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 6px rgba(255,255,255,.14);opacity:0;z-index:2;animation:touch 18s cubic-bezier(.65,0,.35,1) infinite;animation-play-state:paused}
+.case.on .touch{animation-play-state:running}
+.case:hover .touch{animation-play-state:paused}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 18px 16px;min-width:0}
+.info-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.url{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .live{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--lime);background:var(--lime-dim);padding:3px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);animation:blink 2s infinite}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0E0F12}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.case:hover .thumb img{transform:scale(1.04)}
-.thumb::before,.thumb::after{content:"";position:absolute;width:22px;height:22px;border:0 solid var(--lime);opacity:0;transition:opacity .25s,transform .25s;z-index:2}
-.thumb::before{top:12px;left:12px;border-width:2px 0 0 2px;transform:translate(6px,6px)}
-.thumb::after{bottom:12px;right:12px;border-width:0 2px 2px 0;transform:translate(-6px,-6px)}
-.case:hover .thumb::before,.case:hover .thumb::after{opacity:1;transform:none}
-.fb{height:100%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.case-body{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
-.case-tag{display:block;font-family:var(--mono);font-size:11px;color:var(--lime);margin-bottom:2px}
-.case-name{font-size:17px;font-weight:700;letter-spacing:-.01em}
-.arrow{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--lime);flex-shrink:0;transition:background .2s,color .2s,border-color .2s}
-.arrow svg{width:16px;height:16px}
+.case-tag{display:block;font-family:var(--mono);font-size:11px;color:var(--lime);margin-bottom:4px}
+.case-name{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.visit{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--soft);transition:color .4s ease}
+.arrow{width:34px;height:34px;border-radius:10px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--lime);flex-shrink:0;transition:background .4s ease,color .4s ease,border-color .4s ease}
+.arrow svg{width:15px;height:15px}
 .case:hover .arrow{background:var(--lime);color:#111216;border-color:var(--lime)}
+.case:hover .visit{color:var(--ink)}
+
+/* ---------- brilho que segue o dedo/mouse ---------- */
+.lit{position:relative}
+.lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,50%),rgba(163,230,53,.09),transparent 65%);z-index:0}
+.lit.glow-on::after{opacity:1}
+.lit>*{position:relative;z-index:1}
+.lit>.badge,.lit>.node{position:absolute}
 
 /* ---------- fluxo com linha de circuito ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;padding-top:26px}
@@ -139,10 +150,10 @@ section{padding-top:var(--sec)}
 
 /* ---------- valores ---------- */
 .switch{display:inline-flex;gap:4px;background:var(--card-3);border:1px solid var(--line);padding:4px;border-radius:12px}
-.switch button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .18s,color .18s;min-height:38px}
+.switch button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .35s ease,color .35s ease;min-height:38px}
 .switch button[aria-pressed="true"]{background:var(--lime);color:#111216}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;padding-top:12px}
-.plan{padding:24px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.plan{padding:24px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;transition:transform .7s cubic-bezier(.22,1,.36,1),border-color .5s ease,opacity .5s ease}
 .plan:hover{transform:translateY(-4px);border-color:var(--line-2)}
 .plan.pop{border:1.5px solid var(--lime);background:linear-gradient(180deg,rgba(163,230,53,.07),var(--card) 45%)}
 .plan.pop:hover{border-color:var(--lime-hi)}
@@ -151,9 +162,11 @@ section{padding-top:var(--sec)}
 .plan h3{font-size:22px;font-weight:800;letter-spacing:-.025em;margin-top:6px}
 .plan-desc{font-size:14px;color:var(--muted);margin-top:6px;min-height:42px}
 .price{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.price-main{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;transition:opacity .15s}
+.price-main{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;transition:opacity .28s ease,filter .28s ease,transform .28s ease}
 .price-main small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
-.price-alt{font-family:var(--mono);font-size:12px;color:var(--lime);margin-top:8px;transition:opacity .15s}
+.price-alt{font-family:var(--mono);font-size:12px;color:var(--lime);margin-top:8px;transition:opacity .28s ease,filter .28s ease}
+.price.swap .price-main,.price.swap .price-alt{opacity:0;filter:blur(4px)}
+.price.swap .price-main{transform:translateY(4px)}
 .feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:14px;color:var(--soft)}
 .feats li{display:flex;gap:9px;align-items:flex-start}
 .feats svg{width:16px;height:16px;color:var(--lime);margin-top:3px;flex-shrink:0}
@@ -218,12 +231,31 @@ footer .brand img{width:22px;height:22px}
 footer .brand span{font-size:18px;color:var(--ink)}
 
 /* ---------- revelar no scroll ---------- */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),border-color .5s ease;transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
 
 @keyframes hint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes flow{0%{left:-30%}100%{left:100%}}
+@keyframes feed{
+  0%,14%{transform:translateY(0)}
+  22%,36%{transform:translateY(-25%)}
+  44%,58%{transform:translateY(-50%)}
+  66%,82%{transform:translateY(-75%)}
+  92%,100%{transform:translateY(0)}
+}
+@keyframes touch{
+  0%,12%{opacity:0;transform:translateY(30px)}
+  14%{opacity:1;transform:translateY(30px)}
+  21%{opacity:1;transform:translateY(-40px)}
+  24%,34%{opacity:0;transform:translateY(-40px)}
+  36%{opacity:1;transform:translateY(30px)}
+  43%{opacity:1;transform:translateY(-40px)}
+  46%,56%{opacity:0;transform:translateY(-40px)}
+  58%{opacity:1;transform:translateY(30px)}
+  65%{opacity:1;transform:translateY(-40px)}
+  68%,100%{opacity:0;transform:translateY(-40px)}
+}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 
 /* ---------- responsivo ---------- */
@@ -234,17 +266,28 @@ footer .brand span{font-size:18px;color:var(--ink)}
 }
 @media (max-width:720px){
   :root{--sec:64px;--pad:16px}
-  .cases{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr;gap:12px}
+  .stage{padding:14px 16px}
+  .phone{--pw:116px;border-radius:20px;padding:4px}
+  .screen{border-radius:16px}
+  .notch{top:7px;height:7px}
+  .info{padding:16px 14px 14px}
+  .case-name{font-size:17px}
+  .js .rv{transform:translateY(12px);transition-duration:.75s,.85s,.5s;transition-delay:0ms}
   .steps{grid-template-columns:1fr;padding-top:0;padding-left:28px;gap:12px}
   .circuit{left:5px;right:auto;top:20px;bottom:20px;width:2px;height:auto}
   .circuit::after{left:0;top:-30%;width:100%;height:30%;background:linear-gradient(180deg,transparent,var(--lime),transparent);animation-name:flowv}
   .node{top:24px;left:-29px}
-  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:16px var(--pad) 8px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;scroll-padding:0 var(--pad)}
+  .plans{display:flex;overflow-x:auto;gap:10px;padding:18px 0 14px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
   .plans::-webkit-scrollbar{display:none}
-  .plan{flex:0 0 84%;scroll-snap-align:center}
+  .plans::before,.plans::after{content:"";flex:0 0 calc(18% - 10px)}
+  .plan{flex:0 0 64%;transition:border-color .5s ease;transform-origin:50% 40%}
   .plan:hover{transform:none}
+  .plan .feats{font-size:13.5px}
+  .plan-desc{min-height:0}
+  .price-main{font-size:32px}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
-  .dots span{width:6px;height:6px;border-radius:3px;background:var(--line-2);transition:width .25s,background .25s}
+  .dots span{width:6px;height:6px;border-radius:3px;background:var(--line-2);transition:width .45s cubic-bezier(.22,1,.36,1),background .45s ease}
   .dots span.on{width:20px;background:var(--lime)}
   .form{grid-template-columns:1fr}
   .extras{grid-template-columns:1fr}
@@ -255,6 +298,9 @@ footer .brand span{font-size:18px;color:var(--ink)}
   .switch button{flex:1}
 }
 @media (max-width:420px){
+  .phone{--pw:104px}
+  .plan{flex-basis:66%}
+  .plans::before,.plans::after{flex-basis:calc(17% - 10px)}
   .frame{inset:7px}.frame i{width:14px;height:14px}
   .nav{padding:6px 6px 6px 10px}
   .brand span{font-size:21px}
@@ -309,15 +355,21 @@ footer .brand span{font-size:18px;color:var(--ink)}
     <div class="sec-head rv"><div><span class="label"><b>01</b> / Portfólio</span><h2 class="title">Projetos no ar</h2></div></div>
     <div class="rule rv"></div>
     <div class="cases">
-      <a class="case card rv" href="https://www.jacksendew.com.br/" target="_blank" rel="noopener noreferrer">
-        <div class="bar"><div class="bar-l"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">jacksendew.com.br</span></div><span class="live">ONLINE</span></div>
-        <div class="thumb"><img src="img/case-jacks.webp" alt="Site Jacks Endew Personal" width="1200" height="588" loading="lazy" decoding="async"></div>
-        <div class="case-body"><div><span class="case-tag">LANDING PAGE</span><div class="case-name">Jacks Endew Personal</div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      <a class="case card rv lit" href="https://www.jacksendew.com.br/" target="_blank" rel="noopener noreferrer">
+        <div class="stage" aria-hidden="true"><div class="phone"><span class="notch"></span><div class="screen"><img class="feed" src="img/feed-jacks.webp" alt="" width="300" height="2232" loading="lazy" decoding="async"><span class="touch"></span></div></div></div>
+        <div class="info">
+          <div class="info-top"><span class="url">jacksendew.com.br</span><span class="live">ONLINE</span></div>
+          <div><span class="case-tag">LANDING PAGE</span><div class="case-name">Jacks Endew Personal</div></div>
+          <span class="visit"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Ver site no ar</span>
+        </div>
       </a>
-      <a class="case card rv" style="--d:90ms" href="https://shitbotcoral.com.br/loja/index.html" target="_blank" rel="noopener noreferrer">
-        <div class="bar"><div class="bar-l"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">shitbotcoral.com.br/loja</span></div><span class="live">ONLINE</span></div>
-        <div class="thumb"><img src="img/case-npstore.webp" alt="Vitrine NP Store" width="1200" height="681" loading="lazy" decoding="async"></div>
-        <div class="case-body"><div><span class="case-tag">SITE + VITRINE</span><div class="case-name">NP Store</div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      <a class="case card rv lit" style="--d:90ms" href="https://shitbotcoral.com.br/loja/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="stage" aria-hidden="true"><div class="phone"><span class="notch"></span><div class="screen"><img class="feed" src="img/feed-npstore.webp" alt="" width="300" height="2232" loading="lazy" decoding="async"><span class="touch"></span></div></div></div>
+        <div class="info">
+          <div class="info-top"><span class="url">shitbotcoral.com.br/loja</span><span class="live">ONLINE</span></div>
+          <div><span class="case-tag">SITE + VITRINE</span><div class="case-name">NP Store</div></div>
+          <span class="visit"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Ver site no ar</span>
+        </div>
       </a>
     </div>
   </section>
@@ -327,9 +379,9 @@ footer .brand span{font-size:18px;color:var(--ink)}
     <div class="rule rv"></div>
     <div class="steps">
       <span class="circuit" aria-hidden="true"></span>
-      <div class="step card rv"><span class="node" aria-hidden="true"></span><span class="step-num">01 / BRIEFING</span><h3>Material no Zap</h3><p>Envie logo, fotos e serviços em 5 minutos.</p></div>
-      <div class="step card rv" style="--d:90ms"><span class="node" aria-hidden="true"></span><span class="step-num">02 / REVISÃO</span><h3>Criação + 2 Ajustes</h3><p>Link de teste pra aprovar com 2 rodadas inclusas.</p></div>
-      <div class="step card rv" style="--d:180ms"><span class="node" aria-hidden="true"></span><span class="step-num">03 / NO AR</span><h3>Sem mensalidade</h3><p>Publicado rápido e pronto pra fechar clientes.</p></div>
+      <div class="step card lit rv"><span class="node" aria-hidden="true"></span><span class="step-num">01 / BRIEFING</span><h3>Material no Zap</h3><p>Envie logo, fotos e serviços em 5 minutos.</p></div>
+      <div class="step card lit rv" style="--d:90ms"><span class="node" aria-hidden="true"></span><span class="step-num">02 / REVISÃO</span><h3>Criação + 2 Ajustes</h3><p>Link de teste pra aprovar com 2 rodadas inclusas.</p></div>
+      <div class="step card lit rv" style="--d:180ms"><span class="node" aria-hidden="true"></span><span class="step-num">03 / NO AR</span><h3>Sem mensalidade</h3><p>Publicado rápido e pronto pra fechar clientes.</p></div>
     </div>
   </section>
 
@@ -340,7 +392,7 @@ footer .brand span{font-size:18px;color:var(--ink)}
     </div>
     <div class="rule rv"></div>
     <div class="plans" id="plans">
-      <article class="plan card rv">
+      <article class="plan card rv lit">
         <div>
           <span class="plan-num">01 · ENTRADA</span><h3>Bio Link Pro</h3><p class="plan-desc">Página única rápida para Instagram e agendamentos.</p>
           <div class="price" data-pix="R$ 247|no PIX|ou 10x de R$ 29,70 no cartão (total R$ 297)" data-card="10x de R$ 29,70|total R$ 297|ou R$ 247 à vista no PIX"><div class="price-main"><span>R$ 247</span><small>no PIX</small></div><div class="price-alt">ou 10x de R$ 29,70 no cartão (total R$ 297)</div></div>
@@ -352,7 +404,7 @@ footer .brand span{font-size:18px;color:var(--ink)}
         </div>
         <a class="btn" href="https://wa.me/558194465372?text=Oi!%20Tenho%20interesse%20no%20modelo%20*01%20Bio%20Link%20Pro*%20(R%24%20247%20no%20PIX%20ou%2010x%20no%20cart%C3%A3o)." target="_blank" rel="noopener noreferrer">Escolher Bio Link</a>
       </article>
-      <article class="plan card pop rv" style="--d:90ms">
+      <article class="plan card pop rv lit" style="--d:90ms">
         <span class="badge">Mais Escolhido</span>
         <div>
           <span class="plan-num">02 · CONVERSÃO</span><h3>Landing Page Pro</h3><p class="plan-desc">Site completo de vendas para serviços e negócios locais.</p>
@@ -365,7 +417,7 @@ footer .brand span{font-size:18px;color:var(--ink)}
         </div>
         <a class="btn btn-lime" href="https://wa.me/558194465372?text=Oi!%20Tenho%20interesse%20no%20modelo%20*02%20Landing%20Page%20Pro*%20(R%24%20417%20no%20PIX%20ou%2010x%20no%20cart%C3%A3o)." target="_blank" rel="noopener noreferrer">Escolher Landing Page</a>
       </article>
-      <article class="plan card rv" style="--d:180ms">
+      <article class="plan card rv lit" style="--d:180ms">
         <div>
           <span class="plan-num">03 · CATÁLOGO</span><h3>Site + Vitrine</h3><p class="plan-desc">Vitrine visual de produtos com pedido direto no WhatsApp.</p>
           <div class="price" data-pix="R$ 697|no PIX|ou 10x de R$ 83,70 no cartão (total R$ 837)" data-card="10x de R$ 83,70|total R$ 837|ou R$ 697 à vista no PIX"><div class="price-main"><span>R$ 697</span><small>no PIX</small></div><div class="price-alt">ou 10x de R$ 83,70 no cartão (total R$ 837)</div></div>
@@ -381,9 +433,9 @@ footer .brand span{font-size:18px;color:var(--ink)}
     <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="terms-bar card rv"><span><strong>Hospedagem sem mensalidade inclusa.</strong> Domínio .com.br opcional: <strong>+ R$ 100</strong> (1º ano + DNS/SSL).</span><button type="button" class="btn btn-line btn-sm" data-open-terms>Termos de Serviço</button></div>
     <div class="extras">
-      <div class="extra card rv"><span class="plan-num">+ EXTRA</span><h3>Imagens e textos com IA</h3><p>Sem fotos ou textos? Criamos thumbs, cards e imagens com IA e escrevemos os textos com você. Orçado à parte.</p></div>
-      <div class="extra card rv" style="--d:90ms"><span class="plan-num">+ EXTRA</span><h3>Manutenção mensal</h3><p>R$ 49/mês com até 3 alterações simples por mês. Opcional, cancela quando quiser.</p></div>
-      <div class="extra card rv" style="--d:180ms"><span class="plan-num">+ EXTRA</span><h3>Itens extras na Vitrine</h3><p>Acima dos 15 itens inclusos: R$ 10 por item cadastrado.</p></div>
+      <div class="extra card lit rv"><span class="plan-num">+ EXTRA</span><h3>Imagens e textos com IA</h3><p>Sem fotos ou textos? Criamos thumbs, cards e imagens com IA e escrevemos os textos com você. Orçado à parte.</p></div>
+      <div class="extra card lit rv" style="--d:90ms"><span class="plan-num">+ EXTRA</span><h3>Manutenção mensal</h3><p>R$ 49/mês com até 3 alterações simples por mês. Opcional, cancela quando quiser.</p></div>
+      <div class="extra card lit rv" style="--d:180ms"><span class="plan-num">+ EXTRA</span><h3>Itens extras na Vitrine</h3><p>Acima dos 15 itens inclusos: R$ 10 por item cadastrado.</p></div>
     </div>
   </section>
 
@@ -466,6 +518,11 @@ footer .brand span{font-size:18px;color:var(--ink)}
     },{passive:true});
   }
 
+  var mobile=window.matchMedia('(max-width:720px)').matches;
+  /* no celular os planos entram juntos (o carrossel cuida do resto) */
+  var plansEl=document.getElementById('plans');
+  if(mobile){plansEl.querySelectorAll('.plan.rv').forEach(function(p){p.classList.remove('rv')});plansEl.classList.add('rv')}
+
   /* revelar no scroll (uma vez só) */
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window&&!reduce){
@@ -480,26 +537,106 @@ footer .brand span{font-size:18px;color:var(--ink)}
     var mode=b.dataset.mode;
     document.querySelectorAll('.price').forEach(function(p){
       var parts=p.dataset[mode].split('|'),main=p.querySelector('.price-main'),alt=p.querySelector('.price-alt');
-      main.style.opacity=alt.style.opacity='.3';
+      p.classList.add('swap');
       setTimeout(function(){
         main.querySelector('span').textContent=parts[0];
         var sm=main.querySelector('small');sm.textContent=parts[1];sm.hidden=!parts[1];
-        alt.textContent=parts[2];main.style.opacity=alt.style.opacity='1';
-      },120);
+        alt.textContent=parts[2];p.classList.remove('swap');
+      },reduce?0:280);
     });
   })});
 
-  /* carrossel no celular: abre no Mais Escolhido + bolinhas */
-  var plans=document.getElementById('plans'),cards=plans.querySelectorAll('.plan'),dots=document.querySelectorAll('#dots span');
-  function center(el){plans.scrollLeft=el.offsetLeft-(plans.clientWidth-el.offsetWidth)/2}
-  function mark(){
+  /* carrossel no celular: meio em destaque, laterais pela metade, arrasto com inércia e encaixe macio */
+  var plans=plansEl,cards=plans.querySelectorAll('.plan'),dots=document.querySelectorAll('#dots span');
+  var anim=null,idle=null,active=-1;
+  function isCar(){return plans.scrollWidth>plans.clientWidth+4}
+  function targetOf(el){return el.offsetLeft-(plans.clientWidth-el.offsetWidth)/2}
+  function nearest(){
     var mid=plans.scrollLeft+plans.clientWidth/2,best=0,bd=1e9;
     cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
-    dots.forEach(function(d,i){d.classList.toggle('on',i===best)});
+    return best;
   }
-  function init(){if(plans.scrollWidth>plans.clientWidth+4){center(plans.querySelector('.pop'))}mark()}
-  plans.addEventListener('scroll',function(){window.requestAnimationFrame(mark)},{passive:true});
+  function paint(){
+    if(!isCar()){cards.forEach(function(c){c.style.transform=c.style.opacity=''});return}
+    var mid=plans.scrollLeft+plans.clientWidth/2;
+    cards.forEach(function(c){
+      var d=Math.min(Math.abs(c.offsetLeft+c.offsetWidth/2-mid)/(c.offsetWidth+10),1),k=1-d*d*(3-2*d);
+      c.style.transform='scale('+(.88+.12*k).toFixed(4)+')';
+      c.style.opacity=(.45+.55*k).toFixed(3);
+    });
+    var n=nearest();if(n!==active){active=n;dots.forEach(function(d,i){d.classList.toggle('on',i===n)})}
+  }
+  function glide(to,ms){
+    if(anim)cancelAnimationFrame(anim);
+    var from=plans.scrollLeft,t0=null,dist=to-from;if(Math.abs(dist)<1){anim=null;return}
+    if(reduce){plans.scrollLeft=to;return}
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/ms,1),e=1-Math.pow(1-p,4);plans.scrollLeft=from+dist*e;if(p<1){anim=requestAnimationFrame(f)}else{anim=null}}
+    anim=requestAnimationFrame(f);
+  }
+  function settle(){if(isCar()&&!touching)glide(targetOf(cards[nearest()]),520)}
+  var touching=false;
+  plans.addEventListener('touchstart',function(){touching=true;if(anim){cancelAnimationFrame(anim);anim=null}clearTimeout(idle)},{passive:true});
+  plans.addEventListener('touchend',function(){touching=false;clearTimeout(idle);idle=setTimeout(settle,140)},{passive:true});
+  plans.addEventListener('scroll',function(){
+    requestAnimationFrame(paint);
+    if(!anim&&!touching){clearTimeout(idle);idle=setTimeout(settle,140)}
+  },{passive:true});
+  /* arrastar com o mouse (computador em tela estreita) */
+  var drag=null;
+  plans.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||!isCar())return;
+    if(anim){cancelAnimationFrame(anim);anim=null}
+    drag={x:e.clientX,s:plans.scrollLeft,v:0,lx:e.clientX,lt:performance.now(),moved:false};
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!drag)return;var now=performance.now(),dx=e.clientX-drag.x;
+    if(Math.abs(dx)>4)drag.moved=true;
+    plans.scrollLeft=drag.s-dx;drag.v=(e.clientX-drag.lx)/Math.max(now-drag.lt,1);drag.lx=e.clientX;drag.lt=now;
+  });
+  window.addEventListener('pointerup',function(){
+    if(!drag)return;var v=drag.v,moved=drag.moved;drag=null;
+    if(!moved)return;
+    plans.dataset.block='1';setTimeout(function(){delete plans.dataset.block},0);
+    var proj=plans.scrollLeft-v*260,mid=proj+plans.clientWidth/2,best=0,bd=1e9;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    glide(targetOf(cards[best]),650);
+  });
+  plans.addEventListener('click',function(e){if(plans.dataset.block){e.preventDefault();e.stopPropagation()}},true);
+  dots.forEach(function(d,i){d.parentElement.style.pointerEvents='auto';d.style.cursor='pointer';d.addEventListener('click',function(){glide(targetOf(cards[i]),600)})});
+  function init(){if(isCar()){plans.scrollLeft=targetOf(plans.querySelector('.pop'))}paint()}
   init();window.addEventListener('load',init);
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(init,150)});
+
+  /* celulares dos projetos: só rodam quando aparecem na tela */
+  var caseEls=document.querySelectorAll('.case');
+  if('IntersectionObserver' in window&&!reduce){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.25});
+    caseEls.forEach(function(c){cio.observe(c)});
+  }
+
+  /* brilho que segue o dedo/mouse + 3D leve no computador */
+  document.querySelectorAll('.lit').forEach(function(el){
+    var r=null,raf=0,lx=0,ly=0;
+    function upd(){raf=0;el.style.setProperty('--lx',lx+'px');el.style.setProperty('--ly',ly+'px')}
+    el.addEventListener('pointerenter',function(){r=el.getBoundingClientRect();el.classList.add('glow-on')});
+    el.addEventListener('pointermove',function(e){if(!r)r=el.getBoundingClientRect();lx=e.clientX-r.left;ly=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    el.addEventListener('pointerleave',function(){el.classList.remove('glow-on');r=null});
+    el.addEventListener('pointercancel',function(){el.classList.remove('glow-on');r=null});
+  });
+  window.addEventListener('scroll',function(){document.querySelectorAll('.glow-on').forEach(function(el){el.classList.remove('glow-on')})},{passive:true});
+  if(fine&&!reduce){
+    document.querySelectorAll('.plan,.case').forEach(function(el){
+      var tx=0,ty=0,cx=0,cy=0,run=false,on=false;
+      function loop(){
+        cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+        el.style.transform='perspective(1000px) rotateX('+(-cy*5).toFixed(3)+'deg) rotateY('+(cx*6).toFixed(3)+'deg) translateY('+(on?-4:0)+'px)';
+        if(on||Math.abs(cx)+Math.abs(cy)>.002){requestAnimationFrame(loop)}else{run=false;el.style.transform='';el.style.transition=''}
+      }
+      el.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||!el.classList.contains('in')||isCar())return;on=true;el.style.transition='border-color .5s ease,box-shadow .5s ease';if(!run){run=true;requestAnimationFrame(loop)}});
+      el.addEventListener('pointermove',function(e){if(!on)return;var b=el.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5});
+      el.addEventListener('pointerleave',function(){on=false;tx=ty=0});
+    });
+  }
 
   /* FAQ */
   document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){

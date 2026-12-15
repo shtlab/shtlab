@@ -39,6 +39,9 @@
     var mk = el('div', 'gen-mark'), im = document.createElement('img'); im.src = 'fotos/logo.png'; im.alt = ''; im.decoding = 'async'; mk.appendChild(im); bg.appendChild(mk);
     tex.appendChild(bg); tex.style.display = 'block';
     var wrap = hero.querySelector('.wrap');
+    /* foto do topo solta, em tela cheia (fora do .wrap, que tem parallax) */
+    var hf = hero.querySelector('.hero-f');
+    if (hf) { hero.insertBefore(hf, hero.firstChild); hero.classList.add('hero--full'); }
 
     /* credencial logo abaixo do topo (só o que o cliente informou) */
     if (!document.querySelector('.cred-bar')) {
@@ -55,13 +58,14 @@
       rv.appendChild(el('span', 'kick', 'Passo a passo'));
       var h2 = el('h2', 'dp'); h2.id = 'como-t'; h2.appendChild(document.createTextNode('Como ')); var em = el('em', 'ac', 'funciona'); h2.appendChild(em); rv.appendChild(h2);
       sh.appendChild(rv); w.appendChild(sh);
-      var passos = el('div', 'passos');
+      var passos = el('ol', 'tl rv');
       [['01', 'Avaliação e plano', 'Um planejamento individual, feito de acordo com as tuas necessidades, limitações e objetivos.'],
        ['02', 'Treino', 'Sessões presenciais, a domicílio ou online, com acompanhamento de perto.'],
        ['03', 'Aplicativo', 'Tu acompanha os treinos e consulta as orientações prescritas direto no aplicativo.'],
        ['04', 'Evolução', 'Avaliação a cada três meses pra acompanhar o resultado e ajustar o treinamento.']].forEach(function (p, i) {
-        var d = el('article', 'passo rv'); d.appendChild(el('b', null, p[0])); d.appendChild(el('h3', 'dp', p[1])); d.appendChild(el('p', null, p[2]));
-        d.style.setProperty('--d', (i * 90) + 'ms'); passos.appendChild(d);
+        var d = el('li', 'tl-i'); d.style.setProperty('--k', i);
+        d.appendChild(el('span', 'tl-n', p[0])); var bx = el('div', 'tl-b'); bx.appendChild(el('h3', 'dp', p[1])); bx.appendChild(el('p', null, p[2])); d.appendChild(bx);
+        passos.appendChild(d);
       });
       w.appendChild(passos); sec.appendChild(w);
       planos.insertAdjacentElement('afterend', sec);
@@ -80,19 +84,36 @@
     });
     /* observador próprio pros elementos que eu criei */
     if ('IntersectionObserver' in window && !RM) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); }); }, { rootMargin: '-4% 0px -8% 0px' });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '-4% 0px -8% 0px' });
       document.querySelectorAll('.como .rv').forEach(function (e) { io.observe(e); });
     } else document.querySelectorAll('.como .rv').forEach(function (e) { e.classList.add('in'); });
+
+    /* 4b) valores: toque/clique marca o plano escolhido (um por grupo), bem suave */
+    document.querySelectorAll('.plans').forEach(function (pl) {
+      var ps = Array.prototype.slice.call(pl.querySelectorAll('.plan'));
+      ps.forEach(function (c) {
+        c.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          var on = !c.classList.contains('sel');
+          ps.forEach(function (x) { x.classList.remove('sel'); });
+          pl.classList.toggle('has-sel', on); if (on) c.classList.add('sel');
+        });
+      });
+    });
 
     /* 5) cartões das áreas: no celular, toque abre um e fecha os outros */
     var cards = Array.prototype.slice.call(document.querySelectorAll('.svc .card'));
     if (cards.length) {
-      if (matchMedia('(max-width:900px)').matches) cards[0].classList.add('open');
+      var mq = matchMedia('(max-width:900px)');
+      function aria() { cards.forEach(function (x) { x.setAttribute('aria-expanded', x.classList.contains('open') ? 'true' : 'false'); }); }
+      if (mq.matches) cards[0].classList.add('open');
       cards.forEach(function (c) {
-        c.setAttribute('tabindex', '0');
-        c.addEventListener('click', function () { if (!matchMedia('(max-width:900px)').matches) return; var abre = !c.classList.contains('open'); cards.forEach(function (x) { x.classList.remove('open'); }); if (abre) c.classList.add('open'); });
+        var pp = c.querySelector('.svc-b p'); if (pp && !pp.firstElementChild) { var sp = el('span', null, pp.textContent); pp.textContent = ''; pp.appendChild(sp); }
+        c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+        c.addEventListener('click', function () { if (!mq.matches) return; var abre = !c.classList.contains('open'); cards.forEach(function (x) { x.classList.remove('open'); }); if (abre) c.classList.add('open'); aria(); });
         c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
       });
+      aria();
     }
 
     /* 6) botão pro termo na seção "Mais que uma aula" */
@@ -131,7 +152,13 @@
     if (fab && 'IntersectionObserver' in window) {
       var vis = new Set();
       var fo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); fab.classList.toggle('fab-hide', vis.size > 0); });
-      ['#formulario .form-w', '#faq .acc', 'footer.ft'].forEach(function (q) { var t = document.querySelector(q); if (t) fo.observe(t); });
+      ['#formulario .form-w', 'footer.ft'].forEach(function (q) { var t = document.querySelector(q); if (t) fo.observe(t); });
+    }
+
+    /* animações contínuas param quando a seção sai da tela */
+    if ('IntersectionObserver' in window) {
+      var po = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('pz', !e.isIntersecting); }); }, { rootMargin: '80px' });
+      po.observe(hero); var sv = document.querySelector('.svc'); if (sv) po.observe(sv);
     }
 
     /* 8) parallax leve e luz que segue o mouse/dedo */
@@ -141,7 +168,7 @@
         if (tk) return; tk = true;
         requestAnimationFrame(function () {
           tk = false; var y = Math.min(scrollY, innerHeight);
-          if (wrap) { wrap.style.transform = 'translateY(' + (y * .12) + 'px)'; wrap.style.opacity = String(Math.max(0, 1 - y / (innerHeight * .95))); }
+          if (wrap) { wrap.style.transform = 'translateY(' + (y * .06) + 'px)'; wrap.style.opacity = String(Math.max(.55, 1 - y / (innerHeight * 2.2))); }
         });
       }, { passive: true });
       hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });

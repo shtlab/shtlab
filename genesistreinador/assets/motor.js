@@ -67,6 +67,11 @@
   function foto(src, alt, extra) {
     if (vazio(src)) return null;
     var i = h('img', Object.assign({ src: src, alt: alt || '', loading: 'lazy', decoding: 'async' }, extra || {}));
+    /* versões menores das fotos de IA (nome-540 / nome-800): o aparelho baixa só o tamanho que precisa */
+    if (/^img\/ia\/[^?#]+\.webp$/.test(src) && !/-(540|800)\.webp$/.test(src)) {
+      i.setAttribute('srcset', src.replace(/\.webp$/, '-540.webp') + ' 540w, ' + src.replace(/\.webp$/, '-800.webp') + ' 800w, ' + src + ' 1080w');
+      if (!i.getAttribute('sizes')) i.setAttribute('sizes', '(max-width:900px) 100vw, 45vw');
+    }
     i.addEventListener('error', function () {
       var box = i.parentElement;
       if (/^img\/ia\//.test(src)) { /* espaço reservado pras imagens de IA que ainda vão chegar */
@@ -210,7 +215,7 @@
             alvo ? h('a.btn.b-ac', { href: alvo }, h('span', { text: c.botao.texto || 'Ver mais' }), ico('ar', 'ar')) : null,
             waBtn('btn.' + (alvo ? 'b-gh' : 'b-ac'), c.textoWhatsApp || 'Chamar no WhatsApp')),
           (function () { var s = stEl(); if (s) s.classList.add('ani'), s.style.setProperty('--i', 4); return s; })()),
-        vazio(c.foto) ? null : h('div.hero-f' + (lay === 'fundo' ? '' : '.ani'), { style: '--i:2' }, foto(c.foto, c.fotoDescricao || C.nome, { loading: 'eager', fetchpriority: 'high' }))));
+        vazio(c.foto) ? null : h('div.hero-f' + (lay === 'fundo' ? '' : '.ani'), { style: '--i:2' }, foto(c.foto, c.fotoDescricao || C.nome, { loading: 'eager', fetchpriority: 'high', sizes: '(max-width:900px) 100vw, 50vw' }))));
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
     return el;
   }
@@ -510,7 +515,7 @@
   /* revelar no scroll: entra e sai */
   var rv = $$('.rv');
   if ('IntersectionObserver' in window && !RM) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); }); }, { threshold: 0, rootMargin: '-4% 0px -8% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '-4% 0px -8% 0px' });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 

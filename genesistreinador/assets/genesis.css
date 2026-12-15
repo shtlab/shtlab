@@ -400,3 +400,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,64px) + 8px)}
   .svc .card.open .svc-b p{grid-template-rows:1fr;max-height:none;opacity:1;margin-top:10px}
   .svc .card:not(.open) .svc-f::after{background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.5) 55%,rgba(0,0,0,.25))}
 }
+
+/* idade ao digitar a data de nascimento */
+.fm-age{min-height:1.2em;font-size:13.5px;font-weight:700;color:#ef4444;transition:opacity .6s var(--soft)}
+.fm-age.ok{color:#7ee2a8}
+.fm-age:empty{min-height:0}

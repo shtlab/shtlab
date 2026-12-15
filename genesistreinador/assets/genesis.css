@@ -1,3 +1,4 @@
+@font-face{font-family:'UnifrakturCook';font-style:normal;font-weight:700;font-display:swap;src:url(fontes/unifraktur.woff2) format('woff2')}
 /* Gênesis Treinador: camada de movimento sóbria sobre o motor */
 :root{--neon:#ff2d2d;--neon2:rgba(255,45,45,.4)}
 html,body{overflow-x:clip}
@@ -95,8 +96,8 @@ html,body{overflow-x:clip}
 .gft .g-links a,.gft .g-links button{color:inherit;transition:color .3s}
 .gft .g-links a:hover,.gft .g-links button:hover{color:#fff}
 .gft .g-sig{width:100%;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;color:var(--mu)}
-.gft .g-sig a{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:17px;letter-spacing:.02em}
-.gft .g-sig img{width:46px;height:46px;transition:transform .6s var(--e)}
+.gft .g-sig a{display:inline-flex;flex-direction:row;align-items:center;gap:10px;color:#fff;font-family:'UnifrakturCook',serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:.005em}
+.gft .g-sig img{width:34px;height:34px;transition:transform .6s var(--e)}
 .gft .g-sig a:hover img{transform:translateY(-3px) rotate(-6deg)}
 
 /* ---------- único botão verde: redondo, canto inferior direito ---------- */
@@ -160,4 +161,23 @@ html,body{overflow-x:clip}
   .svc .card:hover:not(.open) .svc-f img{filter:grayscale(.75) brightness(.55);transform:none}
   .svc .card:hover:not(.open) .svc-b h3::before{width:28px}
   .svc .card:hover:not(.open),.svc .card:focus-within:not(.open){border-color:rgba(255,255,255,.1)}
+}
+
+/* ---------- rodada enxuta: credencial, rolagem, botão verde, cabeçalho ---------- */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,64px) + 8px)}
+.cred{position:relative;z-index:2;border-block:1px solid rgba(255,255,255,.08);background:#0d0d0d}
+.cred ul{list-style:none;margin:0 auto;padding:16px 0;width:var(--w);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.cred li{display:inline-flex;align-items:center;gap:10px}
+.cred li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.fab{transition:opacity .4s ease,transform .5s var(--e)}
+.fab.fab-hide{opacity:0!important;pointer-events:none;transform:scale(.8)!important}
+.svc .card:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.faq .acc-q .t{font-size:clamp(17px,2vw,22px)}
+@media (max-width:760px){
+  .hdr .btn{display:inline-flex;margin-left:auto;margin-right:10px;min-height:38px;padding:8px 14px;font-size:13px}
+  .hdr .btn svg{width:16px;height:16px}
+  .fab{width:56px;height:56px;bottom:max(18px,env(safe-area-inset-bottom))}
+  .fab svg{width:29px;height:29px}
+  .gft{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .cred ul{justify-content:flex-start;gap:6px 22px;font-size:12px;padding:14px 0}
 }

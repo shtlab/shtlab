@@ -40,6 +40,13 @@
     tex.appendChild(bg); tex.style.display = 'block';
     var wrap = hero.querySelector('.wrap');
 
+    /* credencial logo abaixo do topo (só o que o cliente informou) */
+    if (!document.querySelector('.cred')) {
+      var cr = el('section', 'cred'); cr.setAttribute('aria-label', 'Credenciais'); var ul = el('ul');
+      ['Certificação CFSC e DX', 'Presencial, a domicílio e online', 'Salgado, Caruaru'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      cr.appendChild(ul); hero.insertAdjacentElement('afterend', cr);
+    }
+
     /* 3) seção "Como funciona" (tirada do termo de comprometimento) */
     var planos = document.getElementById('planos');
     if (planos) {
@@ -58,6 +65,7 @@
       });
       w.appendChild(passos); sec.appendChild(w);
       planos.insertAdjacentElement('afterend', sec);
+      document.querySelectorAll('.nav a[href="#planos"], #mnav a[href="#planos"]').forEach(function (a) { var l = a.cloneNode(false); l.href = '#como'; l.textContent = 'Como funciona'; a.insertAdjacentElement('afterend', l); });
     }
 
     /* 4) cascata alternando os lados */
@@ -116,6 +124,14 @@
       sa.appendChild(simg); sa.appendChild(el('span', null, 'shtlab')); sg.appendChild(el('span', null, 'Site feito pela')); sg.appendChild(sa);
       wr.appendChild(sg);
       ft.className = 'ft gft'; ft.replaceChildren(wr);
+    }
+
+    /* botão verde some quando o formulário ou o rodapé estão na tela (não cobre os botões) */
+    var fab = document.querySelector('.fab');
+    if (fab && 'IntersectionObserver' in window) {
+      var vis = new Set();
+      var fo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); fab.classList.toggle('fab-hide', vis.size > 0); });
+      ['#formulario .form-w', '#faq .acc', 'footer.ft'].forEach(function (q) { var t = document.querySelector(q); if (t) fo.observe(t); });
     }
 
     /* 8) parallax leve e luz que segue o mouse/dedo */

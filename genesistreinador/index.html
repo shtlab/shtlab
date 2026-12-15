@@ -52,7 +52,7 @@ window.SITE = {
   horarios: { seg: "", ter: "", qua: "", qui: "", sex: "", sab: "", dom: "" },
   endereco: { rua: "", bairro: "Salgado", cidade: "Caruaru", uf: "PE", cep: "", complemento: "", mapa: "" },
 
-  ordem: ["servicos", "planos", "sobre", "formulario"],
+  ordem: ["servicos", "planos", "sobre", "faq", "formulario"],
 
   secoes: {
     servicos: {
@@ -73,8 +73,8 @@ window.SITE = {
           { etiqueta: "Mensal", nome: "2 dias na semana", preco: "480,00", periodo: "/mês", nota: "", itens: ["2 treinos por semana", "Aplicativo de treinos", "Avaliação a cada 3 meses"], destaque: false },
           { etiqueta: "Avulsa", nome: "Aula avulsa", preco: "65,00", periodo: "/aula", nota: "", itens: [], destaque: false }
         ] },
-        { nome: "Consultoria online", descricao: "", planos: [
-          { etiqueta: "Online", nome: "Avaliação + acompanhamento", preco: "170,00", periodo: "", nota: "Evolução dos treinos a cada 3 a 4 semanas, com taxa de R$ 30,00 por mês.", itens: ["Avaliação inclusa", "Evolução dos treinos a cada 3 a 4 semanas", "Taxa de R$ 30,00 por mês"], destaque: false }
+        { nome: "Online", descricao: "", planos: [
+          { etiqueta: "Online", nome: "Consultoria + avaliação", preco: "170,00", periodo: "", nota: "Evolução dos treinos a cada 3 a 4 semanas, com taxa de R$ 30,00 por mês.", itens: ["Avaliação inclusa", "Evolução dos treinos a cada 3 a 4 semanas", "Taxa de R$ 30,00 por mês"], destaque: false }
         ] }
       ],
       tituloExtras: "", extras: []
@@ -96,7 +96,17 @@ window.SITE = {
       exigirRegulamento: true
     },
     local: { chamada: "Onde atendo", titulo: "Localização", texto: "Atendimento presencial no bairro do Salgado, em Caruaru, além de treinos a domicílio e online." },
-    faq: { chamada: "", titulo: "", texto: "", itens: [] }
+    faq: {
+      chamada: "Dúvidas", titulo: "Perguntas *frequentes*", texto: "",
+      itens: [
+        { pergunta: "Quando eu faço o pagamento?", resposta: "Os pagamentos são feitos entre os dias 01 e 10 de cada mês." },
+        { pergunta: "Posso repor uma aula?", resposta: "Pode, dentro do próprio mês, até duas aulas por mês, em caso de doença ou problemas pessoais." },
+        { pergunta: "Posso chegar atrasado?", resposta: "Existe tolerância de até 20 minutos após o horário combinado. Passou disso, a aula é considerada realizada, sem reposição." },
+        { pergunta: "E se eu precisar faltar?", resposta: "Avisa com pelo menos 2 horas de antecedência. Sem aviso nesse prazo, a aula é considerada realizada, sem reposição." },
+        { pergunta: "Como funcionam as avaliações?", resposta: "Acontecem a cada três meses, pra acompanhar a tua evolução e ajustar o planejamento do treinamento quando preciso." },
+        { pergunta: "Como cancelo o serviço?", resposta: "O cancelamento deve ser comunicado com, no mínimo, um mês de antecedência." }
+      ]
+    }
   },
 
   regulamento: { titulo: "Termo de comprometimento", itens: [

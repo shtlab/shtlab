@@ -133,7 +133,7 @@
       wr.appendChild(el('p', 'g-nome', C.nome)); wr.appendChild(el('p', 'g-loc', C.rodape));
       var bt = el('div', 'g-btns');
       if (ig) { var a = el('a', 'btn b-ac'); a.href = 'https://instagram.com/' + encodeURIComponent(ig); a.target = '_blank'; a.rel = 'noopener'; if (svgIg) a.insertAdjacentHTML('beforeend', svgIg); a.appendChild(el('span', null, '@' + ig)); bt.appendChild(a); }
-      if (fone) { var a2 = el('a', 'btn b-gh'); a2.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(C.mensagemWhatsApp || ''); a2.target = '_blank'; a2.rel = 'noopener'; if (svgWa) a2.insertAdjacentHTML('beforeend', svgWa); a2.appendChild(el('span', null, 'Chamar no WhatsApp')); bt.appendChild(a2); }
+      if (fone) { var a2 = el('a', 'btn b-gh'); a2.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent('Oi, Gênesis! Estou vendo o seu site e queria tirar uma dúvida.'); a2.target = '_blank'; a2.rel = 'noopener'; if (svgWa) a2.insertAdjacentHTML('beforeend', svgWa); a2.appendChild(el('span', null, 'Chamar no WhatsApp')); bt.appendChild(a2); }
       wr.appendChild(bt);
       var lk = el('div', 'g-links');
       [['#servicos', 'Áreas'], ['#planos', 'Valores'], ['#como', 'Como funciona'], ['#sobre', 'Sobre'], ['#formulario', 'Contato']].forEach(function (l) { if (document.querySelector(l[0])) { var x = el('a', null, l[1]); x.href = l[0]; lk.appendChild(x); } });

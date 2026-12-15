@@ -284,7 +284,7 @@
         var e = x.nome + (x.preco ? ' (' + x.preco + ')' : '');
         var inner = [h('div', null, h('strong', { text: x.nome }), x.descricao ? h('small', { text: x.descricao }) : null), x.preco ? h('span.pr', { text: x.preco }) : null];
         return temForm ? h('a.extra.card.lit.rv.esc', { href: '#formulario', 'data-escolha': e, style: '--d:' + i * 70 + 'ms' }, inner)
-                       : h('a.extra.card.lit.rv', { href: wa('Olá! Vi no site e tenho interesse em: ' + e), target: '_blank', rel: 'noopener', style: '--d:' + i * 70 + 'ms' }, inner);
+                       : h('a.extra.card.lit.rv', { href: wa('Oi, Gênesis! Vim pelo seu site e tenho interesse em ' + e + '.'), target: '_blank', rel: 'noopener', style: '--d:' + i * 70 + 'ms' }, inner);
       })));
     s.appendChild(w); return s;
   };
@@ -349,6 +349,26 @@
     var f = h('form.fm.card.rv', { novalidate: true, 'aria-label': c.titulo || 'Contato' }, h('div.fm-top', null, h('span', null, 'Etapa ', nEl, ' de ' + tot), bk), bar);
     var nome = h('input', { id: 'fm-nome', type: 'text', autocomplete: 'name', maxlength: '60', required: true });
     var obs = h('textarea', { id: 'fm-obs', maxlength: '500' });
+    /* data de nascimento: máscara dd/mm/aaaa + idade na hora (nada é guardado) */
+    var nasc = h('input', { id: 'fm-nasc', type: 'text', inputmode: 'numeric', autocomplete: 'bday', maxlength: '10', placeholder: 'dd/mm/aaaa', required: true });
+    var idadeEl = h('span.fm-age', { 'aria-live': 'polite' });
+    var idade = null;
+    function calcIdade(v) {
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return null;
+      var d = +m[1], mo = +m[2], y = +m[3], t = new Date();
+      var dt = new Date(y, mo - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+      var a = t.getFullYear() - y; if (t.getMonth() < mo - 1 || (t.getMonth() === mo - 1 && t.getDate() < d)) a--;
+      return (a < 0 || a > 110) ? null : a;
+    }
+    nasc.addEventListener('input', function () {
+      var dg = nasc.value.replace(/\D/g, '').slice(0, 8), o = dg.slice(0, 2);
+      if (dg.length > 2) o += '/' + dg.slice(2, 4); if (dg.length > 4) o += '/' + dg.slice(4);
+      nasc.value = o; idade = calcIdade(o);
+      nasc.parentElement.classList.remove('err');
+      idadeEl.textContent = idade !== null ? (idade === 1 ? 'Você tem 1 ano' : 'Você tem ' + idade + ' anos') : (o.length === 10 ? 'Confere essa data' : '');
+      idadeEl.classList.toggle('ok', idade !== null);
+    });
     var agree = c.exigirRegulamento && arr((C.regulamento || {}).itens).length ? h('input', { type: 'checkbox', id: 'fm-ok' }) : null;
     var msg = h('p.fm-msg', { role: 'alert' });
     passos.forEach(function (p, i) {
@@ -356,6 +376,7 @@
       if (p.k === 'fim') {
         add(fs, [h('legend', { text: c.tituloFinal || 'Pra finalizar' }),
           h('div.fl', null, h('label', { for: 'fm-nome', text: 'Seu nome' }), nome),
+          h('div.fl', null, h('label', { for: 'fm-nasc', text: 'Data de nascimento' }), nasc, idadeEl),
           h('div.fl', null, h('label', { for: 'fm-obs', text: c.rotuloObservacao || 'Quer contar mais alguma coisa? (opcional)' }), obs),
           agree ? h('label.agree', null, agree, h('span', null, 'Li e concordo com o ', h('button.lk', { type: 'button', 'data-reg': true, text: (C.regulamento && C.regulamento.titulo) || 'regulamento' }))) : null,
           msg, h('button.btn.b-ac', { type: 'submit' }, ico('wa'), h('span', { text: c.textoEnviar || 'Enviar pelo WhatsApp' }))]);
@@ -388,14 +409,20 @@
       var nm = nome.value.trim().replace(/\s+/g, ' ');
       if (nm.length < 2) { nome.parentElement.classList.add('err'); msg.textContent = 'Coloca teu nome, por favor.'; nome.focus(); return; }
       nome.parentElement.classList.remove('err');
+      if (idade === null) { nasc.parentElement.classList.add('err'); msg.textContent = 'Coloca uma data de nascimento válida (dd/mm/aaaa).'; nasc.focus(); return; }
       if (agree && !agree.checked) { msg.textContent = 'Precisa aceitar o regulamento pra continuar.'; return; }
-      var L = [c.saudacao || ('Olá! Vim pelo site ' + (C.nome ? 'de ' + C.nome : '') + '.').replace(/\s+\./, '.'), '', 'Nome: ' + nm];
-      passos.forEach(function (p) { if (resp[p.k]) L.push(p.t.replace(/[?:]\s*$/, '') + ': ' + resp[p.k]); });
-      if (obs.value.trim()) L.push('Obs: ' + obs.value.trim());
+      var esc = escolhas.filter(function (e) { return e.v === resp.esc; })[0];
+      var L = [(c.saudacao || 'Oi!') + ' Vim pelo seu site e quero começar. Seguem meus dados:', '', 'Nome: ' + nm, 'Idade: ' + idade + (idade === 1 ? ' ano' : ' anos')];
+      if (esc) L.push('Plano: ' + esc.t.replace(/^.*•\s*/, '') + (esc.p ? ' (' + esc.p + ')' : ''));
+      passos.forEach(function (p) {
+        if (!resp[p.k] || p.k === 'esc') return;
+        L.push((/prefere treinar/i.test(p.t) ? 'Modalidade' : p.t.replace(/[?:]\s*$/, '')) + ': ' + resp[p.k]);
+      });
+      if (obs.value.trim()) L.push('Observação: ' + obs.value.trim());
       var link = wa(L.join('\n'));
       var w = window.open(link, '_blank');
       if (w) { try { w.opener = null; } catch (er) { } } else location.href = link;
-      f.replaceChildren(h('div.fm-ok', null, ico('ck'), h('h3.dp', { text: 'Mensagem pronta!' }), h('p', { text: 'Abrimos o WhatsApp com tudo preenchido. É só apertar enviar.' }),
+      f.replaceChildren(h('div.fm-ok', null, ico('ck'), h('h3.dp', { text: 'Mensagem pronta!' }), h('p', { text: 'Tudo certo! O WhatsApp abriu com a mensagem pronta, é só enviar.' }),
         h('a.btn.b-gh', { href: link, target: '_blank', rel: 'noopener' }, ico('wa'), h('span', { text: 'Abrir de novo' }))));
     });
     /* botões "Escolher" dos planos já marcam a opção aqui */
@@ -480,7 +507,7 @@
       C.creditos === false ? null : h('a', { href: 'https://www.shtlab.com.br', target: '_blank', rel: 'noopener', text: 'Site feito pela shtlab' }))));
 
   /* WhatsApp fixo */
-  var fab = h('a.fab', { href: wa(), target: '_blank', rel: 'noopener', 'aria-label': 'WhatsApp' }, ico('wa'), 'WhatsApp');
+  var fab = h('a.fab', { href: wa('Oi, Gênesis! Vim pelo seu site e queria conversar sobre os treinos.'), target: '_blank', rel: 'noopener', 'aria-label': 'WhatsApp' }, ico('wa'), 'WhatsApp');
   var cta = C.botaoCelular || (temForm ? { texto: 'Fale com a gente', secao: 'formulario' } : null);
   var mbar = h('div.mbar', null, cta && cta.secao ? h('a.btn.b-ac', { href: '#' + cta.secao, text: cta.texto || 'Ver mais' }) : waBtn('btn.b-ac', 'Chamar no WhatsApp'), cta && cta.secao ? h('a.btn.wa', { href: wa(), target: '_blank', rel: 'noopener', 'aria-label': 'WhatsApp' }, ico('wa')) : null);
 

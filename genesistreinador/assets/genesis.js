@@ -119,9 +119,9 @@
       var t = el('button', null, 'Termo de comprometimento'); t.type = 'button'; t.setAttribute('data-reg', '1'); lk.appendChild(t);
       wr.appendChild(lk);
       var sg = el('div', 'g-sig'); sg.appendChild(el('span', null, '© ' + new Date().getFullYear() + ' ' + (C.nome || '')));
-      var sa = el('a'); sa.href = 'https://www.shtlab.com.br'; sa.target = '_blank'; sa.rel = 'noopener'; sa.setAttribute('aria-label', 'Site feito pela shtlab');
-      var simg = document.createElement('img'); simg.src = 'fotos/shtlab.webp'; simg.alt = ''; simg.width = 46; simg.height = 46; simg.loading = 'lazy';
-      sa.appendChild(simg); sa.appendChild(el('span', null, 'shtlab')); sg.appendChild(el('span', null, 'Site feito pela')); sg.appendChild(sa);
+      var sp = el('p', 'sig'); sp.appendChild(el('span', 'sig-t', 'Desenvolvido por'));
+      var sa = el('a', 'sig-l'); sa.href = 'https://www.shtlab.com.br'; sa.target = '_blank'; sa.rel = 'noopener'; sa.setAttribute('aria-label', 'Desenvolvido por shtlab');
+      var sm = el('span', 'sig-m'); sm.setAttribute('aria-hidden', 'true'); sa.appendChild(sm); sa.appendChild(el('span', 'sig-w', 'shtlab')); sp.appendChild(sa); sg.appendChild(sp);
       wr.appendChild(sg);
       ft.className = 'ft gft'; ft.replaceChildren(wr);
     }

@@ -33,15 +33,15 @@ window.SITE = {
   instagram: "@genesistreinador",
   logo: "fotos/logo.png",
   documento: "",
-  rodape: "Gênesis Treinador • Caruaru, PE",
+  rodape: "Salgado, Caruaru • PE",
   tipoGoogle: "HealthClub",
   fuso: "America/Recife",
-  creditos: true,
+  creditos: false,
 
   visual: { estilo: "impacto", corDestaque: "#DC2626", corFundo: "#0A0A0A", tema: "escuro", cantos: "suaves", hero: "lado" },
 
   hero: {
-    chamada: "Personal trainer • Caruaru",
+    chamada: "Personal trainer • Salgado, Caruaru",
     titulo: "Da *reabilitação* à performance.",
     texto: "Performance esportiva, reabilitação e qualidade de vida. Treino presencial, a domicílio e online.",
     foto: "img/ia/personal-topo.webp", fotoDescricao: "Gênesis, personal trainer",
@@ -52,16 +52,16 @@ window.SITE = {
   horarios: { seg: "", ter: "", qua: "", qui: "", sex: "", sab: "", dom: "" },
   endereco: { rua: "", bairro: "Salgado", cidade: "Caruaru", uf: "PE", cep: "", complemento: "", mapa: "" },
 
-  ordem: ["servicos", "planos", "sobre", "formulario", "local"],
+  ordem: ["servicos", "planos", "sobre", "formulario"],
 
   secoes: {
     servicos: {
       chamada: "Áreas de atuação", titulo: "Com o que eu *trabalho*", texto: "",
       estilo: "cards",
       itens: [
-        { nome: "Performance esportiva", descricao: "", preco: "", foto: "img/ia/card-performance.webp" },
-        { nome: "Reabilitação", descricao: "", preco: "", foto: "img/ia/card-reabilitacao.webp" },
-        { nome: "Qualidade de vida", descricao: "", preco: "", foto: "img/ia/card-qualidade.webp" }
+        { nome: "Performance esportiva", descricao: "Planejamento individualizado, avaliações e ajustes de carga pra evoluir rumo ao teu objetivo esportivo.", preco: "", foto: "img/ia/card-performance.webp" },
+        { nome: "Reabilitação", descricao: "Treino que respeita limitações e necessidades de cada aluno, com acompanhamento de perto da tua evolução.", preco: "", foto: "img/ia/card-reabilitacao.webp" },
+        { nome: "Qualidade de vida", descricao: "Treino pensado pra tua rotina e teus objetivos, com avaliação a cada três meses pra ajustar o caminho.", preco: "", foto: "img/ia/card-qualidade.webp" }
       ]
     },
     planos: {
@@ -69,8 +69,8 @@ window.SITE = {
       textoDestaque: "Mais escolhido", textoBotao: "Escolher",
       grupos: [
         { nome: "Treino", descricao: "", planos: [
-          { etiqueta: "Mensal", nome: "3 dias na semana", preco: "720,00", periodo: "/mês", nota: "", itens: [], destaque: false },
-          { etiqueta: "Mensal", nome: "2 dias na semana", preco: "480,00", periodo: "/mês", nota: "", itens: [], destaque: false },
+          { etiqueta: "Mensal", nome: "3 dias na semana", preco: "720,00", periodo: "/mês", nota: "", itens: ["3 treinos por semana", "Aplicativo de treinos", "Avaliação a cada 3 meses"], destaque: true },
+          { etiqueta: "Mensal", nome: "2 dias na semana", preco: "480,00", periodo: "/mês", nota: "", itens: ["2 treinos por semana", "Aplicativo de treinos", "Avaliação a cada 3 meses"], destaque: false },
           { etiqueta: "Avulsa", nome: "Aula avulsa", preco: "65,00", periodo: "/aula", nota: "", itens: [], destaque: false }
         ] },
         { nome: "Consultoria online", descricao: "", planos: [
@@ -84,7 +84,7 @@ window.SITE = {
       frase: "Você está contratando um plano de treinamento, e não apenas sessões individuais de treino.",
       texto: "O serviço envolve planejamento, acompanhamento, avaliações, prescrição e ajustes do treinamento, visando à sua evolução e aos seus objetivos.\nO treinamento vai além da sessão presencial: existe todo um trabalho de planejamento, estudo, organização e acompanhamento que acontece também fora do horário em que estamos juntos.\nPor trás de cada treino existe um planejamento individualizado, desenvolvido de acordo com as necessidades, limitações e objetivos de cada aluno.",
       foto: "img/ia/personal-sobre.webp", fotoDescricao: "Gênesis treinando um aluno",
-      diferenciais: ["Certificação CFSC e DX", "Presencial, a domicílio e online"],
+      diferenciais: ["Certificação CFSC e DX", "Atendimento no Salgado, Caruaru", "A domicílio e online"],
       registro: ""
     },
     galeria: { chamada: "", titulo: "", texto: "", fotos: [] },
@@ -95,7 +95,7 @@ window.SITE = {
       perguntas: [ { pergunta: "Como prefere treinar?", opcoes: ["Presencial", "A domicílio", "Online"] } ],
       exigirRegulamento: true
     },
-    local: { chamada: "Onde atendo", titulo: "Localização", texto: "Atendimento presencial no Salgado, em Caruaru, além de treinos a domicílio e online." },
+    local: { chamada: "Onde atendo", titulo: "Localização", texto: "Atendimento presencial no bairro do Salgado, em Caruaru, além de treinos a domicílio e online." },
     faq: { chamada: "", titulo: "", texto: "", itens: [] }
   },
 

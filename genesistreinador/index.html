@@ -15,14 +15,24 @@
 <meta property="og:description" content="Da reabilitação à performance: treino presencial, a domicílio e online em Caruaru-PE.">
 <meta property="og:url" content="https://www.shtlab.com.br/genesistreinador/">
 <meta property="og:image" content="https://www.shtlab.com.br/genesistreinador/fotos/og.jpg">
+<meta property="og:site_name" content="Gênesis Treinador">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gênesis Treinador, personal trainer em Caruaru-PE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gênesis Treinador • Personal trainer em Caruaru-PE">
+<meta name="twitter:description" content="Da reabilitação à performance: treino presencial, a domicílio e online em Caruaru-PE.">
+<meta name="twitter:image" content="https://www.shtlab.com.br/genesistreinador/fotos/og.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="fotos/favicon.png">
 <link rel="apple-touch-icon" href="fotos/favicon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="assets/fontes/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/motor.css">
-<link rel="stylesheet" href="assets/genesis.css">
+<link rel="preload" as="image" href="img/ia/personal-topo-800.webp" imagesrcset="img/ia/personal-topo-540.webp 540w, img/ia/personal-topo-800.webp 800w, img/ia/personal-topo.webp 1080w" imagesizes="(max-width:900px) 100vw, 50vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/motor.css?v=20261215d">
+<link rel="stylesheet" href="assets/genesis.css?v=20261215d">
 
 <script>
 window.SITE = {
@@ -41,7 +51,7 @@ window.SITE = {
   visual: { estilo: "impacto", corDestaque: "#DC2626", corFundo: "#0A0A0A", tema: "escuro", cantos: "suaves", hero: "lado" },
 
   hero: {
-    chamada: "Personal trainer • Salgado, Caruaru",
+    chamada: "Personal trainer • Caruaru",
     titulo: "Da *reabilitação* à performance.",
     texto: "Performance esportiva, reabilitação e qualidade de vida. Treino presencial, a domicílio e online.",
     foto: "img/ia/personal-topo.webp", fotoDescricao: "Gênesis, personal trainer",
@@ -52,7 +62,7 @@ window.SITE = {
   horarios: { seg: "", ter: "", qua: "", qui: "", sex: "", sab: "", dom: "" },
   endereco: { rua: "", bairro: "Salgado", cidade: "Caruaru", uf: "PE", cep: "", complemento: "", mapa: "" },
 
-  ordem: ["servicos", "planos", "sobre", "faq", "formulario"],
+  ordem: ["servicos", "planos", "sobre", "formulario"],
 
   secoes: {
     servicos: {
@@ -71,7 +81,7 @@ window.SITE = {
         { nome: "Treino", descricao: "", planos: [
           { etiqueta: "Mensal", nome: "3 dias na semana", preco: "720,00", periodo: "/mês", nota: "", itens: ["3 treinos por semana", "Aplicativo de treinos", "Avaliação a cada 3 meses"], destaque: true },
           { etiqueta: "Mensal", nome: "2 dias na semana", preco: "480,00", periodo: "/mês", nota: "", itens: ["2 treinos por semana", "Aplicativo de treinos", "Avaliação a cada 3 meses"], destaque: false },
-          { etiqueta: "Avulsa", nome: "Aula avulsa", preco: "65,00", periodo: "/aula", nota: "", itens: [], destaque: false }
+          { etiqueta: "Avulsa", nome: "Aula avulsa", preco: "65,00", periodo: "/aula", nota: "", itens: ["Uma aula, sem mensalidade", "Pagamento por aula", "Presencial ou a domicílio"], destaque: false }
         ] },
         { nome: "Online", descricao: "", planos: [
           { etiqueta: "Online", nome: "Consultoria + avaliação", preco: "170,00", periodo: "", nota: "Evolução dos treinos a cada 3 a 4 semanas, com taxa de R$ 30,00 por mês.", itens: ["Avaliação inclusa", "Evolução dos treinos a cada 3 a 4 semanas", "Taxa de R$ 30,00 por mês"], destaque: false }
@@ -96,17 +106,6 @@ window.SITE = {
       exigirRegulamento: true
     },
     local: { chamada: "Onde atendo", titulo: "Localização", texto: "Atendimento presencial no bairro do Salgado, em Caruaru, além de treinos a domicílio e online." },
-    faq: {
-      chamada: "Dúvidas", titulo: "Perguntas *frequentes*", texto: "",
-      itens: [
-        { pergunta: "Quando eu faço o pagamento?", resposta: "Os pagamentos são feitos entre os dias 01 e 10 de cada mês." },
-        { pergunta: "Posso repor uma aula?", resposta: "Pode, dentro do próprio mês, até duas aulas por mês, em caso de doença ou problemas pessoais." },
-        { pergunta: "Posso chegar atrasado?", resposta: "Existe tolerância de até 20 minutos após o horário combinado. Passou disso, a aula é considerada realizada, sem reposição." },
-        { pergunta: "E se eu precisar faltar?", resposta: "Avisa com pelo menos 2 horas de antecedência. Sem aviso nesse prazo, a aula é considerada realizada, sem reposição." },
-        { pergunta: "Como funcionam as avaliações?", resposta: "Acontecem a cada três meses, pra acompanhar a tua evolução e ajustar o planejamento do treinamento quando preciso." },
-        { pergunta: "Como cancelo o serviço?", resposta: "O cancelamento deve ser comunicado com, no mínimo, um mês de antecedência." }
-      ]
-    }
   },
 
   regulamento: { titulo: "Termo de comprometimento", itens: [
@@ -127,10 +126,10 @@ window.SITE = {
   botaoCelular: null
 };
 </script>
-<script src="assets/motor.js" defer></script>
-<script src="assets/genesis.js" defer></script>
+<script src="assets/motor.js?v=20261215d" defer></script>
+<script src="assets/genesis.js?v=20261215d" defer></script>
 </head>
 <body>
-<noscript><p class="noscript">Ative o JavaScript para ver este site.</p></noscript>
+<noscript><p class="noscript">Ative o JavaScript para ver este site. Enquanto isso, chama o Gênesis no <a href="https://wa.me/5581992539959">WhatsApp</a>.</p></noscript>
 </body>
 </html>

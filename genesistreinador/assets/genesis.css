@@ -162,10 +162,10 @@ html,body{overflow-x:clip}
 
 /* ---------- rodada enxuta: credencial, rolagem, botão verde, cabeçalho ---------- */
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,64px) + 8px)}
-.cred{position:relative;z-index:2;border-block:1px solid rgba(255,255,255,.08);background:#0d0d0d}
-.cred ul{list-style:none;margin:0 auto;padding:16px 0;width:var(--w);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.cred li{display:inline-flex;align-items:center;gap:10px}
-.cred li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.cred-bar{position:relative;z-index:2;border-block:1px solid rgba(255,255,255,.08);background:#0d0d0d}
+.cred-bar ul{list-style:none;margin:0 auto;padding:16px 0;width:var(--w);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.cred-bar li{display:inline-flex;align-items:center;gap:10px}
+.cred-bar li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
 .fab{transition:opacity .4s ease,transform .5s var(--e)}
 .fab.fab-hide{opacity:0!important;pointer-events:none;transform:scale(.8)!important}
 .svc .card:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
@@ -176,7 +176,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,64px) + 8px)}
   .fab{width:56px;height:56px;bottom:max(18px,env(safe-area-inset-bottom))}
   .fab svg{width:29px;height:29px}
   .gft{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-  .cred ul{justify-content:flex-start;gap:6px 22px;font-size:12px;padding:14px 0}
+  .cred-bar ul{justify-content:flex-start;gap:6px 22px;font-size:12px;padding:14px 0}
 }
 
 /* ---------- ASSINATURA PADRÃO SHTLAB (igual em todo cliente): "Desenvolvido por [logo] shtlab" na mesma linha ---------- */

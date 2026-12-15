@@ -41,8 +41,8 @@
     var wrap = hero.querySelector('.wrap');
 
     /* credencial logo abaixo do topo (só o que o cliente informou) */
-    if (!document.querySelector('.cred')) {
-      var cr = el('section', 'cred'); cr.setAttribute('aria-label', 'Credenciais'); var ul = el('ul');
+    if (!document.querySelector('.cred-bar')) {
+      var cr = el('section', 'cred-bar'); cr.setAttribute('aria-label', 'Credenciais'); var ul = el('ul');
       ['CREF 021631-G/PE', 'Certificação CFSC e DX', 'Presencial, a domicílio e online', 'Salgado, Caruaru'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
       cr.appendChild(ul); hero.insertAdjacentElement('afterend', cr);
     }

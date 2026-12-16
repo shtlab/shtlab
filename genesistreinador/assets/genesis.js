@@ -46,7 +46,7 @@
     /* credencial logo abaixo do topo (só o que o cliente informou) */
     if (!document.querySelector('.cred-bar')) {
       var cr = el('section', 'cred-bar'); cr.setAttribute('aria-label', 'Credenciais'); var ul = el('ul');
-      ['CREF 021631-G/PE', 'Certificação CFSC e DX', 'Presencial, a domicílio e online', 'Salgado, Caruaru'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      ['CREF 021631-G/PE', 'Certificação CFSC e DX', 'Presencial, a domicílio e online', 'Caruaru • PE'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
       cr.appendChild(ul); hero.insertAdjacentElement('afterend', cr);
     }
 
@@ -59,9 +59,9 @@
       var h2 = el('h2', 'dp'); h2.id = 'como-t'; h2.appendChild(document.createTextNode('Como ')); var em = el('em', 'ac', 'funciona'); h2.appendChild(em); rv.appendChild(h2);
       sh.appendChild(rv); w.appendChild(sh);
       var passos = el('ol', 'tl rv');
-      [['01', 'Avaliação e plano', 'Um planejamento individual, feito de acordo com as tuas necessidades, limitações e objetivos.'],
+      [['01', 'Avaliação e plano', 'Um planejamento individual, feito de acordo com as suas necessidades, limitações e objetivos.'],
        ['02', 'Treino', 'Sessões presenciais, a domicílio ou online, com acompanhamento de perto.'],
-       ['03', 'Aplicativo', 'Tu acompanha os treinos e consulta as orientações prescritas direto no aplicativo.'],
+       ['03', 'Aplicativo', 'Você acompanha os treinos e consulta as orientações prescritas direto no aplicativo.'],
        ['04', 'Evolução', 'Avaliação a cada três meses pra acompanhar o resultado e ajustar o treinamento.']].forEach(function (p, i) {
         var d = el('li', 'tl-i'); d.style.setProperty('--k', i);
         d.appendChild(el('span', 'tl-n', p[0])); var bx = el('div', 'tl-b'); bx.appendChild(el('h3', 'dp', p[1])); bx.appendChild(el('p', null, p[2])); d.appendChild(bx);
@@ -87,6 +87,71 @@
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '-4% 0px -8% 0px' });
       document.querySelectorAll('.como .rv').forEach(function (e) { io.observe(e); });
     } else document.querySelectorAll('.como .rv').forEach(function (e) { e.classList.add('in'); });
+
+    /* 4a) consultoria (aba Online): texto de abertura, fechamento, relatório postural e app de treinos */
+    (function () {
+      var tab = Array.prototype.slice.call(document.querySelectorAll('.tabs [role=tab]')).filter(function (b) { return /online/i.test(b.textContent); })[0];
+      var grp = tab && document.getElementById(tab.getAttribute('aria-controls')); if (!grp || grp.querySelector('.cons-intro')) return;
+      var pl = grp.querySelector('.plans'); if (!pl) return;
+      var intro = el('div', 'cons-intro rv');
+      intro.appendChild(el('p', null, 'Um acompanhamento para quem quer evoluir de verdade na performance, seja no treino, no esporte ou no dia a dia, e já cansou de fazer o básico sem ter resultados reais. Aqui o foco é te entregar mais qualidade de vida, melhor desempenho e reduzir o risco de lesões com um treino estruturado e estratégico.'));
+      grp.insertBefore(intro, grp.firstChild);
+      var fim = el('div', 'cons-fim rv');
+      fim.appendChild(el('p', null, 'As 3 fases do treino são pensadas para a sua evolução e acontecem, em média, de 3 a 4 semanas, com ajuste conforme o seu progresso.'));
+      grp.appendChild(fim);
+      var media = el('div', 'cons-media'); grp.appendChild(media);
+
+      /* relatório postural: uma imagem, o toque troca; miniaturas ao lado */
+      var vistas = [['vista-anterior', 'Vista anterior'], ['vista-lateral', 'Vista lateral'], ['vista-posterior', 'Vista posterior']], cur = 0;
+      var gal = el('figure', 'cons-gal rv');
+      var cap = el('figcaption', 'cons-cap'); cap.appendChild(el('strong', null, 'Relatório postural')); cap.appendChild(el('span', null, 'Avaliação por fotos, com as três vistas do corpo.'));
+      var stage = el('button', 'gal-stage'); stage.type = 'button'; stage.setAttribute('aria-label', 'Próxima vista do relatório');
+      var th = el('div', 'gal-th'), nome = el('p', 'gal-n', vistas[0][1] + ' • 1 de 3'); 
+      var imgs = [], ths = [];
+      vistas.forEach(function (v, i) {
+        var im = document.createElement('img'); im.src = 'img/relatorio/' + v[0] + '.webp'; im.width = 1000; im.height = 1250; im.decoding = 'async';
+        im.alt = 'Relatório postural, ' + v[1].toLowerCase() + ' (nome e rosto ocultos)'; if (i === 0) im.className = 'on'; stage.appendChild(im); imgs.push(im);
+        var tb = el('button', i === 0 ? 'on' : ''); tb.type = 'button'; tb.setAttribute('aria-label', v[1]); tb.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        var ti = document.createElement('img'); ti.src = im.src; ti.alt = ''; ti.loading = 'lazy'; ti.decoding = 'async'; tb.appendChild(ti); th.appendChild(tb); ths.push(tb);
+        tb.addEventListener('click', function () { ir(i); });
+      });
+      function ir(i) {
+        cur = i; imgs.forEach(function (m, j) { m.classList.toggle('on', j === i); });
+        ths.forEach(function (t, j) { t.classList.toggle('on', j === i); t.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        nome.textContent = vistas[i][1] + ' • ' + (i + 1) + ' de ' + vistas.length;
+      }
+      /* troca sozinha (crossfade longo): só com a galeria na tela, pausa no toque/mouse, parada com "reduzir movimento" */
+      var tm = null, vg = false, seg = false;
+      function liga() { if (tm || RM || !vg || seg) return; tm = setInterval(function () { ir((cur + 1) % vistas.length); }, 4800); }
+      function desliga() { if (tm) { clearInterval(tm); tm = null; } }
+      var retoma = null;
+      function pausa(ms) { seg = true; desliga(); clearTimeout(retoma); if (ms) retoma = setTimeout(function () { seg = false; liga(); }, ms); }
+      stage.addEventListener('click', function () { ir((cur + 1) % vistas.length); pausa(7000); });
+      th.addEventListener('click', function () { pausa(7000); });
+      gal.addEventListener('mouseenter', function () { pausa(0); });
+      gal.addEventListener('mouseleave', function () { seg = false; liga(); });
+      gal.addEventListener('touchstart', function () { pausa(7000); }, { passive: true });
+      if ('IntersectionObserver' in window && !RM) {
+        new IntersectionObserver(function (es) { vg = es[0].isIntersecting; if (vg) liga(); else desliga(); }, { threshold: 0.4 }).observe(gal);
+      }
+      gal.appendChild(cap); gal.appendChild(stage); gal.appendChild(th); gal.appendChild(nome); media.appendChild(gal);
+
+      /* aplicativo de treinos: vídeo curto em loop, sem som, pausa fora da tela e respeita "reduzir movimento" */
+      var app = el('figure', 'cons-app rv');
+      var cap2 = el('figcaption', 'cons-cap'); cap2.appendChild(el('strong', null, 'Aplicativo de treinos')); cap2.appendChild(el('span', null, 'Seus treinos e os vídeos de cada exercício, direto no celular.'));
+      var fr = el('div', 'app-fr');
+      var vd = document.createElement('video'); vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.setAttribute('muted', ''); vd.preload = 'none';
+      vd.poster = 'img/app/app-treino-poster.webp'; vd.setAttribute('aria-label', 'Gravação do aplicativo de treinos: lista de exercícios e vídeo de um exercício'); vd.disablePictureInPicture = true; vd.width = 300; vd.height = 626;
+      [['img/app/app-treino.webm', 'video/webm'], ['img/app/app-treino.mp4', 'video/mp4']].forEach(function (f) { var so = document.createElement('source'); so.src = f[0]; so.type = f[1]; vd.appendChild(so); });
+      var pp = el('button', 'app-pp'); pp.type = 'button';
+      var parado = RM || (nav.connection && nav.connection.saveData) || false, vis = false;
+      function rot() { pp.textContent = parado ? 'Reproduzir' : 'Pausar'; pp.setAttribute('aria-label', parado ? 'Reproduzir o vídeo do aplicativo' : 'Pausar o vídeo do aplicativo'); }
+      function toca() { if (vis && !parado) { var r = vd.play(); if (r && r.catch) r.catch(function () { }); } else vd.pause(); }
+      pp.addEventListener('click', function () { parado = !parado; rot(); toca(); });
+      rot(); fr.appendChild(vd); fr.appendChild(pp); app.appendChild(cap2); app.appendChild(fr); media.appendChild(app);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { vis = e.isIntersecting; toca(); }); }, { threshold: .35 }).observe(vd);
+      [intro, fim, gal, app].forEach(function (e, i) { e.style.setProperty('--d', (i * 90) + 'ms'); e.classList.add('in'); });
+    })();
 
     /* 4b) valores: toque/clique marca o plano escolhido (um por grupo), bem suave */
     document.querySelectorAll('.plans').forEach(function (pl) {
@@ -161,16 +226,8 @@
       po.observe(hero); var sv = document.querySelector('.svc'); if (sv) po.observe(sv);
     }
 
-    /* 8) parallax leve e luz que segue o mouse/dedo */
+    /* 8) luz que segue o mouse/dedo (o parallax da rolagem foi removido) */
     if (!fraco) {
-      var tk = false;
-      addEventListener('scroll', function () {
-        if (tk) return; tk = true;
-        requestAnimationFrame(function () {
-          tk = false; var y = Math.min(scrollY, innerHeight);
-          if (wrap) { wrap.style.transform = 'translateY(' + (y * .06) + 'px)'; wrap.style.opacity = String(Math.max(.55, 1 - y / (innerHeight * 2.2))); }
-        });
-      }, { passive: true });
       hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
     }
   });

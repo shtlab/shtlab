@@ -405,3 +405,37 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,64px) + 8px)}
 .fm-age{min-height:1.2em;font-size:13.5px;font-weight:700;color:#ef4444;transition:opacity .6s var(--soft)}
 .fm-age.ok{color:#7ee2a8}
 .fm-age:empty{min-height:0}
+
+/* ---------- v16: consultoria (aba Online): texto, relatório postural e app ---------- */
+.cons-intro p,.cons-fim p{max-width:64ch;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#d4d4d8}
+.cons-intro{margin:0 0 30px}
+.cons-fim{margin-top:28px;padding-left:16px;border-left:3px solid var(--ac)}
+.cons-media{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px);margin-top:44px;align-items:start}
+.cons-gal,.cons-app{margin:0;padding:clamp(16px,2vw,24px);border-radius:var(--r);background:linear-gradient(180deg,#151515,#0e0e0e);border:1px solid rgba(255,255,255,.1);transition:border-color .6s var(--e),box-shadow .8s var(--e),transform .8s var(--e),opacity .9s var(--e)}
+.cons-gal:hover,.cons-app:hover{border-color:rgba(255,255,255,.22);box-shadow:0 24px 50px -30px rgba(220,38,38,.55)}
+.cons-cap{display:grid;gap:4px;margin-bottom:16px}
+.cons-cap strong{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.cons-cap span{font-size:14px;line-height:1.5;color:var(--mu)}
+.gal-stage{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:calc(var(--r) - 4px);overflow:hidden;background:#fff;cursor:pointer}
+.gal-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.5s ease-in-out}
+.gal-stage img.on{opacity:1}
+.gal-stage:focus-visible,.gal-th button:focus-visible,.app-pp:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gal-th{display:flex;gap:10px;margin-top:12px}
+.gal-th button{flex:0 0 auto;width:62px;aspect-ratio:4/5;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:8px;overflow:hidden;background:#fff;opacity:.55;cursor:pointer;transition:opacity .6s var(--e),border-color .6s var(--e),transform .6s var(--e)}
+.gal-th button img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.gal-th button.on{opacity:1;border-color:var(--ac)}
+.gal-th button:hover{opacity:1;transform:translateY(-2px)}
+.gal-n{margin:10px 0 0;font-size:13px;color:var(--mu)}
+.app-fr{position:relative;width:min(100%,272px);margin:0 auto;aspect-ratio:300/626;border-radius:30px;overflow:hidden;border:6px solid #1c1c1f;background:#0b1220;box-shadow:0 20px 50px -26px #000}
+.app-fr video{display:block;width:100%;height:100%;object-fit:cover}
+.app-pp{position:absolute;right:10px;bottom:10px;padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:background .5s var(--e)}
+.app-pp:hover{background:rgba(0,0,0,.82)}
+@media (max-width:900px){
+  .cons-media{grid-template-columns:1fr;margin-top:32px}
+  .cons-intro{margin-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){.gal-stage img,.gal-th button{transition:none}}
+
+/* cartõezinhos: hover leve e suave (só sombra, borda e uns px de subida) */
+.difs li,.tl-b,.opt{transition:border-color .6s var(--e),transform .7s var(--e),box-shadow .7s var(--e),background-color .6s var(--e)}
+@media (hover:hover){.difs li:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22);box-shadow:0 14px 30px -22px rgba(220,38,38,.6)}}

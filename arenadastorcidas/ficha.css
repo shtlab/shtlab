@@ -1,0 +1,184 @@
+/* ============================================================
+   FICHA — visual "papel cinza rasgado + fita adesiva" (referência do Gabriel)
+   Carrega DEPOIS do style.css. Base cinza/preto/branco fixa;
+   a cor da torcida (--cor) entra só em destaque: seleção, barras, números.
+   Pra desligar tudo: tira a linha <link rel="stylesheet" href="ficha.css"> do index.html.
+   ============================================================ */
+:root {
+  --papel: #dcdcd8;          /* cinza papel */
+  --papel2: #f1f1ee;         /* branco sujo (botões) */
+  --tinta: #121212;
+  --fita: rgba(205, 203, 192, .82);
+  --vidro: #dcdcd8; --linha: #121212;
+  --corte: 12px;             /* tamanho do canto cortado */
+  --rasgo: polygon(0 3%, 4% 0, 9% 2%, 15% 0, 22% 2%, 30% 0, 38% 2%, 46% 0, 54% 2%, 62% 0, 71% 2%, 80% 0, 88% 2%, 95% 0, 100% 2%,
+                   100% 97%, 96% 100%, 89% 98%, 81% 100%, 72% 98%, 63% 100%, 54% 98%, 45% 100%, 36% 98%, 27% 100%, 18% 98%, 9% 100%, 0 98%);
+}
+
+/* papel amassado: ruído + dobras */
+.cartaz, .placa-torcida, .grupo, .placar-rivais div, .cmd-grade, .sel-ficha, .radial {
+  --amasso: linear-gradient(100deg, transparent 0 31%, rgba(0,0,0,.07) 31.4%, transparent 32.4% 66%, rgba(255,255,255,.35) 66.3%, transparent 67.2%);
+}
+.cartaz { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta);
+  clip-path: var(--rasgo); filter: none; box-shadow: none; padding-top: 22px; padding-bottom: 22px; }
+.cartaz::after { display: none; }
+/* clip-path corta sombra: a sombra vai num filter do pai */
+
+/* fita adesiva nos cantos */
+.fita { background: var(--fita); width: 84px; height: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.25); clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 3% 100%, 100% 100%, 96% 80%, 100% 60%, 96% 40%, 100% 20%, 97% 0); }
+.fita.f1 { left: -22px; top: 6px; transform: rotate(-38deg); }
+.fita.f2 { right: -22px; top: 6px; transform: rotate(38deg); left: auto; }
+.fita.f3 { left: -22px; bottom: 6px; top: auto; transform: rotate(38deg); }
+.fita.f4 { right: -22px; bottom: 6px; top: auto; left: auto; transform: rotate(-38deg); }
+
+/* títulos */
+.painel h2, .cartaz h2 { font-family: Anton, Impact, sans-serif; letter-spacing: 1px; text-align: center; border-bottom: 3px solid var(--tinta); }
+.painel h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 2px; color: var(--tinta); }
+
+/* ---------- BOTÕES: branco sujo, borda preta, canto superior direito cortado ---------- */
+.bm, .modo, .botao, .botao-grande, .chip, .cmd, .aba, .mini, .classe, .seta, .chip-rival {
+  background: var(--amasso, none), var(--papel2) var(--ruido); color: var(--tinta);
+  border: 2px solid var(--tinta); border-radius: 0; box-shadow: none; text-shadow: none;
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  position: relative;
+}
+/* dobra do canto cortado */
+.bm::after, .modo::after, .botao::after, .botao-grande::after, .aba::after, .cmd::after {
+  content: ''; position: absolute; top: -1px; right: -1px; width: var(--corte); height: var(--corte); pointer-events: none;
+  background: linear-gradient(225deg, transparent 49%, var(--tinta) 49% 56%, #bdbdb8 56%);
+}
+.bm:hover, .modo:hover, .botao:hover, .botao-grande:hover, .chip:hover, .cmd:hover, .aba:hover, .mini:hover, .classe:hover {
+  background: #fff; transform: translate(-1px, -2px); box-shadow: none; color: var(--tinta);
+  outline: 3px solid var(--tinta); outline-offset: -5px; }
+.bm:active, .botao:active, .botao-grande:active, .modo:active { transform: translate(1px, 1px); }
+
+/* selecionado / ativo: continua branco com borda grossa; a COR DA TORCIDA aparece na tarja */
+.chip.ativo, .modo.ativo, .cmd.ativo, .aba.aberta, .classe.ativo, .classe.sel {
+  background: #fff; color: var(--tinta); border-width: 4px; box-shadow: inset 0 0 0 2px #fff; }
+.cmd.acao, .cmd.acao.ativo { background: var(--papel2); color: var(--tinta); }
+.cmd.acao { border-style: double; border-width: 4px; }
+.cmd kbd { background: var(--tinta); color: #fff; }
+
+/* menu principal */
+.botoes-menu { gap: 8px; }
+.bm { border-left: 2px solid var(--tinta); padding: 8px 16px 6px; transform: none !important; }
+.bm:nth-child(odd) { transform: rotate(-.4deg) !important; } .bm:nth-child(even) { transform: rotate(.3deg) !important; }
+.bm b { font-size: 26px; } .bm small { font-size: 11px; opacity: .8; }
+.bm:hover { transform: translate(4px, -1px) !important; }
+.bm.trava { opacity: .5; border-left-color: var(--tinta); }
+
+/* modos / ajustes */
+.modo b { font-size: 21px; } .modo small { opacity: .8; }
+.botao { color: var(--tinta); font-size: 18px; }
+.botao.voltar { width: 100%; font-size: 22px; }
+.botao-grande { font-size: 28px; }
+.botao-grande:hover { outline-offset: -6px; }
+/* o botão principal (TRAVAR, JOGAR...) ganha a cor da torcida na tarja de baixo */
+.botao-grande { box-shadow: inset 0 -7px 0 var(--cor); }
+
+/* escolha da torcida: ficha cinza, nome em tarja preta */
+.sel-ficha { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); border-left: 0; border: 2px solid var(--tinta);
+  clip-path: var(--rasgo); padding: 20px 20px 18px; }
+.sel-ficha h4 { color: var(--tinta); border-bottom: 2px solid var(--tinta); padding-bottom: 3px; }
+.sel-ficha dt { opacity: .7; } .sel-ficha dd.cores i { border-color: var(--tinta); }
+.sel-topo { background: var(--tinta); }
+.sel-topo small { color: var(--papel2); }
+.seta { background: var(--papel2); color: var(--tinta); }
+
+/* ---------- HUD: plaquinhas de papel cinza ---------- */
+.placa-torcida, .dock .sel-info, .grupo, .placar-rivais div, .fase, .buffs div, .cmd-grade {
+  background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); backdrop-filter: none; border-radius: 0;
+  border: 2px solid var(--tinta); border-left: 6px solid var(--cor); box-shadow: 3px 3px 0 rgba(0,0,0,.55); }
+.placa-torcida { transform: rotate(-.6deg); padding: 6px 14px 6px 8px; }
+.placa-torcida b { opacity: 1; font-size: 15px; letter-spacing: .5px; }
+.placa-torcida span { color: var(--tinta); -webkit-text-stroke: 0; font-size: 34px; }
+.placa-torcida small { opacity: .8; font-size: 10px; }
+.moral { background: rgba(0,0,0,.2); } .moral i { background: var(--cor); }
+.dock .sel-info b, .dock .sel-info b em { color: var(--tinta); }
+.dock .sel-info b span { color: var(--tinta); font-size: 17px; }
+.dock .sel-info small { opacity: .75; }
+.grupo.sel { box-shadow: 3px 3px 0 rgba(0,0,0,.55); outline: 3px solid var(--tinta); outline-offset: -3px; }
+.grupo kbd { background: var(--tinta); color: #fff; }
+.grupo b i { color: var(--tinta); -webkit-text-stroke: 0; }
+.fase, .buffs div { color: var(--tinta); }
+.placar-rivais div.rel-rival { box-shadow: inset 0 -4px 0 #c0392b, 3px 3px 0 rgba(0,0,0,.55); }
+.placar-rivais div.rel-aliada { box-shadow: inset 0 -4px 0 #2f9e5a, 3px 3px 0 rgba(0,0,0,.55); }
+.dock .aba, .mini { font-family: Anton, Impact, sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tinta); backdrop-filter: none; }
+.mini b { color: var(--tinta); }
+.dock .pop, .radial { background: var(--amasso), var(--papel) var(--ruido); border: 2px solid var(--tinta); border-radius: 0; color: var(--tinta); }
+.radial button, .radial button:hover { color: var(--tinta); background: transparent; }
+.radial button:hover { background: #fff; }
+.radial button.ativo { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.radial button kbd { color: var(--tinta); }
+.cmd-grade .cat { color: var(--tinta); border-color: var(--tinta); }
+
+/* ---------- ORDENS: folha dobrada em 3 colunas (POSTURA / AÇÕES / FORMAÇÃO) ---------- */
+.cmd-grade { clip-path: var(--rasgo); padding: 18px 16px; border-left-width: 2px; border-left-color: var(--tinta); box-shadow: none;
+  background-image: linear-gradient(90deg, transparent 33%, rgba(0,0,0,.12) 33.3%, transparent 34%, transparent 66%, rgba(0,0,0,.12) 66.3%, transparent 67%), var(--amasso); }
+.cmd { clip-path: none; background: transparent; border-color: transparent; font-size: 14px; letter-spacing: .5px; }
+.cmd::after { display: none; }
+.cmd:hover { background: rgba(255,255,255,.7); outline: 0; transform: none; border-color: var(--tinta); }
+.cmd.ativo { background: #fff; border: 3px solid var(--tinta); border-radius: 12px; box-shadow: inset 0 0 0 2px #fff; }
+
+/* tabelas / campanha: mantém, só ajusta o destaque */
+.tabelas tr.eu td { background: var(--cor); }
+
+/* título do menu: placa cinza, letras pretas (cor da torcida só na sombra) */
+.titulo, #vInicio .titulo { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); }
+.titulo h1 { color: var(--tinta); text-shadow: 3px 3px 0 var(--cor); }
+.titulo h1 em { -webkit-text-stroke: 2px var(--tinta); }
+.titulo small { color: var(--tinta); opacity: .8; }
+
+/* acertos depois do teste */
+.titulo, #vInicio .titulo { clip-path: none; padding-top: 22px; }
+.titulo::before { content: ''; position: absolute; inset: 0; background: inherit; clip-path: var(--rasgo); z-index: -1; }
+.titulo { z-index: 0; }
+.titulo small { display: block; margin-bottom: 6px; }
+.picho { color: #f1f1ee; text-shadow: 2px 2px 0 #000; }
+.placa-torcida { max-width: 360px; }
+.placa-torcida small { white-space: normal; }
+.cmd-grade .cat, .dock .pop .cat, .cmd-grade h4, .dock .pop h4 { color: var(--tinta) !important; }
+.dock .pop { box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.coluna h4, .dock .pop .coluna h4 { color: var(--tinta) !important; }
+
+/* ---------- logo: bandeira (arte final aprovada) ---------- */
+.logo-img { margin: 0; line-height: 0; }
+.logo-img img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.6)); }
+@keyframes flamula { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) skewX(-1deg); } }
+/* menu: sem placa de papel atrás, a bandeira é a placa */
+#vInicio .titulo.cartaz { background: none; padding: 0; transform: none; filter: none; }
+#vInicio .titulo::before, #vInicio .titulo .fita { display: none; }
+#vInicio .titulo small { display: none; }
+#vInicio .titulo .logo-img { width: clamp(170px, 19vw, 250px); }
+#vInicio .titulo .picho { right: -120px; bottom: 30px; }
+/* tela de abertura */
+.abre-logo .logo-img { width: clamp(260px, 36vw, 480px); margin: 8px auto 0; }
+
+/* ============ REVISÃO (16/12 tarde) ============ */
+/* 1) FOCO / SELEÇÃO COM CONTORNO: clip-path corta outline, então o contorno vai por dentro (inset) */
+#menu button:focus, #menu button:focus-visible, section.tela button:focus, section.tela button:focus-visible,
+.bm:focus, .bm:focus-visible, .modo:focus, .botao:focus, .botao-grande:focus, .chip:focus, .cmd:focus, .aba:focus, .classe:focus, .mini:focus {
+  outline: 0 !important; background: #fff !important; transform: translate(-1px, -2px);
+  box-shadow: inset 0 0 0 4px var(--tinta), inset 0 0 0 6px #fff, inset 0 0 0 8px var(--tinta) !important; }
+.bm:focus b, .modo:focus b { letter-spacing: 1.5px; }
+/* carrossel de clubes: selecionado com contorno de verdade */
+.trilho .clube.ativo { outline: 3px solid #fff !important; outline-offset: 2px; background: rgba(255,255,255,.14); clip-path: none; box-shadow: none; }
+.trilho .clube.ativo span { color: #fff; }
+.trilho .clube.rival.ativo { outline-style: dashed !important; }
+/* 2) HUD sem vidro translúcido: chips de classe viram papel */
+.dock .classe { background: var(--amasso), var(--papel2) var(--ruido); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 0; backdrop-filter: none;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.dock .classe i { color: var(--tinta); }
+.dock .classe:hover { background: #fff; }
+.dock .classe.parcial { border-color: var(--tinta); box-shadow: inset 0 -4px 0 #9a9a96; }
+.dock .classe.ativa { background: #fff; color: var(--tinta); border-width: 3px; box-shadow: inset 0 0 0 2px #fff; }
+.dock .classe.ativa i { color: var(--tinta); }
+.dock .classe.vazia { opacity: 1; background: #bdbdb8; color: #5b5b58; border-color: #5b5b58; }
+.dock .classe.vazia i { color: #5b5b58; }
+/* painéis escuros/translúcidos restantes -> papel */
+.ajuda, #padMenu, .legenda-pad, .sel-confronto { background: var(--amasso), var(--papel) var(--ruido) !important; color: var(--tinta) !important; border: 2px solid var(--tinta); border-radius: 0 !important; backdrop-filter: none; box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.ajuda kbd, #padMenu kbd { background: var(--tinta); color: #fff; }
+.sel-confronto { border-top: 4px solid var(--cor); }
+.sel-confronto * { color: inherit; }
+.seta { background: var(--papel2); color: var(--tinta); border: 2px solid var(--tinta); }
+.sel-ficha { background: var(--amasso), var(--papel) var(--ruido) !important; }

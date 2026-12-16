@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111111">
+<title>Arena das Torcidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ficha.css">
+</head>
+<body>
+<div class="muro" id="muro"></div>
+<div id="gire"><div>📱↻<br>GIRA O CELULAR<small>o jogo é na horizontal</small></div></div>
+<div id="campeao" class="campeao escondido"></div>
+<canvas id="tela"></canvas>
+
+<!-- MENU PRINCIPAL -->
+<div id="corte"></div>
+<!-- tela de título: aparece na hora, enquanto a cidade monta -->
+<div id="abre" class="abre mostra"><div class="abre-logo"><small>VERSÃO 1.0</small><h1 class="logo-img"><img src="bandeira.png" alt="Arena das Torcidas"></h1><i class="barra"></i></div></div>
+<section id="menu" class="tela">
+  <div id="filtro" class="filtro" data-grade="quente"><i class="grao"></i><i class="vinheta"></i><i class="faixa cima"></i><i class="faixa baixo"></i></div>
+  <div id="legenda" class="legenda"></div>
+  <!-- abertura: título + botões grandes, as cutscenes rolam no fundo -->
+  <div id="vInicio" class="vista">
+    <header class="cartaz titulo">
+      <span class="fita f1"></span><span class="fita f2"></span>
+      <small>VERSÃO 1.0 · FASE 1 · PISTA</small>
+      <h1 class="logo-img"><img src="bandeira.png" alt="Arena das Torcidas"></h1>
+      <p class="picho" id="picho">bonde formado</p>
+    </header>
+    <nav class="botoes-menu">
+      <button id="bNovo" class="bm"><b>NOVO JOGO</b><small>começa a campanha do Brasileirão</small></button>
+      <button id="bContinuar" class="bm"><b>CONTINUAR</b><small id="subCont">segue de onde parou</small></button>
+      <button id="bModos" class="bm"><b>MODOS DE JOGO</b><small>dia de jogo, rua, pista livre...</small></button>
+      <button id="bAjustes" class="bm"><b>AJUSTES</b><small>dificuldade, horário, gráfico, mapa</small></button>
+    </nav>
+    <p class="dica-teclas">↑ ↓ escolhe · ENTER entra</p>
+  </div>
+
+<!-- modos de jogo -->
+  <div id="vModos" class="vista escondido">
+    <div class="cartaz painel largo">
+      <span class="fita f4"></span>
+      <h2>MODOS DE JOGO</h2>
+      <div class="modos">
+        <button class="modo" data-modo="campanha"><b>CAMPANHA</b><small>Brasileirão: 19 rodadas</small></button>
+        <button class="modo" data-modo="campeonato"><b>CAMPEONATO</b><small>mata-mata, 16 clubes</small></button>
+        <button class="modo" data-modo="dia"><b>DIA DE JOGO</b><small>3 atos + partida 11×11</small></button>
+        <button class="modo" data-modo="amistoso"><b>AMISTOSO</b><small>só a partida, festa na arquibancada</small></button>
+        <button class="modo" data-modo="rua"><b>MODO RUA</b><small>5 torcidas, 5 sedes, 5 min</small></button>
+        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais na cidade</small></button>
+      </div>
+      <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- ajustes -->
+  <div id="vAjustes" class="vista escondido">
+    <div class="cartaz painel largo">
+      <span class="fita f3"></span>
+      <h2>AJUSTES</h2>
+      <h3>DIFICULDADE</h3>
+      <div class="linha"><button class="chip" data-dif="facil">FÁCIL</button><button class="chip" data-dif="normal">NORMAL</button><button class="chip" data-dif="dificil">DIFÍCIL</button></div>
+      <h3>HORÁRIO</h3>
+      <div class="linha">
+        <button class="chip" data-hora="manha">MANHÃ</button><button class="chip" data-hora="tarde">TARDE</button><button class="chip" data-hora="noite">NOITE</button>
+      </div>
+      <h3>GRÁFICO</h3>
+      <div class="linha"><button class="chip" data-qual="baixa">BAIXO</button><button class="chip" data-qual="media">MÉDIO</button><button class="chip" data-qual="alta">ALTO</button></div>
+      <h3>MAPA</h3>
+      <div class="linha"><button class="chip" data-mapa="0">PADRÃO</button><button class="chip" data-mapa="1">MEU MAPA</button><button id="abrirEditor" class="chip largo">EDITOR ✎</button></div>
+      <h3>MENU DO ADM</h3>
+      <label>Civis na cidade <output id="oCivis"></output><input id="iCivis" type="range" min="50" max="900" step="25" value="350"></label>
+      <label>Tropa inicial <output id="oTropa"></output><input id="iTropa" type="range" min="3" max="60" value="8"></label>
+      <label>Power-ups <output id="oItens"></output><input id="iItens" type="range" min="0" max="40" value="14"></label>
+      <label>Viaturas no pós-jogo <output id="oPolicia"></output><input id="iPolicia" type="range" min="0" max="10" value="4"></label>
+      <label>Limite da tropa <output id="oMax"></output><input id="iMax" type="range" min="100" max="1000" step="50" value="1000"></label>
+      <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- seleção de torcida: o personagem aparece no palco atrás da interface -->
+  <div id="vSelecao" class="vista escondido">
+    <div class="sel-topo"><small id="selEtapa">1 · ESCOLHE A TUA TORCIDA</small><b id="nomeTorcida">—</b><span id="nomeClube">—</span></div>
+    <aside id="selFicha" class="sel-ficha"></aside>
+    <div class="sel-acoes">
+      <div id="selConfronto" class="sel-confronto escondido"></div>
+      <button id="selAdd" class="botao escondido">+ ADICIONAR RIVAL</button>
+      <button id="selTravar" class="botao-grande">TRAVAR ▸</button>
+      <div class="linha"><button id="selSortear" class="botao">SORTEAR</button><button id="selVoltar" class="botao">◂ VOLTAR</button></div>
+    </div>
+    <p class="dica-teclas sel">◀ ▶ troca · ENTER trava · ESC volta · arrasta o boneco pra girar</p>
+    <div class="sel-base">
+      <button id="carEsq" class="seta">◀</button>
+      <div class="carrossel"><div id="clubes" class="trilho"></div></div>
+      <button id="carDir" class="seta">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- HUD -->
+<section id="hud" class="tela escondido">
+  <div class="placa-torcida">
+    <img id="hEscudo" alt="">
+    <div><b id="hNome"></b><span id="hConta"></span><em id="hDelta" class="delta"></em><small id="hClasses"></small><div class="moral"><i id="hMoral"></i><small id="hMoralTxt">MORAL</small></div></div>
+  </div>
+  <div id="grupos" class="grupos"></div>
+  <div id="buffs" class="buffs"></div>
+  <div id="placar" class="placar-rivais"></div>
+  <canvas id="radar" width="180" height="180"></canvas>
+  <div id="feed" class="feed"></div>
+  <div id="fase" class="fase escondido"><b id="faseT"></b><span id="faseR"></span><small id="faseD"></small></div>
+  <div id="placarJogo" class="placar-jogo escondido"></div>
+  <div id="banner" class="banner"></div>
+  <div id="caixaSel" class="caixa-sel escondido"></div>
+  <div id="comandos" class="dock">
+    <div class="sel-info" title="Quem tá selecionado">
+      <img id="sEscudo" alt="">
+      <div><b><span id="sConta">0</span> <em id="sTitulo">TROPA INTEIRA</em></b><small id="sDetalhe"></small></div>
+    </div>
+    <div id="classes" class="classes" title="Seleciona só aquela classe (Shift soma)"></div>
+    <div class="abas">
+      <button id="ordensBtn" class="aba" title="Postura, ações e formação (R ou botão direito na tropa)">☰ ORDENS · R</button>
+    </div>
+    <div id="cmdGrade" class="pop escondido"></div>
+  </div>
+  <div class="cantinho">
+    <button id="camBtn" class="mini" title="Trocar câmera (C)">🎥 <b>ISOMÉTRICA</b></button>
+    <button id="ajudaBtn" class="mini" title="Atalhos">? ATALHOS</button>
+    <button id="modo" class="escondido"></button>
+  </div>
+  <div id="ajuda" class="ajuda escondido">
+    <p><kbd>ESQ</kbd> clica = seleciona · arrasta = caixa · 2 cliques = tropa toda</p>
+    <p><kbd>DIR</kbd> no chão = vai · no rival = ataca · na tua tropa = menu de ordens</p>
+    <p><kbd>R</kbd> menu de ordens (postura, ações e formação) · <kbd>ESC</kbd> pausa</p>
+    <p><kbd>SHIFT+1-5</kbd> salva bonde · <kbd>1-5</kbd> chama (2× pula a câmera) · <kbd>TAB</kbd> tropa toda · <kbd>F1-F5</kbd> só uma classe (comuns, fogueteiros, porreteiros, puxadores, pedreiros)</p>
+    <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Q/E</kbd> gira · <kbd>C</kbd> ângulo</p>
+  </div>
+  <div id="toqueBtns" class="toque-btns">
+    <button id="tPausa" class="mini">⏸ PAUSA</button>
+    <button id="tTodos" class="mini">👥 TROPA TODA</button>
+    <button id="tSeguir" class="mini">◎ SEGUIR TROPA</button>
+  </div>
+  <div id="legendaPad" class="legenda-pad"><span><kbd>L1</kbd> tropas</span><span><kbd>R1</kbd> formação</span><span><kbd>✕</kbd> avançar</span><span><kbd>○</kbd> recuar</span><span><kbd>□</kbd> fechar</span><span><kbd>△</kbd> dispersar</span><span><kbd>SHARE</kbd> todos os botões</span></div>
+  <div id="ajudaToque" class="ajuda escondido">
+    <p><b>📱 TOQUE</b></p>
+    <p><kbd>1 TOQUE</kbd> na tua tropa seleciona (2 toques = tropa toda) · de novo na selecionada abre o menu de ordens</p>
+    <p><kbd>1 TOQUE</kbd> no chão = a tropa vai · no rival = ataca</p>
+    <p><kbd>ARRASTAR</kbd> move a câmera · <kbd>SEGURAR + ARRASTAR</kbd> faz caixa de seleção</p>
+    <p><kbd>2 DEDOS</kbd> pinça = zoom · girar = gira a câmera · subir/descer = inclina</p>
+  </div>
+  <div id="ajudaPad" class="ajuda escondido">
+    <p><b>🎮 CONTROLE</b> (SHARE/SELECT fecha)</p>
+    <p><kbd>ANALÓGICO ESQ</kbd> move a tropa · <kbd>ANALÓGICO DIR</kbd> gira/inclina a câmera · <kbd>L2/R2</kbd> zoom − / +</p>
+    <p><kbd>□</kbd> tropa fechada · <kbd>✕</kbd> avançar · <kbd>○</kbd> recuar · <kbd>△</kbd> dispersar (a tropa se espalha atrás de civis, mas pode se perder)</p>
+    <p><kbd>▲</kbd> festa · <kbd>◀</kbd> pichar (bandeirão no estádio) · <kbd>▶</kbd> barricada (sinalizador no estádio) · <kbd>▼</kbd> dividir ao meio</p>
+    <p>Segurando <kbd>R1</kbd>: menu de formação · segurando <kbd>L1</kbd>: menu de tropas (tropa toda, classes, bondes, dividir) · escolhe com o analógico esq e solta pra confirmar</p>
+    <p><kbd>OPTIONS</kbd> pausa</p>
+  </div>
+  <div id="radial" class="radial escondido"></div>
+</section>
+
+<!-- CAMPANHA / CAMPEONATO -->
+<section id="torneio" class="tela escondido sobrepor">
+  <div class="cartaz caixa-larga">
+    <span class="fita f1"></span>
+    <div id="torneioConteudo"></div>
+    <div class="linha botoes-tor"><button id="tJogar" class="botao-grande">JOGAR ▸</button><button id="tNovo" class="botao">RECOMEÇAR</button><button id="tMenu" class="botao">MENU</button></div>
+  </div>
+</section>
+
+<!-- EDITOR DE MAPA -->
+<section id="editor" class="tela escondido sobrepor">
+  <div class="cartaz caixa-larga">
+    <span class="fita f2"></span>
+    <div class="tor-topo"><h2>EDITOR DE MAPA</h2><span>Escolhe o pincel e clica nos quarteirões. O estádio fica no centro.</span></div>
+    <div class="linha" id="pinceis">
+      <button class="chip" data-pincel="alto">PRÉDIOS ALTOS</button><button class="chip" data-pincel="baixo">CASAS BAIXAS</button>
+      <button class="chip" data-pincel="praca">PRAÇA</button><button class="chip" data-pincel="vazio">LARGO VAZIO</button><button class="chip" data-pincel="sede">SEDE DE TORCIDA</button>
+    </div>
+    <div id="gradeMapa" class="grade-mapa"></div>
+    <div class="linha botoes-tor"><button id="eSalvar" class="botao-grande">SALVAR E USAR</button><button id="eAleatorio" class="botao">SORTEAR</button><button id="eFechar" class="botao">FECHAR</button></div>
+  </div>
+</section>
+
+<!-- PAUSA / FIM -->
+<section id="pausa" class="tela escondido sobrepor">
+  <div class="cartaz caixa">
+    <span class="fita f1"></span>
+    <h2 id="pTitulo">PAUSA</h2>
+    <p id="pTexto"></p>
+    <button id="pContinuar" class="botao-grande">CONTINUAR</button>
+    <button id="pTorneio" class="botao-grande escondido">VOLTAR AO TORNEIO ▸</button>
+    <button id="pReiniciar" class="botao">REINICIAR</button>
+    <button id="pMenu" class="botao">MENU PRINCIPAL</button>
+    <label>Volume<input id="iVol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+  </div>
+</section>
+
+<script src="dist/jogo.js"></script>
+</body>
+</html>

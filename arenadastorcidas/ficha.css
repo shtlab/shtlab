@@ -155,12 +155,6 @@
 .abre-logo .logo-img { width: clamp(260px, 36vw, 480px); margin: 8px auto 0; }
 
 /* ============ REVISÃO (16/12 tarde) ============ */
-/* 1) FOCO / SELEÇÃO COM CONTORNO: clip-path corta outline, então o contorno vai por dentro (inset) */
-#menu button:focus, #menu button:focus-visible, section.tela button:focus, section.tela button:focus-visible,
-.bm:focus, .bm:focus-visible, .modo:focus, .botao:focus, .botao-grande:focus, .chip:focus, .cmd:focus, .aba:focus, .classe:focus, .mini:focus {
-  outline: 0 !important; background: #fff !important; transform: translate(-1px, -2px);
-  box-shadow: inset 0 0 0 4px var(--tinta), inset 0 0 0 6px #fff, inset 0 0 0 8px var(--tinta) !important; }
-.bm:focus b, .modo:focus b { letter-spacing: 1.5px; }
 /* carrossel de clubes: selecionado com contorno de verdade */
 .trilho .clube.ativo { outline: 3px solid #fff !important; outline-offset: 2px; background: rgba(255,255,255,.14); clip-path: none; box-shadow: none; }
 .trilho .clube.ativo span { color: #fff; }
@@ -182,3 +176,97 @@
 .sel-confronto * { color: inherit; }
 .seta { background: var(--papel2); color: var(--tinta); border: 2px solid var(--tinta); }
 .sel-ficha { background: var(--amasso), var(--papel) var(--ruido) !important; }
+
+/* ============ KIT (16/12): botões chanfrados, camadas por pseudo-elemento ============
+   Fundo preto = moldura; ::before = miolo; ::after = anel interno (aparece no foco/selecionado). */
+
+.bm, .modo, .botao, .botao-grande, .chip, .aba, .mini, .classe, .seta {
+  --ch: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  --fill: var(--kit-claro); --txt: var(--tinta);
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 0 !important;
+  background: var(--acc) !important; color: var(--txt) !important; box-shadow: none !important; outline: 0 !important;
+  clip-path: var(--ch) !important; transition: transform .08s;
+}
+.bm::before, .modo::before, .botao::before, .botao-grande::before, .chip::before, .aba::before, .mini::before, .classe::before, .seta::before {
+  content: ''; position: absolute; inset: var(--b); z-index: -1; pointer-events: none; display: block;
+  background: var(--fill) var(--ruido); clip-path: polygon(calc(var(--c) - 1.2px) 0, 100% 0, 100% calc(100% - var(--c) + 1.2px), calc(100% - var(--c) + 1.2px) 100%, 0 100%, 0 calc(var(--c) - 1.2px));
+}
+/* anel interno: só no foco, no selecionado e no "ativo" */
+.bm::after, .modo::after, .botao::after, .botao-grande::after, .chip::after, .aba::after, .mini::after, .classe::after, .seta::after {
+  content: ''; position: absolute; inset: 6px; z-index: 0; pointer-events: none; display: block; opacity: 0; background: var(--sel-txt); top: 6px; right: 6px; width: auto; height: auto;
+  clip-path: polygon(evenodd, calc(var(--c) - 5px) 0, 100% 0, 100% calc(100% - var(--c) + 5px), calc(100% - var(--c) + 5px) 100%, 0 100%, 0 calc(var(--c) - 5px), calc(var(--c) - 3.5px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(100% - var(--c) + 3.5px), calc(100% - var(--c) + 3.5px) calc(100% - 2px), 2px calc(100% - 2px), 2px calc(var(--c) - 3.5px));
+  background-image: none;
+}
+/* estados */
+.bm:hover, .modo:hover, .botao:hover, .botao-grande:hover, .chip:hover, .aba:hover, .mini:hover, .classe:hover, .seta:hover { --fill: #fff; transform: translate(-1px,-1px); }
+.bm:active, .modo:active, .botao:active, .botao-grande:active, .chip:active, .aba:active, .mini:active, .classe:active { --fill: var(--kit-escuro); --txt: #111; transform: translate(1px,1px); }
+.bm:focus, .bm:focus-visible, .modo:focus, .botao:focus, .botao-grande:focus, .chip:focus, .aba:focus, .mini:focus, .classe:focus, .seta:focus,
+.chip.ativo, .modo.ativo, .aba.aberta, .classe.ativa, .bm.ativo { --fill: var(--sel-fill); --txt: var(--sel-txt); transform: none; }
+.bm:focus::after, .modo:focus::after, .botao:focus::after, .botao-grande:focus::after, .chip:focus::after, .aba:focus::after, .mini:focus::after, .classe:focus::after, .seta:focus::after,
+.chip.ativo::after, .modo.ativo::after, .aba.aberta::after, .classe.ativa::after { opacity: 1; }
+.bm:focus b, .bm:focus small, .modo:focus b, .modo:focus small { color: #fff; opacity: 1; }
+/* secundários: cinza médio */
+.botao, .chip, .mini, .aba, .classe, .seta { --fill: var(--kit-medio); }
+.mini, .aba, .classe { --c: 8px; --b: 2px; }
+.botao:hover, .chip:hover, .mini:hover, .aba:hover, .classe:hover, .seta:hover { --fill: #fff; }
+/* desabilitado */
+.dock .classe.vazia, .bm.trava, .modo.trava, .clube.travado { --fill: var(--kit-escuro); --txt: #2a2a2c; opacity: 1; filter: none; }
+.dock .classe.vazia i { color: #2a2a2c; }
+/* barra de moral: 10 cortes */
+.moral { -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+
+/* ============ TEMA: monocromático por padrão; cor da torcida depois que ela é escolhida ============ */
+:root {
+  --cor: #2b2b2d; --cor2: #131313; --cor-txt: #fff;
+  --c: 12px; --b: 3px;
+  --acc: #131313; --sel-fill: #131313; --sel-txt: #fff;
+  --kit-claro: #d3d3d0; --kit-medio: #a4a5a8; --kit-escuro: #6d6e72;
+}
+html.com-torcida {
+  --cor: var(--cor-t, #2b2b2d); --cor2: var(--cor2-t, #131313);
+  --acc: var(--cor); --sel-fill: var(--cor); --sel-txt: var(--cor-txt);
+  --kit-claro: color-mix(in srgb, var(--cor) 20%, #ffffff);
+  --kit-medio: color-mix(in srgb, var(--cor) 42%, #ffffff);
+  --kit-escuro: color-mix(in srgb, var(--cor) 55%, #000000);
+  --papel: color-mix(in srgb, var(--cor) 9%, #d9d9d6);
+  --papel2: color-mix(in srgb, var(--cor) 5%, #f1f1ee);
+}
+/* placas do HUD e painéis: contorno vira a cor da torcida */
+html.com-torcida .placa-torcida, html.com-torcida .dock .sel-info, html.com-torcida .grupo, html.com-torcida .placar-rivais div, html.com-torcida .fase, html.com-torcida .buffs div, html.com-torcida .cmd-grade { border-color: var(--cor); }
+html.com-torcida .cartaz { background-color: var(--papel); }
+html.com-torcida .moral i { background: var(--cor); }
+
+/* ---- sem vermelho/amarelo/verde de interface: tudo cinza, preto e branco ---- */
+.placa-torcida .moral { background: #9c9d9f; border-radius: 0; height: 12px; }
+.placa-torcida .moral i, .placa-torcida .moral i.media, .placa-torcida .moral i.baixa { background: #131313; }
+.placa-torcida .moral i.deb { background: #131313; }
+.placa-torcida .moral small { color: #fff; mix-blend-mode: difference; text-shadow: none; }
+.delta, .delta.menos { color: #131313; -webkit-text-stroke: 0; }
+.buffs div { border-left-color: var(--cor); }
+.banner { --p1: #131313; }
+.feed div { border-left-color: #131313; }
+.rivais span.rel-rival i, .tor-topo i.rel-rival, .sel-confronto .rel-rival { background: #131313; color: #fff; }
+.rivais span.rel-aliada i, .tor-topo i.rel-aliada, .sel-confronto .rel-aliada { background: #8f9093; color: #fff; }
+.placar-rivais div.rel-rival { box-shadow: inset 0 -4px 0 #131313, 3px 3px 0 rgba(0,0,0,.55); }
+.placar-rivais div.rel-aliada { box-shadow: inset 0 -4px 0 #9a9a9c, 3px 3px 0 rgba(0,0,0,.55); }
+.trilho .clube.rival::before { background: #fff; color: #131313; }
+.sel-confronto { border-top-color: #131313; }
+.sel-topo small, .abre-logo small, .sel-topo b, .legenda b { color: #f1f1ee !important; }
+.sel-topo small { background: transparent; }
+.legenda span, .sel-topo i { background: #e6e6e3 !important; color: #111 !important; }
+.sel-topo > small:first-child { background: #e6e6e3 !important; color: #111 !important; padding: 2px 12px; }
+.abre-logo .barra { background: #e6e6e3; }
+.abre-logo h1 { text-shadow: 6px 6px 0 #4a4a4d; }
+.dock .sel-info { border-left-color: var(--cor); }
+.dock .sel-info b span, .dock .classe i { color: #131313; }
+.radial .formas button.ativo { outline-color: #fff; }
+.grupo.sel { outline-color: var(--tinta); box-shadow: 3px 3px 0 rgba(0,0,0,.55); }
+.caixa-sel { border-color: #f1f1ee; background: rgba(255,255,255,.12); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.top3 > b { color: #131313; }
+.tabelas.uma tr.z-liberta td.pos, .prox .minha-pos.z-liberta, .zonas .z-liberta::before { background: #131313; color: #fff; }
+.tabelas.uma tr.z-rebaixa td.pos, .prox .minha-pos.z-rebaixa, .zonas .z-rebaixa::before { background: #8f9093; color: #fff; }
+.tabelas.uma tr.z-rebaixa td { background: rgba(0,0,0,.06); }
+.prox .minha-pos.z-titulo { background: #e6e6e3; color: #111; }
+.seta-pos.sobe, .seta-pos.desce { color: #131313; }
+.cmd kbd { color: #fff; }
+.tabelas tr.eu td { background: var(--cor); color: var(--cor-txt); }

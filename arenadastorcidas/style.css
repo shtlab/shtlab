@@ -609,3 +609,35 @@ html.movel .estudio #jogar { min-width: 200px; }
   #vModos .modo { padding: 6px 10px; } #vModos .modo b { font-size: 16px; }
   .painel { padding: 10px 12px; gap: 6px; }
 }
+
+/* ===== MOBILE v2: joystick + botões à direita + HUD limpo ===== */
+.joy, .acoes-toque, .tropas-toque, #dicaIos { display: none; }
+html[data-entrada=toque] .joy { display: block; position: absolute; left: calc(28px + env(safe-area-inset-left)); bottom: calc(26px + env(safe-area-inset-bottom)); width: 132px; height: 132px; border-radius: 50%; background: rgba(255,255,255,.10); border: 2px solid rgba(255,255,255,.35); touch-action: none; backdrop-filter: blur(2px); }
+.joy::before { content: ''; position: absolute; inset: 34px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.25); }
+.joy-knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.joy.on { background: rgba(124,252,0,.14); border-color: rgba(124,252,0,.7); }
+html[data-entrada=toque] .acoes-toque { display: block; position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 240px; height: 230px; pointer-events: none; }
+.acoes-toque button { position: absolute; pointer-events: auto; touch-action: manipulation; border-radius: 50%; background: rgba(12,14,18,.62); color: #fff; border: 2px solid rgba(255,255,255,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; backdrop-filter: blur(2px); }
+.acoes-toque button:active { background: #7cfc00; color: #10140a; }
+.acoes-toque b { font-size: 24px; line-height: 1; font-weight: 400; }
+.acoes-toque span { font-family: Anton, Impact, sans-serif; font-size: 9px; letter-spacing: .5px; }
+.acoes-toque .gr { width: 88px; height: 88px; right: 0; bottom: 0; border-color: #ff5a3c; background: rgba(160,30,20,.7); } .acoes-toque .gr b { font-size: 34px; }
+.acoes-toque .md { width: 66px; height: 66px; } .acoes-toque button[data-a=recuar] { right: 98px; bottom: 0; } .acoes-toque button[data-a=fechada] { right: 4px; bottom: 98px; }
+.acoes-toque .pq { width: 60px; height: 60px; } #bPichar { right: 84px; bottom: 84px; } #bBarricada { right: 170px; bottom: 74px; }
+.acoes-toque .mn { width: 50px; height: 50px; right: 10px; bottom: 176px; } .acoes-toque .mn b { font-size: 20px; }
+.acoes-toque .recarga { opacity: .35; }
+html[data-entrada=toque] .tropas-toque:not(.escondido) { display: flex; flex-direction: column; gap: 4px; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-height: 88vh; overflow: auto; background: rgba(12,14,18,.94); border: 1px solid var(--linha); border-radius: 10px; padding: 10px; z-index: 40; min-width: 240px; }
+.tropas-toque h4 { color: #f2c200; font-family: Anton, Impact, sans-serif; letter-spacing: 2px; font-size: 13px; }
+.tropas-toque button { background: rgba(255,255,255,.08); color: #fff; border-radius: 6px; padding: 12px 14px; font-family: Anton, Impact, sans-serif; letter-spacing: 1px; font-size: 14px; text-align: left; }
+.tropas-toque button.on { background: rgba(124,252,0,.25); }
+/* HUD enxuto: só o essencial na tela (moral, radar, placar), o resto vira botão/menu */
+html[data-entrada=toque] .dock, html[data-entrada=toque] .cantinho, html[data-entrada=toque] .buffs, html[data-entrada=toque] .grupos { display: none !important; }
+html[data-entrada=toque] .toque-btns { top: calc(10px + env(safe-area-inset-top)); bottom: auto; left: auto; right: calc(130px + env(safe-area-inset-right)); }
+html.movel .placa-torcida small, html.movel #hClasses { display: none; }
+html.movel .placa-torcida { padding: 4px 10px 4px 5px; } html.movel .placa-torcida .moral { min-width: 110px; }
+html[data-entrada=toque] #radar { width: 96px; height: 96px; opacity: .8; }
+html[data-entrada=toque] #feed { top: 56px; }
+html[data-entrada=toque] .radial { position: fixed; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%); max-height: 90vh; overflow: auto; z-index: 40; }
+/* dica do iPhone (só no menu) */
+html.dica-ios body.em-menu #dicaIos { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; gap: 10px; align-items: center; background: rgba(12,14,18,.92); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+#dicaIos button { background: #f2c200; color: #111; padding: 8px 14px; border-radius: 6px; font-weight: 900; }

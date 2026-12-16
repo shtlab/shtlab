@@ -10,11 +10,14 @@
 <title>Arena das Torcidas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ficha.css">
 </head>
 <body>
 <div class="muro" id="muro"></div>
+<div id="dicaIos"><span>Pra jogar em tela cheia: toque em <b>Compartilhar ⎙</b> e depois <b>Adicionar à Tela de Início</b></span><button id="dicaFecha">OK</button></div>
 <div id="gire"><div>📱↻<br>GIRA O CELULAR<small>o jogo é na horizontal</small></div></div>
 <div id="campeao" class="campeao escondido"></div>
 <canvas id="tela"></canvas>
@@ -143,9 +146,18 @@
     <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Q/E</kbd> gira · <kbd>C</kbd> ângulo</p>
   </div>
   <div id="toqueBtns" class="toque-btns">
-    <button id="tPausa" class="mini">⏸ PAUSA</button>
-    <button id="tTodos" class="mini">👥 TROPA TODA</button>
-    <button id="tSeguir" class="mini">◎ SEGUIR TROPA</button>
+    <button id="tTropas" class="mini">👥 TROPAS</button>
+    <button id="tPausa" class="mini">II PAUSA</button>
+  </div>
+  <div id="tropasToque" class="tropas-toque escondido"></div>
+  <div id="joy" class="joy"><div id="joyKnob" class="joy-knob"></div></div>
+  <div id="acoesToque" class="acoes-toque">
+    <button data-a="avancar" class="gr"><b>⚔️</b><span>AVANÇAR</span></button>
+    <button data-a="recuar" class="md"><b>↩</b><span>RECUAR</span></button>
+    <button data-a="fechada" class="md"><b>🛡️</b><span>FECHAR</span></button>
+    <button data-a="pichar" id="bPichar" class="pq"><b>🎨</b><span>PICHAR</span></button>
+    <button data-a="barricada" id="bBarricada" class="pq"><b>🔥</b><span>BARRICADA</span></button>
+    <button data-a="mais" class="mn"><b>☰</b><span>MAIS</span></button>
   </div>
   <div id="legendaPad" class="legenda-pad"><span><kbd>L1</kbd> tropas</span><span><kbd>R1</kbd> formação</span><span><kbd>✕</kbd> avançar</span><span><kbd>○</kbd> recuar</span><span><kbd>□</kbd> fechar</span><span><kbd>△</kbd> dispersar</span><span><kbd>SHARE</kbd> todos os botões</span></div>
   <div id="ajudaToque" class="ajuda escondido">

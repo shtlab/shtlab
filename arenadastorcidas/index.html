@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111111">
 <title>Arena das Torcidas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Barlow+Condensed:wght@600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,13 @@
 <!-- MENU PRINCIPAL -->
 <div id="corte"></div>
 <!-- tela de título: aparece na hora, enquanto a cidade monta -->
-<div id="abre" class="abre mostra"><div class="abre-logo"><small>VERSÃO 1.0</small><h1 class="logo-img"><img src="bandeira.png" alt="Arena das Torcidas"></h1><i class="barra"></i></div></div>
+<div id="abre" class="abre mostra">
+  <div class="abre-logo">
+    <h1 class="logo-img"><img src="bandeira.png" alt="Arena das Torcidas"></h1>
+    <div class="abre-carga"><svg class="abre-spin" viewBox="-30 -30 60 60"><circle cx="0" cy="-22" r="1.6" transform="rotate(0)" opacity="0.25"/><circle cx="0" cy="-22" r="1.9" transform="rotate(30)" opacity="0.32"/><circle cx="0" cy="-22" r="2.2" transform="rotate(60)" opacity="0.39"/><circle cx="0" cy="-22" r="2.5" transform="rotate(90)" opacity="0.45"/><circle cx="0" cy="-22" r="2.8" transform="rotate(120)" opacity="0.52"/><circle cx="0" cy="-22" r="3.1" transform="rotate(150)" opacity="0.59"/><circle cx="0" cy="-22" r="3.5" transform="rotate(180)" opacity="0.66"/><circle cx="0" cy="-22" r="3.8" transform="rotate(210)" opacity="0.73"/><circle cx="0" cy="-22" r="4.1" transform="rotate(240)" opacity="0.8"/><circle cx="0" cy="-22" r="4.4" transform="rotate(270)" opacity="0.86"/><circle cx="0" cy="-22" r="4.7" transform="rotate(300)" opacity="0.93"/><circle cx="0" cy="-22" r="5.0" transform="rotate(330)" opacity="1.0"/></svg><small>CARREGANDO</small><div class="abre-barra"><i></i></div></div>
+    <span class="abre-versao">VERSÃO 1.0</span>
+  </div>
+</div>
 <section id="menu" class="tela">
   <div id="filtro" class="filtro" data-grade="quente"><i class="grao"></i><i class="vinheta"></i><i class="faixa cima"></i><i class="faixa baixo"></i></div>
   <div id="legenda" class="legenda"></div>
@@ -109,14 +115,22 @@
 
 <!-- HUD -->
 <section id="hud" class="tela escondido">
-  <div class="placa-torcida">
-    <img id="hEscudo" alt="">
-    <div><b id="hNome"></b><span id="hConta"></span><em id="hDelta" class="delta"></em><small id="hClasses"></small><div class="moral"><i id="hMoral"></i><small id="hMoralTxt">MORAL</small></div></div>
+  <div class="col-esq">
+    <div class="placa-torcida">
+      <div class="pt-esc"><img id="hEscudo" alt=""></div>
+      <div class="pt-info">
+        <b id="hNome"></b>
+        <div class="pt-num"><span id="hConta"></span><em id="hDelta" class="delta"></em></div>
+        <small id="hClasses"></small>
+        <div class="pt-moral"><small id="hMoralTxt">MORAL</small><div class="moral"><div class="trilha"><i id="hMoral"></i></div></div></div>
+      </div>
+      <div id="classes" class="classes" title="Seleciona só aquela classe (Shift soma)"></div>
+    </div>
+    <div id="grupos" class="grupos"></div>
+    <div id="buffs" class="buffs"></div>
   </div>
-  <div id="grupos" class="grupos"></div>
-  <div id="buffs" class="buffs"></div>
   <div id="placar" class="placar-rivais"></div>
-  <canvas id="radar" width="180" height="180"></canvas>
+  <div class="quadro-radar"><canvas id="radar" width="180" height="180"></canvas></div>
   <div id="feed" class="feed"></div>
   <div id="fase" class="fase escondido"><b id="faseT"></b><span id="faseR"></span><small id="faseD"></small></div>
   <div id="placarJogo" class="placar-jogo escondido"></div>
@@ -127,11 +141,16 @@
       <img id="sEscudo" alt="">
       <div><b><span id="sConta">0</span> <em id="sTitulo">TROPA INTEIRA</em></b><small id="sDetalhe"></small></div>
     </div>
-    <div id="classes" class="classes" title="Seleciona só aquela classe (Shift soma)"></div>
     <div class="abas">
-      <button id="ordensBtn" class="aba" title="Postura, ações e formação (R ou botão direito na tropa)">☰ ORDENS · R</button>
+      <button id="ordensBtn" class="aba" title="Postura, ações e formação">☰ ORDENS</button>
     </div>
     <div id="cmdGrade" class="pop escondido"></div>
+  </div>
+  <div id="atalhosRoda" class="atalhos-roda">
+    <button data-cat="POSTURA"><kbd>Q</kbd><span>POSTURA</span></button>
+    <button data-cat="AÇÕES"><kbd>E</kbd><span>AÇÕES</span></button>
+    <button data-cat="FORMAÇÃO"><kbd>R</kbd><span>FORMAÇÃO</span></button>
+    <button data-cat="TROPAS"><kbd>T</kbd><span>TROPAS</span></button>
   </div>
   <div class="cantinho">
     <button id="camBtn" class="mini" title="Trocar câmera (C)">🎥 <b>ISOMÉTRICA</b></button>
@@ -141,9 +160,9 @@
   <div id="ajuda" class="ajuda escondido">
     <p><kbd>ESQ</kbd> clica = seleciona · arrasta = caixa · 2 cliques = tropa toda</p>
     <p><kbd>DIR</kbd> no chão = vai · no rival = ataca · na tua tropa = menu de ordens</p>
-    <p><kbd>R</kbd> menu de ordens (postura, ações e formação) · <kbd>ESC</kbd> pausa</p>
+    <p><kbd>Q</kbd> postura · <kbd>E</kbd> ações · <kbd>R</kbd> formação: abre a roda (segura e solta na fatia, ou clica) · <kbd>ESC</kbd> pausa</p>
     <p><kbd>SHIFT+1-5</kbd> salva bonde · <kbd>1-5</kbd> chama (2× pula a câmera) · <kbd>TAB</kbd> tropa toda · <kbd>F1-F5</kbd> só uma classe (comuns, fogueteiros, porreteiros, puxadores, pedreiros)</p>
-    <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Q/E</kbd> gira · <kbd>C</kbd> ângulo</p>
+    <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Z/X</kbd> gira · <kbd>C</kbd> ângulo</p>
   </div>
   <div id="toqueBtns" class="toque-btns">
     <button id="tTropas" class="mini">👥 TROPAS</button>
@@ -152,14 +171,23 @@
   <div id="tropasToque" class="tropas-toque escondido"></div>
   <div id="joy" class="joy"><div id="joyKnob" class="joy-knob"></div></div>
   <div id="acoesToque" class="acoes-toque">
-    <button data-a="avancar" class="gr"><b>⚔️</b><span>AVANÇAR</span></button>
-    <button data-a="recuar" class="md"><b>↩</b><span>RECUAR</span></button>
-    <button data-a="fechada" class="md"><b>🛡️</b><span>FECHAR</span></button>
-    <button data-a="pichar" id="bPichar" class="pq"><b>🎨</b><span>PICHAR</span></button>
-    <button data-a="barricada" id="bBarricada" class="pq"><b>🔥</b><span>BARRICADA</span></button>
+    <button data-a="avancar" class="gr"><b></b><span>AVANÇAR</span></button>
+    <button data-a="recuar" class="md"><b></b><span>RECUAR</span></button>
+    <button data-a="fechada" class="md"><b></b><span>FECHAR</span></button>
+    <button data-a="pichar" id="bPichar" class="pq"><b></b><span>PICHAR</span></button>
+    <button data-a="barricada" id="bBarricada" class="pq"><b></b><span>BARRICADA</span></button>
     <button data-a="mais" class="mn"><b>☰</b><span>MAIS</span></button>
   </div>
-  <div id="legendaPad" class="legenda-pad"><span><kbd>L1</kbd> tropas</span><span><kbd>R1</kbd> formação</span><span><kbd>✕</kbd> avançar</span><span><kbd>○</kbd> recuar</span><span><kbd>□</kbd> fechar</span><span><kbd>△</kbd> dispersar</span><span><kbd>SHARE</kbd> todos os botões</span></div>
+  <div id="legendaPad" class="atalhos-roda pad">
+    <button><kbd>L1</kbd><span>TROPAS</span></button>
+    <button><kbd>R1</kbd><span>ORDENS</span></button>
+    <button><kbd>✕</kbd><span>AVANÇAR</span></button>
+    <button><kbd>○</kbd><span>RECUAR</span></button>
+    <button><kbd>□</kbd><span>FECHAR</span></button>
+    <button><kbd>△</kbd><span>DISPERSAR</span></button>
+    <button><kbd>◀</kbd><span id="lpA">PICHAR</span></button>
+    <button><kbd>▶</kbd><span id="lpB">BARRICADA</span></button>
+  </div>
   <div id="ajudaToque" class="ajuda escondido">
     <p><b>📱 TOQUE</b></p>
     <p><kbd>1 TOQUE</kbd> na tua tropa seleciona (2 toques = tropa toda) · de novo na selecionada abre o menu de ordens</p>
@@ -172,10 +200,10 @@
     <p><kbd>ANALÓGICO ESQ</kbd> move a tropa · <kbd>ANALÓGICO DIR</kbd> gira/inclina a câmera · <kbd>L2/R2</kbd> zoom − / +</p>
     <p><kbd>□</kbd> tropa fechada · <kbd>✕</kbd> avançar · <kbd>○</kbd> recuar · <kbd>△</kbd> dispersar (a tropa se espalha atrás de civis, mas pode se perder)</p>
     <p><kbd>▲</kbd> festa · <kbd>◀</kbd> pichar (bandeirão no estádio) · <kbd>▶</kbd> barricada (sinalizador no estádio) · <kbd>▼</kbd> dividir ao meio</p>
-    <p>Segurando <kbd>R1</kbd>: menu de formação · segurando <kbd>L1</kbd>: menu de tropas (tropa toda, classes, bondes, dividir) · escolhe com o analógico esq e solta pra confirmar</p>
+    <p>Segurando <kbd>R1</kbd>: roda de ordens · segurando <kbd>L1</kbd>: roda de tropas (tropa toda, classes, bondes) · aponta com o analógico esq (direto na direção da fatia) e solta pra confirmar · <kbd>◀ ▶</kbd> trocam o anel · <kbd>○</kbd> cancela</p>
     <p><kbd>OPTIONS</kbd> pausa</p>
   </div>
-  <div id="radial" class="radial escondido"></div>
+  <div id="roda" class="roda escondido"></div>
 </section>
 
 <!-- CAMPANHA / CAMPEONATO -->

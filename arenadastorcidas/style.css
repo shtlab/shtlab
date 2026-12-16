@@ -641,3 +641,54 @@ html[data-entrada=toque] .radial { position: fixed; left: 50% !important; top: 5
 /* dica do iPhone (só no menu) */
 html.dica-ios body.em-menu #dicaIos { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; gap: 10px; align-items: center; background: rgba(12,14,18,.92); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
 #dicaIos button { background: #f2c200; color: #111; padding: 8px 14px; border-radius: 6px; font-weight: 900; }
+
+/* ===== RODA DE ORDENS (estilo GTA) ===== */
+.roda { position: fixed; left: 50%; top: 50%; width: var(--S, 440px); height: var(--S, 440px); transform: translate(-50%, -50%); border-radius: 50%; z-index: 45; touch-action: none; user-select: none; }
+.roda.escondido { display: none; }
+.roda-disco { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(10,12,16,.30) 0 36%, rgba(10,12,16,.58) 37% 100%); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 0 0 6px rgba(0,0,0,.18), 0 10px 50px rgba(0,0,0,.55); backdrop-filter: blur(5px); animation: rodaAbre .16s ease-out; }
+@keyframes rodaAbre { from { transform: scale(.82); opacity: 0; } to { transform: none; opacity: 1; } }
+.roda .anel { position: absolute; inset: 0; }
+.roda .anel.surge .fatia { animation: rodaSurge .16s ease-out both; }
+@keyframes rodaSurge { from { opacity: 0; } to { opacity: 1; } }
+.roda .fatia { position: absolute; left: 50%; top: 50%; width: var(--T); height: var(--T); margin: calc(var(--T) / -2) 0 0 calc(var(--T) / -2); padding: 0; background: none; border: 0; transform: translate(var(--x), var(--y)) scale(var(--s, 1)); transition: transform .1s; touch-action: none; }
+.tile { display: block; width: 100%; height: 100%; border-radius: 16%; background: #d5d7dc; border: 3px solid #0b0b0d; box-shadow: 3px 3px 0 rgba(0,0,0,.55); overflow: hidden; opacity: .88; }
+.tile svg { width: 100%; height: 100%; padding: 14%; }
+.tile svg circle { fill: #111; }
+.ico { display: block; width: 100%; height: 100%; background: url(icones.webp) no-repeat; background-size: 400% 400%; background-position: calc(var(--c) * 100% / 3) calc(var(--r) * 100% / 3); }
+.roda .fatia em { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 3px; white-space: nowrap; color: #fff; font: normal 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.roda[data-grande="1"] .fatia em { display: block; }
+.roda .fatia.sel { --s: 1.24; z-index: 2; }
+.roda .fatia.sel .tile { opacity: 1; background: #fff; box-shadow: 0 0 0 3px #fff, 0 0 22px 6px rgba(255,255,255,.55); animation: rodaPulsa .45s ease-in-out infinite alternate; }
+@keyframes rodaPulsa { from { filter: brightness(1); } to { filter: brightness(1.12); } }
+.roda .fatia.ativo .tile { box-shadow: 0 0 0 3px #7cfc00, 3px 3px 0 rgba(0,0,0,.55); }
+.roda .fatia.ativo::after { content: ''; position: absolute; right: -3px; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: #7cfc00; border: 2px solid #0b0b0d; }
+.roda .fatia.recarga { opacity: .35; }
+.roda-hub { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: space-between; gap: 2px; color: #fff; text-align: center; pointer-events: none; }
+.roda-hub > div { flex: 1; min-width: 0; }
+.roda-hub small { display: block; font: 700 10px Archivo, sans-serif; letter-spacing: 2px; opacity: .6; }
+.roda-hub b { display: block; min-height: 1.2em; font: 400 calc(var(--S) * .05) Anton, Impact, sans-serif; letter-spacing: 1px; line-height: 1.1; text-shadow: 0 2px 6px #000; }
+.roda-hub .ra { pointer-events: auto; width: 34px; height: 44px; background: rgba(255,255,255,.1); color: #fff; border-radius: 8px; font-size: 18px; touch-action: manipulation; }
+.roda-hub .ra:hover { background: rgba(255,255,255,.28); }
+/* botões de toque com ícone da ação */
+.acoes-toque b { display: block; width: 64%; height: 64%; font-size: 0; line-height: 0; }
+.acoes-toque b .tile { opacity: 1; box-shadow: none; border-width: 2px; }
+.acoes-toque .gr b { width: 62%; height: 62%; }
+.acoes-toque .mn b { font-size: 20px; line-height: 1; width: auto; height: auto; }
+.roda .fatia.oculta { display: none; }
+
+/* legenda do controle: mesmos chips dos atalhos de PC */
+html[data-entrada=pad] #legendaPad { display: flex; position: absolute; left: 50%; bottom: var(--M, 10px); transform: translateX(-50%); gap: 7px; z-index: 5; max-width: 96vw; flex-wrap: wrap; justify-content: center; }
+#legendaPad button { pointer-events: none; min-height: 40px !important; padding: 5px 14px 5px 5px; font-size: 14px; gap: 7px; }
+#legendaPad kbd { width: 30px; height: 30px; font-size: 14px; }
+html[data-entrada=pad] .dock, html[data-entrada=pad] .cantinho { opacity: 1; pointer-events: none; }
+/* contador nas fatias da roda de tropas */
+.roda .fatia u.n { position: absolute; right: -7px; top: -7px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #111; color: #fff; border: 2px solid #fff; font: 400 13px/18px Anton, Impact, sans-serif; text-align: center; text-decoration: none; pointer-events: none; z-index: 3; }
+html[data-entrada=pad] #legendaPad { flex-wrap: nowrap; gap: 5px; }
+#legendaPad button { padding: 4px 11px 4px 4px; font-size: 12px; gap: 5px; letter-spacing: 1px; }
+#legendaPad kbd { width: 26px; height: 26px; font-size: 13px; }
+html.roda-on #legendaPad { display: none !important; }
+html[data-entrada=pad] #ordensBtn, html[data-entrada=pad] .cantinho { display: none !important; }
+html[data-entrada=pad] #legendaPad { gap: 4px; }
+html[data-entrada=pad] #legendaPad button { padding: 3px 10px 3px 3px; font-size: 12px; gap: 5px; letter-spacing: .8px; min-height: 34px !important; }
+html[data-entrada=pad] #legendaPad kbd { width: 24px; height: 24px; font-size: 12px; }
+html[data-entrada=pad] #legendaPad { left: var(--M, 10px); transform: scale(.82); transform-origin: left bottom; justify-content: flex-start; }

@@ -366,7 +366,7 @@
       if (dg.length > 2) o += '/' + dg.slice(2, 4); if (dg.length > 4) o += '/' + dg.slice(4);
       nasc.value = o; idade = calcIdade(o);
       nasc.parentElement.classList.remove('err');
-      idadeEl.textContent = idade !== null ? (idade === 1 ? 'Você tem 1 ano' : 'Você tem ' + idade + ' anos') : (o.length === 10 ? 'Confere essa data' : '');
+      idadeEl.textContent = idade !== null ? (idade === 1 ? 'Você tem 1 ano' : 'Você tem ' + idade + ' anos') : (o.length === 10 ? 'Confira essa data' : '');
       idadeEl.classList.toggle('ok', idade !== null);
     });
     var agree = c.exigirRegulamento && arr((C.regulamento || {}).itens).length ? h('input', { type: 'checkbox', id: 'fm-ok' }) : null;
@@ -407,9 +407,9 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); msg.textContent = '';
       var nm = nome.value.trim().replace(/\s+/g, ' ');
-      if (nm.length < 2) { nome.parentElement.classList.add('err'); msg.textContent = 'Coloca teu nome, por favor.'; nome.focus(); return; }
+      if (nm.length < 2) { nome.parentElement.classList.add('err'); msg.textContent = 'Coloque seu nome, por favor.'; nome.focus(); return; }
       nome.parentElement.classList.remove('err');
-      if (idade === null) { nasc.parentElement.classList.add('err'); msg.textContent = 'Coloca uma data de nascimento válida (dd/mm/aaaa).'; nasc.focus(); return; }
+      if (idade === null) { nasc.parentElement.classList.add('err'); msg.textContent = 'Coloque uma data de nascimento válida (dd/mm/aaaa).'; nasc.focus(); return; }
       if (agree && !agree.checked) { msg.textContent = 'Precisa aceitar o regulamento pra continuar.'; return; }
       var esc = escolhas.filter(function (e) { return e.v === resp.esc; })[0];
       var L = [(c.saudacao || 'Oi!') + ' Vim pelo seu site e quero começar. Seguem meus dados:', '', 'Nome: ' + nm, 'Idade: ' + idade + (idade === 1 ? ' ano' : ' anos')];

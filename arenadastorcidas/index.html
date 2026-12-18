@@ -12,13 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Barlow+Condensed:wght@600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="ficha.css">
+<link rel="stylesheet" href="style.css?v=20261218g">
+<link rel="stylesheet" href="ficha.css?v=20261218g">
 </head>
 <body>
 <div class="muro" id="muro"></div>
 <div id="dicaIos"><span>Pra jogar em tela cheia: toque em <b>Compartilhar ⎙</b> e depois <b>Adicionar à Tela de Início</b></span><button id="dicaFecha">OK</button></div>
-<div id="gire"><div>📱↻<br>GIRA O CELULAR<small>o jogo é na horizontal</small></div></div>
+<div id="gire"><div>GIRA O CELULAR<small>o jogo é na horizontal</small></div></div>
 <div id="campeao" class="campeao escondido"></div>
 <canvas id="tela"></canvas>
 
@@ -44,26 +44,26 @@
       <p class="picho" id="picho">bonde formado</p>
     </header>
     <nav class="botoes-menu">
-      <button id="bNovo" class="bm"><b>NOVO JOGO</b><small>começa a campanha do Brasileirão</small></button>
+      <button id="bNovo" class="bm"><b>NOVO JOGO</b><small>campanha: 19 jogos do Brasileirão</small></button>
       <button id="bContinuar" class="bm"><b>CONTINUAR</b><small id="subCont">segue de onde parou</small></button>
-      <button id="bModos" class="bm"><b>MODOS DE JOGO</b><small>dia de jogo, rua, pista livre...</small></button>
-      <button id="bAjustes" class="bm"><b>AJUSTES</b><small>dificuldade, horário, gráfico, mapa</small></button>
+      <button id="bModos" class="bm"><b>MODO DE JOGO</b><small>pista livre, dia de jogo, copa, invasão de sede</small></button>
+      <button id="bAjustes" class="bm"><b>AJUSTES</b><small>som, gráfico, dificuldade padrão</small></button>
     </nav>
+    <button id="bTutorial" class="btn-tutorial" type="button" aria-label="Tutorial guiado"><b>?</b><span>TUTORIAL</span></button>
     <p class="dica-teclas">↑ ↓ escolhe · ENTER entra</p>
+    <a class="assina assina-fixa" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por shtlab"><span>Desenvolvido por</span><img src="shtlab.png" alt=""><b>shtlab</b></a>
   </div>
 
 <!-- modos de jogo -->
   <div id="vModos" class="vista escondido">
     <div class="cartaz painel largo">
       <span class="fita f4"></span>
-      <h2>MODOS DE JOGO</h2>
+      <h2>MODO DE JOGO</h2>
       <div class="modos">
-        <button class="modo" data-modo="campanha"><b>CAMPANHA</b><small>Brasileirão: 19 rodadas</small></button>
-        <button class="modo" data-modo="campeonato"><b>CAMPEONATO</b><small>mata-mata, 16 clubes</small></button>
-        <button class="modo" data-modo="dia"><b>DIA DE JOGO</b><small>3 atos + partida 11×11</small></button>
-        <button class="modo" data-modo="amistoso"><b>AMISTOSO</b><small>só a partida, festa na arquibancada</small></button>
-        <button class="modo" data-modo="rua"><b>MODO RUA</b><small>5 torcidas, 5 sedes, 5 min</small></button>
-        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais na cidade</small></button>
+        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais soltos na cidade</small></button>
+        <button class="modo" data-modo="dia"><b>DIA DE JOGO</b><small>3 atos + partida 11x11</small></button>
+        <button class="modo" data-modo="campeonato"><b>COPA</b><small>Copa do Brasil: mata-mata, 16 clubes</small></button>
+        <button class="modo" data-modo="rua"><b>INVASÃO DE SEDE</b><small>5 torcidas, 5 sedes: rouba a bandeira</small></button>
       </div>
       <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
     </div>
@@ -76,20 +76,10 @@
       <h2>AJUSTES</h2>
       <h3>DIFICULDADE</h3>
       <div class="linha"><button class="chip" data-dif="facil">FÁCIL</button><button class="chip" data-dif="normal">NORMAL</button><button class="chip" data-dif="dificil">DIFÍCIL</button></div>
-      <h3>HORÁRIO</h3>
-      <div class="linha">
-        <button class="chip" data-hora="manha">MANHÃ</button><button class="chip" data-hora="tarde">TARDE</button><button class="chip" data-hora="noite">NOITE</button>
-      </div>
       <h3>GRÁFICO</h3>
       <div class="linha"><button class="chip" data-qual="baixa">BAIXO</button><button class="chip" data-qual="media">MÉDIO</button><button class="chip" data-qual="alta">ALTO</button></div>
-      <h3>MAPA</h3>
-      <div class="linha"><button class="chip" data-mapa="0">PADRÃO</button><button class="chip" data-mapa="1">MEU MAPA</button><button id="abrirEditor" class="chip largo">EDITOR ✎</button></div>
-      <h3>MENU DO ADM</h3>
-      <label>Civis na cidade <output id="oCivis"></output><input id="iCivis" type="range" min="50" max="900" step="25" value="350"></label>
-      <label>Tropa inicial <output id="oTropa"></output><input id="iTropa" type="range" min="3" max="60" value="8"></label>
-      <label>Power-ups <output id="oItens"></output><input id="iItens" type="range" min="0" max="40" value="14"></label>
-      <label>Viaturas no pós-jogo <output id="oPolicia"></output><input id="iPolicia" type="range" min="0" max="10" value="4"></label>
-      <label>Limite da tropa <output id="oMax"></output><input id="iMax" type="range" min="100" max="1000" step="50" value="1000"></label>
+      <h3>SOM DA TORCIDA</h3>
+      <label>Volume <output id="oVolMenu"></output><input id="iVolMenu" type="range" min="0" max="1" step="0.05" value="0.55"></label>
       <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
     </div>
   </div>
@@ -97,12 +87,33 @@
   <!-- seleção de torcida: o personagem aparece no palco atrás da interface -->
   <div id="vSelecao" class="vista escondido">
     <div class="sel-topo"><small id="selEtapa">1 · ESCOLHE A TUA TORCIDA</small><b id="nomeTorcida">—</b><span id="nomeClube">—</span></div>
-    <aside id="selFicha" class="sel-ficha"></aside>
-    <div class="sel-acoes">
-      <div id="selConfronto" class="sel-confronto escondido"></div>
-      <button id="selAdd" class="botao escondido">+ ADICIONAR RIVAL</button>
-      <button id="selTravar" class="botao-grande">TRAVAR ▸</button>
-      <div class="linha"><button id="selSortear" class="botao">SORTEAR</button><button id="selVoltar" class="botao">◂ VOLTAR</button></div>
+    <div class="sel-dir">
+      <aside id="selFicha" class="sel-ficha"></aside>
+      <div id="selAjustes" class="sel-ajustes">
+        <h5>DIFICULDADE</h5>
+        <div class="aj-chips">
+          <div class="linha"><button class="chip" data-dif="facil">FÁCIL</button><button class="chip" data-dif="normal">MÉDIO</button><button class="chip" data-dif="dificil">DIFÍCIL</button></div>
+        </div>
+        <button id="bAjuste" class="botao aj-toggle" type="button">AJUSTE DA PARTIDA</button>
+        <div id="ajMais" class="aj-mais escondido">
+          <div class="aj-chips">
+            <span>HORÁRIO</span>
+            <div class="linha"><button class="chip" data-hora="manha">MANHÃ</button><button class="chip" data-hora="tarde">TARDE</button><button class="chip" data-hora="noite">NOITE</button></div>
+          </div>
+          <label>Civis na cidade <output id="oCivis"></output><input id="iCivis" type="range" min="50" max="1000" step="25" value="500"></label>
+          <label>Tropa inicial <output id="oTropa"></output><input id="iTropa" type="range" min="3" max="50" value="10"></label>
+          <label>Power-ups <output id="oItens"></output><input id="iItens" type="range" min="0" max="50" value="20"></label>
+          <label>Viaturas no pós-jogo <output id="oPolicia"></output><input id="iPolicia" type="range" min="0" max="10" value="4"></label>
+          <label>Limite da tropa <output id="oMax"></output><input id="iMax" type="range" min="100" max="1000" step="50" value="1000"></label>
+        </div>
+      </div>
+      <p id="selFixo" class="sel-fixo">PADRÃO DO MULTIPLAYER: 500 civis · tropa 10 · 20 power-ups · 5 viaturas · limite 300 · IA média · rival sorteado</p>
+      <div class="sel-acoes">
+        <div id="selConfronto" class="sel-confronto escondido"></div>
+        <button id="selAdd" class="botao escondido">+ ADICIONAR RIVAL</button>
+        <button id="selTravar" class="botao-grande">TRAVAR ▸</button>
+        <div class="linha"><button id="selSortear" class="botao">SORTEAR</button><button id="selVoltar" class="botao">◂ VOLTAR</button></div>
+      </div>
     </div>
     <p class="dica-teclas sel">◀ ▶ troca · ENTER trava · ESC volta · arrasta o boneco pra girar</p>
     <div class="sel-base">
@@ -128,6 +139,7 @@
     </div>
     <div id="grupos" class="grupos"></div>
     <div id="buffs" class="buffs"></div>
+    <div id="metas" class="metas escondido"></div>
   </div>
   <div id="placar" class="placar-rivais"></div>
   <div class="quadro-radar"><canvas id="radar" width="180" height="180"></canvas></div>
@@ -152,9 +164,11 @@
     <button data-cat="FORMAÇÃO"><kbd>R</kbd><span>FORMAÇÃO</span></button>
     <button data-cat="TROPAS"><kbd>T</kbd><span>TROPAS</span></button>
   </div>
+  <a class="selo-jogo" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="shtlab" title="shtlab"><img src="shtlab.png" alt=""></a>
   <div class="cantinho">
-    <button id="camBtn" class="mini" title="Trocar câmera (C)">🎥 <b>ISOMÉTRICA</b></button>
+    <button id="camBtn" class="mini" title="Trocar câmera (C)"><b>ISOMÉTRICA</b></button>
     <button id="ajudaBtn" class="mini" title="Atalhos">? ATALHOS</button>
+    <button id="tutBtn" class="mini" title="Tutorial guiado">? TUTORIAL</button>
     <button id="modo" class="escondido"></button>
   </div>
   <div id="ajuda" class="ajuda escondido">
@@ -165,18 +179,16 @@
     <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Z/X</kbd> gira · <kbd>C</kbd> ângulo</p>
   </div>
   <div id="toqueBtns" class="toque-btns">
-    <button id="tTropas" class="mini">👥 TROPAS</button>
-    <button id="tPausa" class="mini">II PAUSA</button>
+    <button id="tPossuir" class="mini">POSSUIR</button>
+    <button id="tSair" class="mini escondido">SAIR</button>
+    <button id="tPausa" class="mini">PAUSA</button>
+    <button id="tTutorial" class="mini">? TUTORIAL</button>
   </div>
   <div id="tropasToque" class="tropas-toque escondido"></div>
   <div id="joy" class="joy"><div id="joyKnob" class="joy-knob"></div></div>
   <div id="acoesToque" class="acoes-toque">
-    <button data-a="avancar" class="gr"><b></b><span>AVANÇAR</span></button>
-    <button data-a="recuar" class="md"><b></b><span>RECUAR</span></button>
-    <button data-a="fechada" class="md"><b></b><span>FECHAR</span></button>
-    <button data-a="pichar" id="bPichar" class="pq"><b></b><span>PICHAR</span></button>
-    <button data-a="barricada" id="bBarricada" class="pq"><b></b><span>BARRICADA</span></button>
-    <button data-a="mais" class="mn"><b>☰</b><span>MAIS</span></button>
+    <button data-a="ordens" id="bOrdens" class="gr"><b></b><span>ORDENS</span></button>
+    <button id="tTropas" class="md"><b></b><span>TROPAS</span></button>
   </div>
   <div id="legendaPad" class="atalhos-roda pad">
     <button><kbd>L1</kbd><span>TROPAS</span></button>
@@ -189,14 +201,14 @@
     <button><kbd>▶</kbd><span id="lpB">BARRICADA</span></button>
   </div>
   <div id="ajudaToque" class="ajuda escondido">
-    <p><b>📱 TOQUE</b></p>
+    <p><b>TOQUE</b></p>
     <p><kbd>1 TOQUE</kbd> na tua tropa seleciona (2 toques = tropa toda) · de novo na selecionada abre o menu de ordens</p>
     <p><kbd>1 TOQUE</kbd> no chão = a tropa vai · no rival = ataca</p>
     <p><kbd>ARRASTAR</kbd> move a câmera · <kbd>SEGURAR + ARRASTAR</kbd> faz caixa de seleção</p>
     <p><kbd>2 DEDOS</kbd> pinça = zoom · girar = gira a câmera · subir/descer = inclina</p>
   </div>
   <div id="ajudaPad" class="ajuda escondido">
-    <p><b>🎮 CONTROLE</b> (SHARE/SELECT fecha)</p>
+    <p><b>CONTROLE</b> (SHARE/SELECT fecha)</p>
     <p><kbd>ANALÓGICO ESQ</kbd> move a tropa · <kbd>ANALÓGICO DIR</kbd> gira/inclina a câmera · <kbd>L2/R2</kbd> zoom − / +</p>
     <p><kbd>□</kbd> tropa fechada · <kbd>✕</kbd> avançar · <kbd>○</kbd> recuar · <kbd>△</kbd> dispersar (a tropa se espalha atrás de civis, mas pode se perder)</p>
     <p><kbd>▲</kbd> festa · <kbd>◀</kbd> pichar (bandeirão no estádio) · <kbd>▶</kbd> barricada (sinalizador no estádio) · <kbd>▼</kbd> dividir ao meio</p>
@@ -212,6 +224,21 @@
     <span class="fita f1"></span>
     <div id="torneioConteudo"></div>
     <div class="linha botoes-tor"><button id="tJogar" class="botao-grande">JOGAR ▸</button><button id="tNovo" class="botao">RECOMEÇAR</button><button id="tMenu" class="botao">MENU</button></div>
+  </div>
+</section>
+
+<!-- MENU DA CAMPANHA (hub entre as partidas) -->
+<section id="campanha" class="tela escondido sobrepor">
+  <div class="hub cartaz">
+    <header class="hub-topo">
+      <img id="hubEscudo" alt="">
+      <div class="hub-id"><small id="hubCamp">CAMPANHA</small><b id="hubNome"></b><span id="hubSub"></span></div>
+      <img class="hub-logo" src="bandeira.png" alt="Arena das Torcidas">
+    </header>
+    
+    <div id="hubConteudo" class="hub-grid"></div>
+    
+    <footer class="hub-pe"><button id="hubMenu" class="botao">◂ MENU</button><button id="hubNovo" class="botao">RECOMEÇAR</button><button id="hubJogar" class="botao-grande">JOGAR ▸</button></footer>
   </div>
 </section>
 
@@ -240,9 +267,12 @@
     <button id="pReiniciar" class="botao">REINICIAR</button>
     <button id="pMenu" class="botao">MENU PRINCIPAL</button>
     <label>Volume<input id="iVol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+    <a class="assina assina-pausa" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por shtlab"><span>Desenvolvido por</span><img src="shtlab.png" alt=""><b>shtlab</b></a>
   </div>
 </section>
 
-<script src="dist/jogo.js"></script>
+<script src="dist/jogo.js?v=20261218g"></script>
+
+<div style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.7;pointer-events:none">versao 20261218g</div>
 </body>
 </html>

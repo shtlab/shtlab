@@ -500,3 +500,94 @@ html:not(.movel) .cantinho .mini { display: flex; align-items: center; }
 html.movel .moral, html.movel .placa-torcida .pt-moral .moral { height: 14px; }
 html.movel .moral .trilha { inset: 3.5px 5px; }
 html.movel .moral::before { inset: 1.5px; }
+
+/* ===== v5: cooldown redondo (ref. 03) nas ações com recarga + ícone novo de "dividir ao meio" ===== */
+.roda .tile { position: relative; }
+.roda .fatia.recarga .tile::after { content: ''; position: absolute; inset: 0; border-radius: 16%; z-index: 2; pointer-events: none;
+  background: conic-gradient(from 0deg, rgba(19,19,19,.82) calc(var(--cd, 0) * 360deg), transparent 0); }
+.roda .fatia.recarga .tile::before { content: ''; position: absolute; inset: 22%; z-index: 3; border-radius: 50%; border: 3px solid #f1f1ee; box-shadow: 0 0 0 2px #131313; pointer-events: none; opacity: .0; }
+
+/* ===== SELEÇÃO DE TORCIDA v4 (17/12): tudo numa tela. Grade de torcidas com nome à esquerda; card, ajustes e botões juntos à direita ===== */
+#menu.selecao::before { background: none; }
+#vSelecao { --pap: #efe8d8; }
+#vSelecao .sel-topo { top: 14px; left: 50%; right: auto; transform: translateX(-50%) rotate(-.8deg); text-align: center; min-width: min(380px, 90vw); padding: 8px 26px 8px; background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta); border: 2px solid var(--tinta); border-bottom: 8px solid var(--tema, var(--cor)); display: block; box-shadow: 0 6px 14px rgba(0,0,0,.25); pointer-events: none; clip-path: none; opacity: 1 !important; }
+#vSelecao .sel-topo small, #vSelecao .sel-topo > small:first-child { display: block; background: none !important; color: var(--tinta) !important; opacity: .7; padding: 0; letter-spacing: 3px; font-size: 12px; }
+#vSelecao .sel-topo b { color: var(--tinta) !important; text-shadow: 2px 2px 0 var(--tema, var(--cor)); font-size: clamp(26px, 3vw, 42px); }
+#vSelecao .sel-topo span { color: var(--tinta); opacity: .75; letter-spacing: 3px; background: none !important; }
+/* grade à esquerda */
+#vSelecao .sel-base { left: 14px; right: auto; top: 12px; bottom: 12px; width: 456px; height: auto; padding: 12px 12px 10px; display: flex; flex-direction: column; background: var(--amasso), var(--pap); background-color: var(--pap); border: 2px solid var(--tinta); border-top: 10px solid var(--tema, var(--cor)); animation: none !important; }
+#vSelecao .sel-base .seta { display: none; }
+#vSelecao .carrossel { height: auto; flex: 1; overflow: auto; -webkit-mask-image: none; mask-image: none; position: static; scrollbar-width: thin; }
+#vSelecao .trilho { position: static; transform: none !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; height: auto; transition: none; align-items: stretch; }
+#vSelecao .trilho .clube { flex: none; width: auto; height: auto; min-height: 78px; opacity: 1; transform: none; background: var(--papel2); color: var(--tinta); border: 2px solid var(--tinta) !important; outline: 0; padding: 5px 2px 3px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+#vSelecao .trilho .clube img { width: 40px; height: 48px; object-fit: contain; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.3)); }
+#vSelecao .trilho .clube span { display: block; font-size: 8px; font-weight: 900; letter-spacing: .2px; line-height: 1.05; text-align: center; max-width: 100%; overflow-wrap: anywhere; color: inherit; }
+#vSelecao .trilho .clube:hover { background: #fff; }
+#vSelecao .trilho .clube.ativo { transform: none; background: var(--tema, var(--tinta)); color: var(--tema-txt, #fff); box-shadow: inset 0 0 0 3px var(--papel2); outline: 0 !important; }
+#vSelecao .trilho .clube.ativo span { color: var(--tema-txt, #fff); }
+#vSelecao .trilho .clube.rival { border-style: dashed !important; }
+#vSelecao .trilho .clube.rival::before { content: 'RIVAL'; top: -2px; right: 8px; font-size: 8px; padding: 0 3px; }
+#vSelecao .trilho .clube.travado { opacity: .3; }
+/* coluna direita: card + ajustes + botões, tudo junto */
+#vSelecao .sel-dir { position: absolute; right: 14px; top: 12px; bottom: 12px; width: min(350px, 30vw); display: flex; flex-direction: column; gap: 8px; overflow: auto; scrollbar-width: none; }
+#vSelecao .sel-ficha, #vSelecao .sel-ajustes { position: static; transform: none; width: auto; max-height: none; flex: none; background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta); border: 2px solid var(--tinta); border-top: 8px solid var(--tema, var(--cor)); padding: 10px 14px; backdrop-filter: none; clip-path: none; opacity: 1; animation: none !important; }
+#vSelecao .sel-ficha h4 { color: var(--tinta); border-bottom: 3px solid var(--tinta); font-size: 17px; letter-spacing: 1px; }
+#vSelecao .sel-ficha h5, #vSelecao .sel-ajustes h5 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 2px; font-size: 12px; margin: 8px 0 4px; border-bottom: 2px solid var(--tinta); }
+#vSelecao .sel-ficha dl { gap: 4px 10px; }
+#vSelecao .sel-ficha .cores i { display: inline-block; width: 14px; height: 14px; margin-right: 3px; border: 2px solid var(--tinta); vertical-align: middle; }
+#vSelecao .rv { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px dotted rgba(0,0,0,.35); }
+#vSelecao .rv img { width: 20px; height: 25px; object-fit: contain; } #vSelecao .rv b { font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 13px; }
+#vSelecao .rv .cores i { width: 11px; height: 11px; margin: 0 0 0 2px; border-width: 1px; }
+#vSelecao .rv-vazio { opacity: .6; font-size: 11px; }
+#vSelecao .sel-ajustes .aj-chips { display: grid; gap: 3px; }
+#vSelecao .sel-ajustes .aj-chips > span { font-weight: 900; font-size: 9px; letter-spacing: 2px; opacity: .65; margin-top: 3px; }
+#vSelecao .sel-ajustes .linha { display: flex; gap: 4px; flex-wrap: wrap; } #vSelecao .sel-ajustes .chip { font-size: 11px; padding: 3px 7px; }
+#vSelecao .sel-ajustes label { display: grid; grid-template-columns: 1fr auto; font-size: 11px; font-weight: 800; gap: 0 8px; margin-top: 3px; }
+#vSelecao .sel-ajustes label input { grid-column: 1 / -1; height: 14px; }
+#vSelecao .sel-fixo { display: none; background: var(--pap); border: 2px dashed var(--tinta); padding: 8px 10px; font-weight: 800; font-size: 11px; line-height: 1.3; }
+#vSelecao[data-modo=multi] .sel-fixo { display: block; } #vSelecao[data-modo=multi] .sel-ajustes { display: none; }
+/* campanha/liga/copa: horário é sorteado, o resto dos ajustes vale */
+#vSelecao[data-modo=campanha] .aj-mais .aj-chips, #vSelecao[data-modo=liga] .aj-mais .aj-chips, #vSelecao[data-modo=campeonato] .aj-mais .aj-chips { display: none; }
+#vSelecao .sel-acoes { position: static; transform: none; width: auto; flex: none; margin-top: auto; gap: 6px; animation: none !important; }
+#vSelecao .sel-acoes .botao-grande { font-size: 24px; padding: 10px 8px; }
+#vSelecao .sel-confronto { background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta) !important; border: 2px solid var(--tinta); border-top: 6px solid var(--tema, var(--cor)); padding: 8px 10px; }
+#vSelecao .sel-confronto * { color: inherit; }
+#vSelecao .sel-confronto .vs img { width: 40px; height: 50px; }
+#vSelecao .dica-teclas.sel, .dica-teclas.sel { bottom: 10px; left: calc(50% + 10px); opacity: .85; font-size: 11px; color: var(--tinta); background: rgba(255,255,255,.8); padding: 2px 10px; }
+@media (max-height: 700px) { #vSelecao .sel-ajustes label:nth-of-type(n+4) { display: none; } }
+/* v4b: botões logo abaixo do card; confronto só quando há lista de rivais */
+#vSelecao .sel-ficha { order: 1; } #vSelecao .sel-acoes { order: 2; margin-top: 0; } #vSelecao .sel-fixo { order: 3; } #vSelecao .sel-ajustes { order: 4; }
+#vSelecao .sel-confronto .vs, #vSelecao .sel-confronto .rel { display: none; }
+#vSelecao .sel-confronto:not(:has(.lista)) { display: none; }
+#vSelecao .sel-ajustes .aj-chips { margin-bottom: 8px; }
+#vSelecao .sel-ajustes .aj-chips .linha:last-child { margin-bottom: 6px; }
+#vSelecao .sel-ajustes label { margin-top: 5px; }
+
+/* AJUSTES v5: botões sem anel/foco que vaza, AJUSTE abre o resto */
+#vSelecao .sel-ajustes .chip { --c: 6px; --b: 2px; white-space: nowrap; overflow: hidden; line-height: 1.1; padding: 5px 10px; min-width: 62px; text-align: center; }
+#vSelecao .sel-ajustes .chip::after { display: none !important; }
+#vSelecao .sel-ajustes .chip:focus:not(.ativo) { --fill: var(--kit-medio); --txt: var(--tinta); }
+#vSelecao .sel-ajustes .chip.ativo { --fill: var(--sel-fill); --txt: var(--sel-txt); }
+#vSelecao .sel-ajustes .aj-toggle { display: block; width: 100%; margin-top: 8px; padding: 7px 10px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }
+#vSelecao .sel-ajustes .aj-toggle::after { display: none !important; }
+#vSelecao .sel-ajustes .aj-mais { margin-top: 6px; max-height: 38vh; overflow-y: auto; }
+#vSelecao .sel-ajustes .aj-mais.escondido { display: none; }
+#vSelecao .sel-ajustes label:nth-of-type(n+4) { display: grid !important; }
+
+/* SELEÇÃO v6: textura de papel rasgado + fita (identidade) */
+#vSelecao .sel-base, #vSelecao .sel-ficha, #vSelecao .sel-ajustes, #vSelecao .sel-topo {
+  background: var(--amasso), var(--ruido), linear-gradient(var(--tema, var(--cor)), var(--tema, var(--cor))) top / 100% 9px no-repeat, var(--pap) !important;
+  background-color: var(--pap) !important; border: 0 !important; clip-path: var(--rasgo); position: relative;
+  padding-top: 20px !important; filter: none;
+}
+#vSelecao .sel-base { position: absolute; }
+#vSelecao .sel-topo { position: absolute; }
+#vSelecao .sel-base::before, #vSelecao .sel-ficha::before, #vSelecao .sel-ajustes::before, #vSelecao .sel-topo::before {
+  content: ''; position: absolute; top: 3px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: var(--fita, rgba(226,214,170,.8)); transform: rotate(-3deg); z-index: 3; pointer-events: none;
+  clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 3% 100%, 100% 100%, 96% 80%, 100% 60%, 96% 40%, 100% 20%, 97% 0);
+}
+#vSelecao .sel-ficha::before { left: 22%; } #vSelecao .sel-ajustes::before { left: 78%; } #vSelecao .sel-topo::before { left: 12%; }
+#vSelecao .sel-ficha, #vSelecao .sel-ajustes { top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+
+/* nome da torcida na seleção: branco com contorno na cor da torcida (vence as regras antigas) */
+#vSelecao .sel-topo b { color: #fff !important; -webkit-text-stroke: 7px var(--nome-borda, #111); paint-order: stroke fill; text-shadow: 3px 4px 0 rgba(0,0,0,.3) !important; }

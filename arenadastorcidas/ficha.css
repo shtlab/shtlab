@@ -591,3 +591,7 @@ html.movel .moral::before { inset: 1.5px; }
 
 /* nome da torcida na seleção: branco com contorno na cor da torcida (vence as regras antigas) */
 #vSelecao .sel-topo b { color: #fff !important; -webkit-text-stroke: 7px var(--nome-borda, #111); paint-order: stroke fill; text-shadow: 3px 4px 0 rgba(0,0,0,.3) !important; }
+
+/* barra de carregamento de verdade: a largura vem do jogo (--p de 0 a 1) */
+.abre-barra i { animation: none !important; width: calc((100% - 18px) * var(--p, 0)) !important; transition: width .12s linear; }
+.abre-carga small .pct { margin-left: 10px; color: #f2c200; }

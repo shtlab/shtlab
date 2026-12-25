@@ -14,7 +14,7 @@
   --goth:'Unifraktur',serif;--sans:'Jakarta',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--preto);color-scheme:dark;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:67px;background:var(--preto);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.55 var(--sans);color:var(--branco);background:var(--preto);overflow-x:clip}
 img,svg{display:block;max-width:100%}
 img{height:auto}

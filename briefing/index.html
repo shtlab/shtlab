@@ -6,21 +6,22 @@
 <title>shtlab · Briefing do seu site</title>
 <meta name="description" content="Monte o briefing do seu site com a shtlab em poucos minutos.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1B1C22">
+<meta name="theme-color" content="#0A0A0C">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+
 <style>
+@font-face{font-family:'Unifraktur';src:url(../assets/fontes/unifraktur.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Jakarta';src:url(../assets/fontes/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
 :root{
-  --bg-top:#2A2B33;--bg-mid:#1B1C22;--bg-bot:#111216;
+  --bg-bot:#0A0A0C;
   --card:#17181E;--card-2:#1F2027;--card-3:#0F1013;
-  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.15);
+  --line:#2E3039;--line-2:#6D6F7B;
   --ink:#fff;--muted:#A9ABB8;--soft:#D6D8E1;--red:#FF7A7A;
   --lime:#A3E635;--lime-hi:#BEF264;--lime-dim:rgba(163,230,53,.12);
   --r:16px;--r-sm:10px;--pad:20px;
-  --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--goth:'UnifrakturCook',serif;
+  --mono:'Jakarta',system-ui,sans-serif;--sans:'Jakarta',system-ui,sans-serif;--goth:'Unifraktur',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg-bot)}
@@ -29,16 +30,14 @@ img{max-width:100%;display:block}
 button,input,select,textarea{font-family:inherit}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
-.bg{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 42%,var(--bg-bot) 100%)}
-.grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 40%,transparent 100%)}
 
-.top{position:sticky;top:0;z-index:40;padding:12px var(--pad) 0}
-.nav{max-width:720px;margin:0 auto;background:rgba(17,18,22,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 16px 40px -18px rgba(0,0,0,.7)}
+.top{position:sticky;top:0;z-index:40;padding:0 var(--pad);background:var(--bg-bot)}
+.nav{max-width:720px;margin:0 auto;padding:14px 0 12px}
 .nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .brand img{width:28px;height:28px}
-.brand span{font-family:var(--goth);font-size:22px;line-height:1}
-.stepname{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.brand span{font-family:var(--goth);font-weight:700;font-size:26px;line-height:1}
+.stepname{font-weight:600;font-size:14px;color:var(--muted);text-align:right}
 .stepname b{color:var(--lime)}
 .segs{display:flex;gap:4px;margin-top:10px}
 .segs i{flex:1;height:4px;border-radius:3px;background:var(--line-2);transition:background .25s}
@@ -47,11 +46,11 @@ button,input,select,textarea{font-family:inherit}
 main{max-width:720px;margin:0 auto;padding:0 var(--pad) 140px}
 .step{display:none;padding-top:30px;animation:in .35s cubic-bezier(.16,1,.3,1)}
 .step.on{display:block}
-.label{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.label{display:block;font-size:15px;font-weight:700;color:var(--lime);margin-bottom:10px}
 .label b{color:var(--lime)}
-h1,h2{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+h1,h2{font:700 clamp(40px,9vw,60px)/1 var(--goth);text-wrap:balance}
 .lead{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:560px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-top:18px;box-shadow:0 24px 48px -28px rgba(0,0,0,.75)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-top:18px}
 .q{margin-top:18px}
 .q:first-child{margin-top:0}
 .ql{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:8px}
@@ -84,7 +83,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 .plan b{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .plan .pr{font-family:var(--mono);font-size:12px;color:var(--lime);text-align:right;white-space:nowrap}
 .plan small{grid-column:1/-1;color:var(--muted);font-size:13.5px;line-height:1.45}
-.plan .pop{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--lime);color:#111216;padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:3px}
+.plan .pop{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:800;background:var(--lime);color:#111216;padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:3px}
 .plan .ok{grid-column:1/-1;font-family:var(--mono);font-size:11.5px;color:var(--soft);margin-top:4px}
 
 .items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -175,7 +174,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 .rv-none{color:var(--muted);font-size:14px}
 .sw-dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2);vertical-align:-2px;margin-right:4px}
 
-.actions{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px var(--pad) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(17,18,22,0),rgba(17,18,22,.95) 35%)}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px var(--pad) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,10,12,0),rgba(10,10,12,.97) 35%)}
 .actions-in{max-width:720px;margin:0 auto;display:flex;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:12px;background:var(--lime);color:#111216;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s;flex:1;padding:0 18px}
 .btn:hover{background:var(--lime-hi)}.btn:active{transform:scale(.98)}
@@ -213,8 +212,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="grid" aria-hidden="true"></div>
+
+
 
 <div class="top">
   <div class="nav">
@@ -232,7 +231,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 1. PLANO -->
   <section class="step" data-name="Plano">
-    <span class="label"><b>//</b> Briefing do seu site</span>
+    <span class="label">Briefing do seu site</span>
     <h1>Qual site você quer?</h1>
     <p class="lead">Escolhe o modelo e o resto se adapta a ele. Leva uns 5 minutos e fica salvo neste aparelho se você precisar parar no meio.</p>
     <div class="plans" role="radiogroup" aria-label="Modelo de site">
@@ -247,7 +246,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 2. NEGÓCIO -->
   <section class="step" data-name="Negócio">
-    <span class="label"><b>02</b> / Negócio</span>
+    <span class="label">Negócio</span>
     <h2>Sobre o seu negócio</h2>
     <div class="box">
       <div class="q"><label class="ql" for="negocio">Nome do negócio</label><input type="text" id="negocio" data-k="negocio" maxlength="60" autocomplete="organization"></div>
@@ -293,7 +292,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 3. CONTEÚDO -->
   <section class="step" data-name="Conteúdo">
-    <span class="label"><b>03</b> / <span id="contLabel">Conteúdo</span></span>
+    <span class="label"><span id="contLabel">Conteúdo</span></span>
     <h2 id="contTitle">O que você oferece</h2>
     <p class="lead" id="contLead"></p>
     <div id="linksArea" hidden>
@@ -316,7 +315,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 4. VISUAL -->
   <section class="step" data-name="Visual">
-    <span class="label"><b>04</b> / Visual</span>
+    <span class="label">Visual</span>
     <h2>A cara do seu site</h2>
     <div class="box">
       <div class="q"><span class="ql">Logo <span class="opt">(opcional · PNG, JPG ou WEBP)</span></span>
@@ -381,7 +380,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 5. ENDEREÇO E PAGAMENTO -->
   <section class="step" data-name="Endereço">
-    <span class="label"><b>05</b> / Endereço e pagamento</span>
+    <span class="label">Endereço e pagamento</span>
     <h2>Onde o site vai morar</h2>
     <div class="box">
       <div class="plans" style="margin-top:0" role="radiogroup" aria-label="Endereço do site">
@@ -413,7 +412,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 
   <!-- 6. REVISÃO -->
   <section class="step" data-name="Revisão">
-    <span class="label"><b>06</b> / Revisão</span>
+    <span class="label">Revisão</span>
     <h2>Confere antes de enviar</h2>
     <div class="box" id="review"></div>
     <div class="box">

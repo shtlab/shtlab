@@ -51,3 +51,8 @@
 .rk .rk-jogar.botao:disabled { --fill: var(--kit-escuro); --txt: #2a2a2c; cursor: default; }
 .rk-regra { text-align: center; }
 @media (max-height: 520px) { .rk .rk-jogar.botao { font-size: 15px; padding: 5px 12px; min-height: 0; } .rk-regra { display: none; } .rk-lado { gap: 5px; } .rk-lista { height: 36vh; } }
+
+/* area online no meio da tela (faltava o #vRanking na lista das telas centralizadas) */
+#menu #vRanking { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; box-sizing: border-box; }
+#menu #vRanking.escondido { display: none; }
+#menu #vRanking .painel.largo.rk { max-height: 100%; }

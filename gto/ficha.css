@@ -340,7 +340,7 @@ html:not(.movel) .ajuda { left: var(--M); bottom: calc(var(--M) + 58px); }
    ==================================================================== */
 .roda-disco { background: radial-gradient(circle closest-side, #17181a 0 50%, #131313 50% 52.5%, #2d2e32 52.5% 100%) !important; backdrop-filter: none !important; border: 6px solid var(--acc) !important; box-shadow: 0 0 0 4px #f1f1ee, 0 16px 60px rgba(0,0,0,.7) !important; }
 .roda .tile { opacity: 1 !important; background: #e3e3e0; border: 3px solid var(--acc); box-shadow: 0 3px 0 rgba(0,0,0,.6); }
-.roda .tile svg circle { fill: #131313; }
+.roda .tile svg.pts circle { fill: #131313; }
 .roda .fatia.sel .tile { background: #fff; border-color: #fff; box-shadow: 0 0 0 4px var(--acc), 0 0 0 8px #fff, 0 0 26px 8px rgba(255,255,255,.35); }
 .roda .fatia.ativo .tile { box-shadow: 0 0 0 3px #fff, 0 3px 0 rgba(0,0,0,.6); }
 .roda .fatia.ativo::after { content: '✓'; display: grid; place-items: center; right: -6px; top: -6px; width: 22px; height: 22px; font: 900 14px Archivo, sans-serif; color: #131313; background: #fff; border: 2px solid #131313; border-radius: 50%; z-index: 3; }
@@ -595,3 +595,277 @@ html.movel .moral::before { inset: 1.5px; }
 /* barra de carregamento de verdade: a largura vem do jogo (--p de 0 a 1) */
 .abre-barra i { animation: none !important; width: calc((100% - 18px) * var(--p, 0)) !important; transition: width .12s linear; }
 .abre-carga small .pct { margin-left: 10px; color: #f2c200; }
+
+/* ============ CARGA v2 + AVISOS LEGAIS (20/12): papel claro, faixa grossa, dica irônica ============ */
+.abre { background: #e6e4dc !important; color: #121212; }
+.abre::before { background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), rgba(0,0,0,.18)) !important; }
+.abre::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background: var(--ruido, none); mix-blend-mode: multiply; }
+.abre-logo { gap: 22px; z-index: 1; }
+.abre-logo .logo-img { width: clamp(220px, 30vw, 430px); filter: drop-shadow(5px 6px 0 rgba(0,0,0,.18)); }
+.abre-carga { width: min(640px, 82vw); }
+.abre-carga small { color: #121212 !important; font-size: 17px; letter-spacing: 8px; margin-bottom: 12px; }
+.abre-carga small .pct { color: var(--cor, #121212) !important; font-family: Anton, Impact, sans-serif; margin-left: 14px; }
+.abre-barra { height: 40px !important; background: #121212 !important; clip-path: var(--rasgo) !important; }
+.abre-barra::before { inset: 4px !important; background: #f1f1ee !important; clip-path: none !important; }
+.abre-barra::after { display: none !important; }
+.abre-barra i { z-index: 2; left: 4px !important; top: 4px !important; bottom: 4px !important; background: var(--cor, #121212) !important; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important; width: calc((100% - 8px) * var(--p, 0)) !important; transition: none !important; }
+.abre-dica { margin: 16px auto 0; min-height: 46px; max-width: 560px; font: 700 20px/1.25 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: .5px; color: #121212; }
+.abre-dica.troca { animation: dicaEntra .45s ease-out both; }
+@keyframes dicaEntra { from { opacity: 0; transform: translateY(8px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+.abre-versao { z-index: 1; }
+
+/* aviso legal dentro da própria tela de carga: logo encolhe e sobe, barra sai, card entra */
+.abre-logo .logo-img { transition: width .7s cubic-bezier(.3,.9,.3,1); }
+.abre-carga { transition: opacity .35s, max-height .6s, margin .6s; max-height: 160px; }
+.abre.aviso .abre-logo .logo-img { width: clamp(110px, 15vw, 210px); }
+.abre.aviso .abre-carga { opacity: 0; max-height: 0; overflow: hidden; margin: 0; pointer-events: none; }
+.abre-aviso { position: relative; width: min(900px, 94vw); max-height: 0; opacity: 0; overflow: hidden; text-align: center; color: #121212; background: var(--papel, #dcdcd8) var(--ruido, none); padding: 0 3vw; filter: none; transition: max-height .6s ease .25s, opacity .4s ease .35s, padding .6s ease .25s; pointer-events: none; }
+.abre.aviso .abre-aviso { max-height: 620px; opacity: 1; padding: 26px 3vw 20px; pointer-events: auto; clip-path: var(--rasgo); }
+.abre-aviso.sai { animation: avisoSai .28s ease-in both; }
+.abre-aviso.entra { animation: avisoEntra .4s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes avisoEntra { from { opacity: 0; transform: translateY(22px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes avisoSai { from { opacity: 1; } to { opacity: 0; transform: translateX(-60px) rotate(-3deg); } }
+.aviso-selo { display: inline-block; font: 400 14px Anton, Impact, sans-serif; letter-spacing: 6px; color: #f1f1ee; background: #121212; padding: 3px 14px; transform: rotate(-2deg); }
+.abre-aviso h2 { margin: 12px 0 12px; font: 400 min(3.6vw, 42px)/1.05 Anton, Impact, sans-serif; letter-spacing: 1px; white-space: nowrap; }
+.abre-aviso p { font: 700 clamp(15px, 1.9vw, 21px)/1.35 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: .3px; }
+.aviso-aperte { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.aviso-aperte b { font: 400 clamp(15px, 1.7vw, 20px) Anton, Impact, sans-serif; letter-spacing: 5px; color: #121212; animation: pulsa 1.1s ease-in-out infinite; }
+.aviso-aperte i { font-style: normal; font-size: 13px; letter-spacing: 6px; opacity: .6; }
+.aviso-aperte .so-movel { display: none; } html.movel .aviso-aperte .so-movel { display: block; } html.movel .aviso-aperte .so-pc { display: none; }
+@keyframes pulsa { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.97); } }
+
+/* v3 (20/12): aviso numa página só + barra que anda por animação (roda fora da thread principal, não engasga) */
+.abre.aviso .abre-logo .logo-img { width: clamp(90px, 11vw, 170px); }
+.abre-logo { gap: 16px; }
+.abre-aviso { width: min(1100px, 96vw); }
+.abre.aviso .abre-aviso { padding: 20px 3vw 16px; }
+.av-bloco + .av-bloco { margin-top: 14px; padding-top: 12px; border-top: 3px dashed rgba(0,0,0,.35); }
+.abre-aviso h2 { font-size: min(3.6vw, 5.4vh); margin: 8px 0 8px; }
+.abre-aviso p { font-size: min(2.05vw, 3vh); }
+.aviso-selo { font-size: min(1.2vw, 2vh); }
+.abre-barra i { width: calc(100% - 8px) !important; transform-origin: 0 50%; transform: scaleX(0); clip-path: none !important; will-change: transform; }
+.abre.aviso .abre-logo .logo-img { width: clamp(70px, min(11vw, 19vh), 170px); }
+.abre.aviso .abre-logo { padding-top: 1vh; }
+/* barra de carga lisa: sem riscos/tracejado dentro do preenchimento */
+.abre-barra i { background-image: none !important; background-color: var(--cor, #121212) !important; }
+.abre-barra i::before, .abre-barra i::after { content: none !important; background: none !important; }
+.abre-barra i { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* GTO-fix: passo 3 da selecao (confirmacao + ajustes + policiamento) (23/12) */
+#vSelecao:not(.confirma) #ajPolicia { display: none; }
+#vSelecao.confirma #ajMais.escondido { display: block !important; }
+#vSelecao.confirma #bAjuste { display: none; }
+#vSelecao.confirma .sel-base .carrossel, #vSelecao.confirma .sel-base .seta { display: none; }
+#vSelecao .sel-resumo { flex: 1; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 4px 6px; color: var(--tinta); scrollbar-width: thin; }
+#vSelecao .sel-resumo h4 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 3px; font-size: 22px; margin: 4px 0 10px; border-bottom: 3px solid var(--tinta); }
+#vSelecao .sel-resumo .res-vs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#vSelecao .sel-resumo .res-vs > div, #vSelecao .sel-resumo .res-riv span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 120px; text-align: center; }
+#vSelecao .sel-resumo .res-riv { display: flex; flex-wrap: wrap; gap: 10px; flex-direction: row; max-width: none; }
+#vSelecao .sel-resumo img { width: 64px; height: 80px; object-fit: contain; }
+#vSelecao .sel-resumo b { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 14px; }
+#vSelecao .sel-resumo em { font-style: normal; font-family: Anton, Impact, sans-serif; font-size: 28px; }
+#vSelecao .sel-resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; font-size: 13px; }
+#vSelecao .sel-resumo dt { font-weight: 900; letter-spacing: 2px; font-size: 10px; opacity: .65; align-self: center; }
+#vSelecao .sel-resumo dd { margin: 0; font-weight: 800; }
+#vSelecao .sel-resumo .res-dica { font-size: 12px; opacity: .75; margin: 0; }
+
+/* ====================================================================
+   GTO-fix (23/12) HUD v4: mais compacta, minimapa com moldura de cartaz, legenda do controle nova, HUD que some inteira
+   ==================================================================== */
+/* --- esconder a HUD: some tudo, fica só o jogo. Roda de ordens e controles de toque continuam (senão não dá pra jogar) --- */
+html.hud-off #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(#hudVolta):not(#caixaSel):not(#tropasToque) { display: none !important; }
+#hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: pointer; pointer-events: auto; transition: opacity .15s; }
+#hudVolta:hover, #hudVolta:focus-visible { opacity: 1; }
+html.hud-off #hudVolta { display: block; }
+html.hud-off #padMenu { opacity: 1; }
+.pausa-h { margin: 10px 0 4px; }
+
+/* --- PC / controle: HUD mais junta --- */
+html:not(.movel) { --M: 12px; }
+html:not(.movel) .col-esq { width: 262px; gap: 6px; }
+html:not(.movel) .placa-torcida { grid-template-columns: 54px 1fr; gap: 10px; padding: 8px 12px 8px 9px; }
+html:not(.movel) .pt-esc { width: 54px; height: 54px; border-width: 3px; }
+html:not(.movel) .placa-torcida .pt-esc img { width: 30px; height: 38px; }
+html:not(.movel) .placa-torcida #hNome { font-size: 15px; letter-spacing: 1.2px; border-bottom: 3px solid var(--acc); display: inline-block; max-width: 100%; line-height: 1.1; }
+html:not(.movel) .placa-torcida #hConta { font-size: 36px; }
+html:not(.movel) .pt-num { margin: 3px 0 4px; }
+html:not(.movel) .pt-moral small { font-size: 11px; margin-bottom: 3px; }
+html:not(.movel) .placa-torcida .pt-moral .moral { height: 18px; }
+html.com-torcida .placa-torcida .moral::before { background: var(--acc); }
+html:not(.movel) .placa-torcida #classes { grid-column: 1 / -1; }
+html:not(.movel) .grupos, html:not(.movel) .buffs { gap: 4px; }
+html:not(.movel) .buffs div { font-size: 12px; padding: 3px 9px; }
+html:not(.movel) .placar-rivais div { font-size: 15px; padding: 2px 8px 2px 5px; border-width: 3px; }
+html:not(.movel) .placar-rivais img { width: 17px; height: 21px; }
+/* base: botões menores e mais colados */
+html:not(.movel) .atalhos-roda button, html:not(.movel) .cantinho .mini, html:not(.movel) .dock .sel-info { min-height: 38px; }
+html:not(.movel) .atalhos-roda { gap: 6px !important; }
+html:not(.movel) .atalhos-roda button { padding: 5px 16px 5px 5px; gap: 8px; }
+html:not(.movel) .atalhos-roda button span { font-size: 15px; letter-spacing: 1.2px; }
+html:not(.movel) .atalhos-roda kbd { width: 28px; height: 28px; font-size: 17px; }
+html:not(.movel) .cantinho { gap: 5px; }
+html:not(.movel) .cantinho .mini { padding: 7px 11px; font-size: 12px; }
+html:not(.movel) .dock .sel-info { padding: 7px 14px 7px 10px; }
+html:not(.movel) .dock .classes { gap: 4px; }
+html:not(.movel) .dock .classe { padding: 7px 9px; }
+
+/* --- minimapa: moldura de cartaz colado (tinta + faixa na cor da torcida + etiqueta) --- */
+html:not(.movel) .quadro-radar { padding: 20px 9px 9px; background: #131313; clip-path: none; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.5)); transform: rotate(.6deg); }
+html:not(.movel) .quadro-radar::before { content: 'RADAR DA CIDADE'; position: absolute; left: 9px; top: 4px; color: #f1f1ee; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 2.5px; line-height: 1; }
+html:not(.movel) .quadro-radar::after { content: ''; position: absolute; right: 9px; top: 6px; width: 34px; height: 7px; background: var(--acc); }
+html:not(.movel) .quadro-radar #radar { width: 176px; height: 176px; outline: 3px solid var(--acc); outline-offset: 0; }
+html:not(.movel) .fase { right: calc(var(--M) + 176px + 18px + 14px); }
+
+/* --- legenda do controle --- */
+#legendaPad.pad-leg { display: none; }
+html[data-entrada=pad] #legendaPad.pad-leg { display: block; position: absolute; left: var(--M, 12px); bottom: var(--M, 12px); top: auto; right: auto; transform: none; max-width: none; padding: 9px 14px 10px; background: var(--papel2) var(--ruido); color: #131313; border: 0; box-shadow: none; z-index: 5; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.5)); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); outline: 0; }
+html[data-entrada=pad] #legendaPad.pad-leg::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--acc); }
+html.roda-on #legendaPad.pad-leg { display: none !important; }
+.pad-leg .pl-t { display: block; margin: 3px 0 5px; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 3px; }
+.pad-leg .pl-cols { display: flex; gap: 20px; }
+.pad-leg .pl-col { display: flex; flex-direction: column; gap: 3px; }
+.pad-leg p { margin: 0; display: flex; align-items: center; gap: 7px; min-height: 22px; font: 700 13px/1 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: 1.2px; white-space: nowrap; }
+.pad-leg .pg { width: 22px; height: 22px; flex: none; overflow: visible; }
+.gc { fill: #f1f1ee; stroke: #131313; stroke-width: 2; }
+.gs { fill: none; stroke: #131313; stroke-width: 2.200; stroke-linejoin: round; stroke-linecap: round; }
+.gf { fill: var(--acc); stroke: #131313; stroke-width: 1.500; }
+.pad-leg .pk { font-style: normal; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; background: #131313; color: #f1f1ee; padding: 3px 6px 2px; min-width: 22px; text-align: center; margin-right: -3px; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
+.pad-leg .pk + .pk { margin-left: 0; }
+
+/* --- GTO-fix (23/12): tela de carregamento com cartaz --- */
+.carga { position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center; background: var(--papel) var(--ruido); transition: opacity .3s; }
+.carga.some { opacity: 0; pointer-events: none; }
+.carga.escondido { display: none; }
+.abre-carga { max-height: none; }
+.abre-carga .carga-poster { display: block; width: min(100%, calc(30vh * 960 / 420)); margin: 0 auto 14px; padding: 5px; background: #131313; clip-path: var(--rasgo); transform: rotate(-.5deg); filter: drop-shadow(4px 4px 0 rgba(0,0,0,.4)); }
+.carga-poster canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 420; }
+.carga .abre-carga { width: min(720px, 90vw); }
+@media (max-height: 460px) { #abre .abre-logo .logo-img { display: none; } .abre-carga .carga-poster { width: min(100%, calc(38vh * 960 / 420)); margin-bottom: 8px; } }
+#abre .abre-logo { gap: 12px; }
+#abre .abre-logo .logo-img { width: clamp(150px, min(24vw, 38vh), 320px); }
+#abre .abre-logo .abre-versao { margin-top: 0; }
+/* GTO-fix: na tela de carregamento da partida o print do jogo ocupa mais espaço (23/12) */
+.carga .abre-carga { width: min(900px, 92vw); }
+.carga .abre-carga .carga-poster { width: min(100%, calc(52vh * 960 / 420)); }
+.carga .abre-barra { width: min(640px, 80vw); margin-left: auto; margin-right: auto; }
+
+/* GTO-fix: celular: cards da campanha rolam em vez de ficar um em cima do outro (23/12) */
+@media (max-width: 900px), (max-height: 520px) {
+  .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; grid-template-areas: "prox tabela" "jornal tabela" "agenda top"; overflow: auto; padding: 10px 14px; gap: 10px; }
+  .pn { min-height: 0; }
+}
+@media (max-height: 520px) {
+  .hub-topo { padding: 12px 18px 6px; } .hub-topo > img:first-of-type { width: 34px; height: 42px; } .hub-logo { height: 40px; } .hub-id b { font-size: 24px; } .hub-id small { font-size: 10px; } .hub-id span { font-size: 10px; }
+  .hub-sala { padding: 3px 18px; } .hub-sala .tr svg { width: 22px; height: 22px; } .hub-pe { padding: 6px 18px 8px; } .hub-pe .botao-grande { font-size: 22px; padding: 6px 22px 4px; }
+}
+/* GTO-fix: celular: placar e cronometro embaixo dos botoes do topo, sem ficar tapado (23/12) */
+html.movel .placar-rivais { top: calc(64px + env(safe-area-inset-top)); left: calc(206px + env(safe-area-inset-left)); transform: none; }
+html.movel .placar-jogo { top: calc(62px + env(safe-area-inset-top)); font-size: 22px; padding: 2px 10px; } html.movel .placar-jogo img { width: 20px; height: 25px; }
+html.movel .fase { top: calc(64px + env(safe-area-inset-top)); right: calc(130px + env(safe-area-inset-right)); }
+html.movel .fase { background: #131313; color: #f1f1ee; } html.movel .fase b, html.movel .fase small { color: #f1f1ee; }
+
+/* ===== MENU v7 (24/12): letreiro da cutscene nunca fica atras dos botoes; botoes cabem em tela baixa ===== */
+#menu { --meia: min(220px, 46vw); }
+#menu:has(#vInicio.escondido) .legenda { display: none; }
+.legenda { max-width: calc(50vw - var(--meia) - 4vw - 14px); }
+.legenda b { font-size: clamp(16px, 2.1vw, 42px); }
+.legenda span { letter-spacing: 1.5px; }
+@media (max-height: 760px) {
+  #vInicio .titulo .logo-img { width: clamp(110px, min(19vw, 27vh), 250px); }
+  #vInicio .botoes-menu { margin-top: 12px; gap: 7px; }
+  #vInicio .bm { min-height: 54px; padding-top: 7px; padding-bottom: 6px; }
+  .assina-fixa { left: auto; right: 8px; transform: none; }
+  body.em-menu #versaoRodape { right: auto !important; left: 6px; }
+}
+@media (max-height: 520px) {
+  #menu { --meia: 150px; }
+  #menu .filtro .faixa { height: 4vh; }
+  .legenda { bottom: calc(4vh + 24px); }
+  .legenda span { font-size: 10px; letter-spacing: 1px; }
+  #vInicio .titulo .logo-img { width: min(118px, 28vh); }
+  #vInicio .titulo .picho { font-size: 18px; right: -105px; bottom: 16px; }
+  #vInicio .botoes-menu { width: 300px; margin-top: 6px; gap: 5px; }
+  #vInicio .bm { min-height: 42px; padding: 4px 24px 3px 14px; }
+  #vInicio .bm b { font-size: 19px; line-height: 1.1; }
+  #vInicio .bm small { font-size: 10px; margin-top: 0; }
+  .btn-tutorial.novo::after { max-width: 150px; font-size: 11px; }
+}
+
+/* GTO-fix: festa na arquibancada: sinalizador, bandeirao e velocidade do time (24/12) */
+#gasFesta { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; pointer-events: none; font-family: Anton, Impact, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+#gasFesta .gas-linha { display: flex; align-items: center; gap: 6px; background: #f1f1ee; color: #131313; border-left: 6px solid var(--cor); padding: 3px 8px; font-size: 12px; box-shadow: 0 2px 0 #131313; }
+#gasFesta em { font-style: normal; }
+#gasFesta span { padding: 1px 6px; border: 1px solid #131313; }
+#gasFesta span b { font-weight: 400; }
+#gasFesta span.on { background: #131313; color: #f1f1ee; }
+#gasFesta span.rec { opacity: .55; border-style: dashed; }
+#gasFesta i { font-style: normal; background: #131313; color: #f1f1ee; border-bottom: 3px solid var(--cor); padding: 1px 6px; }
+html.movel #gasFesta { bottom: calc(8px + env(safe-area-inset-bottom)); gap: 2px; }
+html.movel #gasFesta .gas-linha { font-size: 10px; padding: 1px 5px; gap: 4px; }
+html.movel #gasFesta span { padding: 0 4px; }
+
+/* ===== MENU sem barras pretas (24/12): a cena ocupa a tela toda ===== */
+#menu .filtro .faixa { display: none; }
+#menu .legenda { bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+#menu .dica-teclas:not(.sel) { bottom: 30px; color: #fff; text-shadow: 1px 1px 2px #000, 0 0 4px #000; }
+body.em-menu #versaoRodape { color: #fff !important; text-shadow: 1px 1px 2px #000; }
+
+/* ===== REVISÃO 24/12: toque, selo, seleção no celular ===== */
+/* joystick solto: nasce embaixo do dedo. A versão apagada (dica) só mostra onde encostar, até o primeiro uso */
+html[data-entrada=toque] .joy { position: fixed; left: calc(108px + env(safe-area-inset-left)); top: calc(100% - 108px - env(safe-area-inset-bottom)); bottom: auto; width: 136px; height: 136px; margin: -68px 0 0 -68px; opacity: 0; pointer-events: none !important; transition: opacity .12s; background: rgba(19,19,19,.28); border: 3px solid rgba(241,241,238,.75); box-shadow: none; backdrop-filter: none; }
+html[data-entrada=toque] .joy.dica { opacity: .4; }
+html[data-entrada=toque] .joy.on { opacity: 1; background: rgba(19,19,19,.38); border-color: #f1f1ee; }
+html[data-entrada=toque] .joy::before { inset: 34px; }
+html[data-entrada=toque] #joyKnob { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+#hud button, .roda, .roda * { touch-action: none; }
+.toque-btns .mini.apertado, .acoes-toque button.apertado { filter: brightness(1.35); }
+html[data-entrada=toque] #tPausa { min-width: 48px; min-height: 44px; display: grid; place-items: center; }
+.so-toque { display: none !important; } html[data-entrada=toque] .so-toque { display: block !important; }
+/* nome embaixo de cada fatia também na roda pequena (celular) */
+.roda:not([data-grande="1"]) .fatia em { display: block; font-size: 9.5px; letter-spacing: .2px; margin-top: 1px; }
+/* selo do shtlab ficava em cima do botão ESCONDER HUD */
+.cantinho .selo-jogo { position: static; align-self: center; flex: none; margin-left: 4px; }
+/* seleção: título e dica centrados no vão entre os dois painéis */
+#vSelecao .sel-topo, #vSelecao .dica-teclas.sel { left: calc((484px + 100vw - min(350px, 30vw) - 28px) / 2); }
+#vSelecao .dica-teclas.sel { max-width: calc(100vw - 512px - min(350px, 30vw)); white-space: normal; text-align: center; }
+html.movel .dica-teclas { display: none !important; }
+html.movel #vSelecao .sel-base { width: 38vw; padding: 8px 8px 6px; }
+html.movel #vSelecao .sel-topo { left: calc((38vw + 100vw - min(350px, 30vw)) / 2); min-width: 0; max-width: 29vw; padding: 5px 10px; }
+html.movel #vSelecao .sel-topo b { font-size: clamp(16px, 2.6vw, 26px); -webkit-text-stroke-width: 4px; }
+html.movel #vSelecao .sel-topo small, html.movel #vSelecao .sel-topo > small:first-child, html.movel #vSelecao .sel-topo span { font-size: 9px; letter-spacing: 1px; }
+html.movel #vSelecao .trilho { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+html.movel #vSelecao .trilho .clube { font-size: 8.5px; letter-spacing: 0; overflow-wrap: normal; word-break: normal; hyphens: none; padding-left: 1px; padding-right: 1px; }
+/* passo 2 no celular: a ficha sai e os ajustes da partida aparecem sem rolar */
+html.movel #vSelecao.confirma .sel-ficha { display: none; }
+html.movel .painel .voltar { position: sticky; bottom: 0; z-index: 3; }
+#vSelecao .dica-teclas.sel { font-size: 10px; letter-spacing: .6px; }
+/* pausa no celular: duas colunas, cabe inteira na tela deitada */
+@media (max-height: 520px) {
+  #pausa .caixa { width: min(640px, 92vw); max-height: 96vh; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; padding: 16px 22px; align-items: center; }
+  #pausa .caixa h2, #pausa .caixa #pTexto { grid-column: 1 / -1; margin: 0; } #pausa .caixa h2 { font-size: 30px; padding-bottom: 2px; }
+  #pausa .caixa #pTexto:empty { display: none; } #pausa .caixa .botao, #pausa .caixa .botao-grande { grid-column: 1; padding-top: 9px; padding-bottom: 9px; font-size: 16px; }
+  #pausa .caixa .pausa-h { grid-column: 2; grid-row: 2; margin: 0; } #pausa .caixa .linha { grid-column: 2; grid-row: 3; } #pausa .caixa label:nth-of-type(1) { grid-column: 2; grid-row: 4; } #pausa .caixa label:nth-of-type(2) { grid-column: 2; grid-row: 5; }
+  #pausa .assina-pausa { display: none !important; }
+}
+html.movel .painel .voltar { bottom: -12px; }
+/* GTO-fix: no celular os botoes da Afinidade ficam presos embaixo, antes caiam fora da tela (24/12) */
+@media (max-height:520px){#vAfinidade .afin-rodape{position:sticky;bottom:0;z-index:3;background:#d2d2ce;padding:6px 0;margin-top:4px}}
+/* GTO-fix: as 28 torcidas fecham certinho em 4 colunas x 7 linhas e ocupam o papel inteiro; antes eram 5 colunas e sobravam 3 na ultima linha (24/12) */
+html:not(.movel) #vSelecao .trilho { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(7, minmax(62px, 1fr)); height: 100%; gap: 6px; }
+html:not(.movel) #vSelecao .trilho .clube { min-height: 0; justify-content: center; padding: 3px 4px; }
+html:not(.movel) #vSelecao .trilho .clube img { width: auto; height: clamp(32px, 6.2vh, 60px); }
+html:not(.movel) #vSelecao .trilho .clube span { font-size: 9.5px; overflow-wrap: normal; }
+.tile svg.ic, .roda .tile svg.ic { padding: 5%; }
+/* GTO-fix: em janela estreita os botoes da esquerda sobem uma linha, antes o TUTORIAL ficava por baixo de POSTURA (24/12) */
+@media (max-width: 1240px) { html:not(.movel) .cantinho { bottom: calc(var(--M) + 48px); } }
+html:not(.movel) #vSelecao .sel-base { padding-bottom: 22px; }
+.placa-torcida .classe svg.ic { width: 25px; height: 25px; margin: -4px -2px; }
+
+/* ===== AJUSTES DO TOQUE (24/12): sensibilidade, canhoto e vibracao ===== */
+.tq-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; } .tq-l > span { min-width: 92px; font: 400 14px Anton, Impact, sans-serif; letter-spacing: 1px; }
+html.sem-vibra .tq-vibra { display: none; }
+@media (max-height: 520px) { #pausa .caixa .tq-aj { grid-column: 1 / -1; } #pausa .caixa .tq-aj h3 { margin: 4px 0; } }
+html.canhoto[data-entrada=toque] .joy.dica { left: calc(100% - 108px - env(safe-area-inset-right)); }
+html.canhoto[data-entrada=toque] .acoes-toque { right: auto; left: calc(16px + env(safe-area-inset-left)); }
+html.canhoto .acoes-toque .gr { right: auto; left: calc(24px + env(safe-area-inset-left)); }
+html.canhoto .acoes-toque .md, html.canhoto[data-entrada=toque] #tForma { right: auto; left: calc(134px + env(safe-area-inset-left)); }

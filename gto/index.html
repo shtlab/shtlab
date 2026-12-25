@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-aba-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icone-aba-16.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="style.css?v=20261224zcq">
-<link rel="stylesheet" href="ficha.css?v=20261224zcq">
-<link rel="stylesheet" href="logo_gto.css?v=20261224zcq">
-<link rel="stylesheet" href="ranking.css?v=20261224zcq">
+<link rel="stylesheet" href="style.css?v=20261225b">
+<link rel="stylesheet" href="ficha.css?v=20261225b">
+<link rel="stylesheet" href="logo_gto.css?v=20261225b">
+<link rel="stylesheet" href="ranking.css?v=20261225b">
 </head>
 <body>
 <div class="muro" id="muro"></div>
@@ -69,9 +69,9 @@
       <span class="fita f4"></span>
       <h2>MODO DE JOGO</h2>
       <div class="modos">
-        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais soltos na cidade</small></button>
         <button class="modo" data-modo="dia"><b>DIA DE JOGO</b><small>3 atos + partida 11x11</small></button>
         <button class="modo" data-modo="campeonato"><b>COPA</b><small>Copa do Brasil: mata-mata, 16 clubes</small></button>
+        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais soltos na cidade</small></button>
         <button class="modo" data-modo="rua"><b>INVASÃO DE SEDE</b><small>5 torcidas, 5 sedes: rouba a bandeira</small></button>
       </div>
       <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
@@ -92,6 +92,8 @@
       <h3>SOM</h3><!-- GTO-fix: volume de musica e de efeitos separados (23/12) -->
       <label>Música <output id="oMusMenu"></output><input id="iMusMenu" type="range" min="0" max="1" step="0.05" value="0.55"></label>
       <label>Efeitos sonoros <output id="oVolMenu"></output><input id="iVolMenu" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+      <h3>MÚSICA DA PARTIDA</h3><!-- GTO-fix: liga/desliga a musica da partida (25/12) -->
+      <div class="linha"><button class="chip" data-muspartida="on" type="button">LIGADA</button><button class="chip" data-muspartida="off" type="button">DESLIGADA</button></div>
       <div class="tq-aj so-toque"><!-- GTO-fix: ajustes do toque (24/12) -->
         <h3>TOQUE NA TELA</h3>
         <label>Sensibilidade da câmera <output class="o-sens"></output><input class="i-sens" type="range" min="0.4" max="2" step="0.1" value="1"></label>
@@ -352,6 +354,8 @@
     <div class="linha"><button class="chip" data-hud="on" type="button">LIGADA</button><button class="chip" data-hud="off" type="button">ESCONDIDA</button></div>
     <label>Música<input id="iMus" type="range" min="0" max="1" step="0.05" value="0.55"></label><!-- GTO-fix: volumes separados na pausa tambem (23/12) -->
     <label>Efeitos sonoros<input id="iVol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+    <h3 class="pausa-h">MÚSICA DA PARTIDA</h3><!-- GTO-fix: (25/12) -->
+    <div class="linha"><button class="chip" data-muspartida="on" type="button">LIGADA</button><button class="chip" data-muspartida="off" type="button">DESLIGADA</button></div>
       <div class="tq-aj so-toque"><!-- GTO-fix: ajustes do toque na pausa (24/12) -->
         <h3>TOQUE NA TELA</h3>
         <label>Sensibilidade da câmera <output class="o-sens"></output><input class="i-sens" type="range" min="0.4" max="2" step="0.1" value="1"></label>
@@ -363,8 +367,8 @@
 </section>
 
 <div id="versaoRodape" style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.85;pointer-events:none">versao</div><!-- GTO-fix: rodape de versao preenchido por src/versao.js (2026-12-23) -->
-<script src="texturas_dados.js?v=20261224zcq"></script>
-<script src="dist/jogo.js?v=20261224zcq"></script>
+<script src="texturas_dados.js?v=20261225b"></script>
+<script src="dist/jogo.js?v=20261225b"></script>
 
 
 </body>

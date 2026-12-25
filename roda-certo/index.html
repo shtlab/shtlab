@@ -2,363 +2,481 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roda Certo</title>
 <meta name="description" content="Controle de turno pra motorista de app.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0f14">
-<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Roda Certo">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ccircle cx='50' cy='50' r='38' fill='%23171d26' stroke='%233b4757' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='27' fill='%230f141b' stroke='%239aa7b6' stroke-width='3.5'/%3E%3Cpath d='M35 39 L50 62 L65 39' fill='none' stroke='%2322c55e' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
 <style>
-:root{--bg:#0b0f14;--card:#141a22;--card2:#1a222c;--line:#243040;--tx:#e8edf3;--mu:#8d9aab;--g:#22c55e;--red:#ef4444;--yel:#facc15;--lg:#9be7a8;--sg:#16d05a;--safe-b:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;touch-action:manipulation;overscroll-behavior-y:none}
-body.lock{overflow:hidden}
-.wrap{max-width:560px;margin:0 auto;padding:0 14px}
-header{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-header .wrap{display:flex;align-items:center;gap:10px;height:54px}
-header svg{width:34px;height:34px;flex:none}
-header h1{font-size:18px;margin:0;line-height:1.1}
-header small{display:block;color:var(--mu);font-size:12px;font-weight:500}
-main{padding:14px 0 calc(92px + var(--safe-b))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.card h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700}
-.muted{color:var(--mu);font-size:14px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border:0;border-radius:16px;font-weight:700;font-size:18px;line-height:1.1;font-family:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);padding:12px 16px;cursor:pointer;margin-bottom:10px}
-.btn:active{transform:scale(.985);filter:brightness(1.15)}
-.btn.primary{background:var(--g);border-color:var(--g);color:#04210f}
-.btn.big{min-height:78px;font-size:22px}
-.btn.warn{background:#3a2f06;border-color:#6b5a0c;color:var(--yel)}
-.btn.danger{background:#2a1214;border-color:#5b2226;color:#ff8d8d}
-.btn.ghost{background:transparent}
-.btn.sm{min-height:46px;font-size:15px;border-radius:12px}
-.row{display:flex;gap:10px}.row .btn{margin-bottom:0}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.m{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 8px;min-width:0}
-.m span{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
-.m b{display:block;font-size:19px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m i{display:block;font-style:normal;font-size:11px;margin-top:1px}
-.c-red{color:var(--red)}.c-yel{color:var(--yel)}.c-lg{color:var(--lg)}.c-sg{color:var(--sg);text-shadow:0 0 14px rgba(22,208,90,.45)}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--card2);border:1px solid var(--line)}
-.chip.on{color:var(--g);border-color:#1d5c34;background:#0e2518}
-.chip.pause{color:var(--yel);border-color:#6b5a0c;background:#2a2305}
-.timer{font-size:54px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05;margin:8px 0 4px}
-.verd{border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card2);border:1px solid var(--line)}
-.verd b{font-size:22px;display:block}.verd span{color:var(--mu);font-size:14px}
-.fal{display:flex;gap:8px;font-size:14px;margin:8px 0 0;color:var(--tx)}
-.fal:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--mu)}
-.fal.c-red:before{background:var(--red)}.fal.c-yel:before{background:var(--yel)}.fal.c-lg:before{background:var(--lg)}.fal.c-sg:before{background:var(--sg)}
-.fal span{color:var(--tx)}
-.alert{border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:15px;border:1px solid}
-.alert.y{background:#2a2305;border-color:#6b5a0c;color:var(--yel)}.alert.r{background:#2a1214;border-color:#5b2226;color:#ff8d8d}
-details summary{cursor:pointer;font-weight:700;list-style:none;min-height:30px;display:flex;align-items:center}
-details summary::-webkit-details-marker{display:none}
-.zonas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.zonas span{background:#2a1214;border:1px solid #5b2226;color:#ffb0b0;border-radius:99px;padding:4px 10px;font-size:13px}
-.zonas.n span{background:#2a2305;border-color:#6b5a0c;color:var(--yel)}
-.zt{font-size:12px;color:var(--mu);margin-top:10px;text-transform:uppercase;letter-spacing:.05em}
-.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.item .t{flex:1;min-width:0}.item .t b{display:block}.item .t small{color:var(--mu);font-size:13px}
-.item .v{font-weight:700;text-align:right;white-space:nowrap}
-.del{background:none;border:1px solid var(--line);color:var(--mu);border-radius:10px;width:40px;height:40px;font-size:16px;cursor:pointer;flex:none}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
-.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--mu);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
-.seg button.on{background:var(--g);color:#04210f}
-label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px;font-weight:600}
-.in{width:100%;min-height:56px;background:#0d1218;color:var(--tx);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;font-size:22px;font-family:inherit;outline:0;-webkit-appearance:none;appearance:none}
-.in:focus{border-color:var(--g)}
-textarea.in{font-size:17px;min-height:130px;font-weight:500;resize:vertical}
-select.in{font-size:19px}
-.chk{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:17px;font-weight:600;color:var(--tx)}
-.chk input{width:26px;height:26px;accent-color:var(--g)}
-.hint{font-size:12px;color:var(--mu);margin-top:4px}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.66);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;padding:18px 16px calc(18px + var(--safe-b));-webkit-overflow-scrolling:touch}
-.sheet h2{margin:0 0 4px;font-size:21px}
-.sheet .row{margin-top:16px}
-.err{color:#ff8d8d;font-size:15px;font-weight:600;margin-top:10px;min-height:0}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(14,19,26,.97);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-nav .in-nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
-nav button{background:none;border:0;color:var(--mu);font-weight:600;font-size:10.5px;font-family:inherit;padding:8px 0 7px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-nav button .ic{font-size:21px;line-height:1;filter:grayscale(1) opacity(.7)}
-nav button.on{color:var(--g)}nav button.on .ic{filter:none}
-.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%);background:#e8edf3;color:#0b0f14;padding:10px 16px;border-radius:99px;font-weight:700;font-size:15px;z-index:60;max-width:90vw}
-.leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.leg span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
-.sep{height:1px;background:var(--line);margin:14px 0}
-.big-n{font-size:30px;font-weight:800}
-@media (max-width:370px){.m b{font-size:17px}.timer{font-size:46px}.btn{font-size:17px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{color-scheme:dark;--bg:#000;--s1:#141414;--s2:#232323;--line:#2b2b2b;--ink:#fff;--mut:#a0a0a0;--y:#fff;--dark:#000;--good:#3fd07c;--mid:#f2ab43;--bad:#ff6b63;--aqua:#6a6a6a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.col{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 10px}
+.ver{font-size:13px;color:var(--mut)}
+h1{font-size:30px;line-height:1.05;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:15px;font-weight:600;color:var(--mut);margin:28px 0 8px}
+p{margin:8px 0}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.good{color:var(--good)}.mid{color:var(--mid)}.bad{color:var(--bad)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:12px;font-weight:600;font-size:17px;background:var(--s2);padding:8px 14px;text-align:center}
+.btn:active{filter:brightness(.88)}
+.btn.y{background:var(--y);color:var(--dark)}.btn.r{background:var(--bad);color:#000}.btn.line{background:none;box-shadow:inset 0 0 0 1px #444}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{background:var(--s1);border-radius:14px;padding:16px}
+.box+.box,.box+.btn,.btn+.box,.two+.box,.box+.two{margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.nums b{display:block;font-size:19px;font-weight:600;line-height:1.15;white-space:nowrap}
+.nums span{font-size:13px;color:var(--mut)}
+.brand{font-weight:600;font-size:17px}
+/* painel */
+.st{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 0}
+.st b{font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:8px;vertical-align:1px}.dot.p{background:var(--mid)}.dot.o{background:var(--aqua)}
+.main{margin:26px 0 22px}
+.main>b{display:block;font-size:clamp(42px,14vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.main>b small{font-size:22px;font-weight:500;letter-spacing:0;color:var(--mut);margin-left:6px}
+.scale{position:relative;height:6px;border-radius:3px;background:var(--s2);margin:22px 0 8px}
+.scale i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.scale u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#777}
+.marks{position:relative;height:20px;font-size:13px;color:var(--mut)}.marks span{position:absolute;white-space:nowrap}.marks span:first-child{transform:translateX(-100%)}
+.bar{height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin:12px 0 10px}.bar i{display:block;height:100%;background:var(--y);border-radius:3px}
+.dock{background:var(--bg);border-top:1px solid var(--line)}
+.dock>div{max-width:620px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dock.one>div{grid-template-columns:1fr}.dock.pz>div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.dock .btn{font-size:16px;gap:7px;padding:6px}
+/* veredito */
+.verd{background:var(--s1);border-radius:14px;padding:16px;display:block;width:100%}
+.verd .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
+.verd strong{display:flex;align-items:center;gap:7px;font-size:20px;font-weight:600;margin:4px 0 14px}
+.verd svg.i{width:20px;height:20px;stroke-width:3}
+.sheet .verd{padding:0}
+/* listas */
+.list{background:var(--s1);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;min-height:62px}
+.row+.row{border-top:1px solid var(--line)}
+.row .g{flex:1}.row b{font-weight:600}.row small{display:block;font-size:14px;color:var(--mut)}.row .v{text-align:right;white-space:nowrap}
+.row>svg.i{color:var(--mut);width:22px;height:22px}.row .ch{color:var(--mut);width:18px;height:18px}
+.empty{padding:22px 18px;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:3px}
+/* histórico */
+.seg{display:flex;background:var(--s1);border-radius:14px;padding:4px;margin:14px 0}
+.seg button{flex:1;min-height:44px;border-radius:11px;text-align:center;font-weight:700;color:var(--mut)}
+.seg .on{background:#3a3a3a;color:var(--ink)}
+.per{display:flex;align-items:center;justify-content:space-between}
+.per button{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--s1)}.per button:disabled{opacity:.3}
+.per b{font-size:17px;text-align:center}
+.tot{font-size:clamp(32px,11vw,44px);letter-spacing:-.02em;font-weight:700;line-height:1;margin:18px 0 4px}
+.cols{position:relative;display:flex;gap:4px;height:150px;margin:18px 0 6px;align-items:stretch}
+.cols button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cols i{display:block;background:var(--aqua);border-radius:3px 3px 0 0;min-height:3px}.cols i.z{background:var(--line)}.cols i.hit{background:var(--y)}
+.cols .goal{position:absolute;left:0;right:0;border-top:1px dashed #999;pointer-events:none}
+.lab{display:flex;gap:4px;font-size:13px;color:var(--mut)}.lab span{flex:1;text-align:center;overflow:visible;white-space:nowrap}
+.hb{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;gap:10px;align-items:center;margin:9px 0}.hb div{background:var(--s2);border-radius:3px;height:6px;overflow:hidden}.hb i{display:block;height:100%;background:var(--aqua)}.hb b{text-align:right}
+/* navegação */
+nav{background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav>div{max-width:620px;margin:0 auto;display:flex}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;min-height:56px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}
+nav a.on{color:var(--y)}
+/* folha + teclado */
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:#141414;width:100%;max-width:520px;max-height:calc(100% - 12px - env(safe-area-inset-top));border-radius:16px 16px 0 0;display:flex;flex-direction:column;outline:0;animation:up .16s ease-out}
+@keyframes up{from{transform:translateY(40px)}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 4px 18px}
+.sh h2{margin:0;color:var(--ink);font-size:22px;font-weight:700}.sh button{width:48px;height:48px;display:grid;place-items:center}
+.sb{overflow-y:auto;padding:4px 16px 10px}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f{display:block;width:100%;background:var(--s2);border-radius:12px;padding:8px 12px;min-height:62px;box-shadow:inset 0 0 0 2px transparent}
+.f.w{grid-column:1/-1}.f.on,.f:focus-within{box-shadow:inset 0 0 0 2px var(--y)}.f.er{box-shadow:inset 0 0 0 2px var(--bad)}
+.f>span{display:block;font-size:13px;color:var(--mut)}
+.f>b{display:inline-block;font-size:23px;font-weight:600;line-height:1.25;white-space:nowrap;border-radius:4px}
+.f>b.nil{color:#777}.f.on.fr>b{background:#4a4a4a;padding:0 4px;margin:0 -4px}
+.f input,.f textarea,.f select{width:100%;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:none;border:0;padding:3px 0;outline:0;min-height:32px;-webkit-appearance:none;appearance:none}
+.f textarea{min-height:84px;font-weight:400;resize:vertical}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
+.opts button{flex:1 0 auto;min-height:46px;padding:0 13px;border-radius:12px;background:var(--s2);font-weight:600;font-size:15px;text-align:center}
+.opts .on{background:var(--ink);color:var(--dark)}
+.pv{min-height:24px;margin-top:10px;font-size:15px}.pv .nums b{font-size:19px}
+.err{color:var(--bad);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 16px 0}
+.kp button{height:clamp(46px,7.4vh,58px);border-radius:10px;background:none;font-size:27px;font-weight:500;display:grid;place-items:center}
+.kp button:active{background:#333}.kp .t{background:none;font-size:15px}
+.act{display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.toast{box-shadow:0 6px 24px #000;position:fixed;left:16px;right:16px;top:calc(8px + env(safe-area-inset-top));max-width:480px;margin:auto;background:#303030;color:var(--ink);border-radius:14px;padding:6px 8px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;z-index:12}
+.toast button{min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
+@media(max-width:350px){.nums b{font-size:15px}.hb{gap:6px}.dock .btn svg{display:none}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span id="logo"></span><div><h1>Roda Certo</h1><small id="sub">Hoje</small></div></div></header>
-<main><div class="wrap" id="app"></div></main>
-<nav><div class="in-nav" id="tabs"></div></nav>
+<main id="main"><div class="col" id="app"></div></main>
+<div id="dock"></div>
+<nav aria-label="Telas"><div id="nav"></div></nav>
+<div id="over"></div>
+<div id="say" role="status"></div>
 <script>
-"use strict";
-/* ===== util ===== */
+{
+const VERSION='2.2';
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const money=v=>v==null||!isFinite(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const n2=(v,d=2)=>v==null||!isFinite(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const kmf=v=>v==null||!isFinite(v)?'—':Math.round(v).toLocaleString('pt-BR');
-const dur=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+'h'+pad(m%60)};
-const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
-const dkey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const hhmm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
-const fdate=k=>{const [y,m,d]=k.split('-');return d+'/'+m+'/'+y};
-const fdow=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const dec=v=>String(v).replace('.',',');
-function num(s){s=String(s==null?'':s).trim().replace(/\s|R\$/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)}
-function kmNum(s){s=String(s==null?'':s).trim().split(',')[0].replace(/\D/g,'');return s?Number(s):NaN}
 
-const LOGO='<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0f14"/><circle cx="50" cy="50" r="38" fill="#171d26" stroke="#2c3644" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3b4757" stroke-width="5" stroke-dasharray="3 5.2"/><circle cx="50" cy="50" r="27" fill="#0f141b" stroke="#9aa7b6" stroke-width="3.5"/><path d="M35 39 L50 62 L65 39" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('#logo').innerHTML=LOGO;
-
-/* manifest inline (pra instalar na tela inicial) */
-try{const ic=document.querySelector('link[rel=apple-touch-icon]').href;
-const mf={name:'Roda Certo',short_name:'Roda Certo',start_url:'.',display:'standalone',background_color:'#0b0f14',theme_color:'#0b0f14',lang:'pt-BR',icons:[{src:ic,sizes:'192x192',type:'image/png',purpose:'any'}]};
-const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l)}catch(e){}
-
-/* ===== dados ===== */
-const KEY='rodacerto:v1';
-const ZD="Cabo\nCamaragibe\nPaulista\nS. Lourenço\nAbreu e Lima\nCucurana\nBarra de Jangada\nMuribeca\nCohab";
-const ZN="Dom Helder\nIbura\nJordão\nAlto Nova Olinda\nAlto Sta Terezinha\nCeará-Mirim";
-const defCfg=()=>({custoKm:0.9,pisoKm:1.5,picoKm:1.8,verdeKm:2.07,metaH:48,carro:'VW Fox 2019',comb:'Gasolina',tanque:55,oleoInt:10000,oleoKm:null,zonas:ZD,zonasNoite:ZN});
-const defState=()=>({v:1,cfg:defCfg(),turno:null,fech:[],abast:[],desp:[]});
-function normalize(o){const d=defState();if(!o||typeof o!=='object')return d;
- return {v:1,cfg:Object.assign(d.cfg,o.cfg||{}),turno:o.turno||null,fech:Array.isArray(o.fech)?o.fech:[],abast:Array.isArray(o.abast)?o.abast:[],desp:Array.isArray(o.desp)?o.desp:[]}}
-let S;
-try{S=normalize(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=defState()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Não consegui salvar! Faz um backup.');return false}}
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-
-/* ===== cálculos ===== */
-const kmCls=v=>v==null?'':v<S.cfg.pisoKm?'c-red':v<S.cfg.picoKm?'c-yel':v<S.cfg.verdeKm?'c-lg':'c-sg';
-const kmLbl=v=>v==null?'':v<S.cfg.pisoKm?'abaixo do piso':v<S.cfg.picoKm?'piso':v<S.cfg.verdeKm?'bom':'verde';
-const hCls=v=>v==null?'':v>=S.cfg.metaH?'c-sg':v>=S.cfg.metaH*0.85?'c-yel':'c-red';
-function pausaTotal(t,now){return t.pausas.reduce((a,p)=>a+((p.fim==null?now:p.fim)-p.ini),0)}
-function minKm(t){let m=t.kmIni;t.pausas.forEach(p=>{m=Math.max(m,p.kmIni,p.kmFim==null?0:p.kmFim)});return m}
-function emPausa(t){const p=t.pausas[t.pausas.length-1];return !!p&&p.fim==null}
-function calc(t,kmAtual,bruto,now){now=now||Date.now();
- let kmPausa=0;t.pausas.forEach(p=>{const kf=p.fim!=null?p.kmFim:kmAtual;kmPausa+=Math.max(0,kf-p.kmIni)});
- const kmPess=t.kmPessoal||0;const kmRod=Math.max(0,kmAtual-t.kmIni-kmPausa-kmPess);
- const pausaMs=pausaTotal(t,now);const onlineMs=Math.max(0,now-t.inicio-pausaMs);const h=onlineMs/36e5;
- return {kmPausa,kmPess,kmRod,pausaMs,onlineMs,bruto,rskm:kmRod>0?bruto/kmRod:null,rsh:h>=1/60?bruto/h:null,lucro:bruto-kmRod*S.cfg.custoKm}}
-function veredito(c){const g=S.cfg;
- if(c.rskm==null||c.rsh==null)return {t:'Dados insuficientes',s:'Pouco km ou pouco tempo pra avaliar.',cls:'c-yel'};
- const okK=c.rskm>=g.pisoKm,okH=c.rsh>=g.metaH;
- if(c.lucro<=0)return {t:'Não valeu a pena ❌',s:'O lucro estimado ficou zerado ou negativo.',cls:'c-red'};
- if(c.rskm>=g.verdeKm&&okH)return {t:'Dia excelente 🔥',s:'Bateu o verde por km e a meta por hora.',cls:'c-sg'};
- if(okK&&okH)return {t:'Valeu a pena ✅',s:'Acima do piso por km e da meta por hora.',cls:'c-lg'};
- if(okK)return {t:'Valeu, mas rendeu pouco por hora',s:'R$/km ok, mas ficou abaixo de '+money(g.metaH)+'/h.',cls:'c-yel'};
- if(okH)return {t:'Hora boa, mas o km saiu caro',s:'R$/km abaixo do piso de '+money(g.pisoKm)+'.',cls:'c-yel'};
- return {t:'Não valeu a pena ❌',s:'Abaixo do piso por km e da meta por hora.',cls:'c-red'}}
-function faltas(c){const g=S.cfg,L=[];
- if(c.rskm!=null){const need=v=>Math.max(0,v*c.kmRod-c.bruto);
-  if(c.rskm>=g.verdeKm)L.push(['c-sg','R$/km no verde (≥ '+n2(g.verdeKm)+'). Segue assim.']);
-  else if(c.rskm>=g.pisoKm)L.push([kmCls(c.rskm),'Acima do piso. Faltam '+money(need(g.verdeKm))+' de bruto pro verde ('+n2(g.verdeKm)+'/km).']);
-  else L.push(['c-red','Abaixo do piso. Faltam '+money(need(g.pisoKm))+' pro piso ('+n2(g.pisoKm)+'/km) e '+money(need(g.verdeKm))+' pro verde.'])}
- if(c.rsh!=null){const hrs=c.onlineMs/36e5,tgt=g.metaH*hrs;
-  if(c.rsh>=g.metaH)L.push(['c-sg','Meta de '+money(g.metaH)+'/h batida (+'+money(c.bruto-tgt)+').']);
-  else L.push([hCls(c.rsh),'Abaixo da meta de '+money(g.metaH)+'/h. Faltam '+money(tgt-c.bruto)+' de bruto.'])}
- return L.map(x=>'<div class="fal '+x[0]+'"><span>'+esc(x[1])+'</span></div>').join('')}
-function latestKm(){const k=[];S.fech.forEach(f=>k.push(f.kmFim));S.abast.forEach(a=>k.push(a.km));S.desp.forEach(d=>d.km&&k.push(d.km));if(S.cfg.oleoKm)k.push(S.cfg.oleoKm);
- if(S.turno)k.push(minKm(S.turno));return k.length?Math.max(...k):null}
-function consumos(){const a=S.abast.slice().sort((x,y)=>x.km-y.km);const out={};let ult=null,td=0,tl=0,tv=0;
- for(let i=0;i<a.length;i++){if(!a[i].cheio)continue;let j=-1;for(let k=i-1;k>=0;k--){if(a[k].cheio){j=k;break}}
-  if(j<0)continue;let lit=0,val=0;for(let k=j+1;k<=i;k++){lit+=a[k].litros;val+=a[k].valor}
-  const dist=a[i].km-a[j].km;if(dist<=0||lit<=0)continue;
-  out[a[i].id]=dist/lit;ult=dist/lit;td+=dist;tl+=lit;tv+=val}
- return {por:out,ultimo:ult,media:tl>0?td/tl:null,precoL:tl>0?tv/tl:null}}
-function oleo(){const g=S.cfg,cur=latestKm();if(g.oleoKm==null||cur==null)return null;const prox=g.oleoKm+g.oleoInt;return {prox,falta:prox-g.oleoKm-(cur-g.oleoKm),cur}}
-function agg(list){const a={n:list.length,bruto:0,kmRod:0,onlineMs:0,lucro:0,viagens:0};
- list.forEach(f=>{a.bruto+=f.bruto;a.kmRod+=f.kmRod;a.onlineMs+=f.onlineMs;a.lucro+=f.lucro;a.viagens+=f.viagens||0});
- a.rskm=a.kmRod>0?a.bruto/a.kmRod:null;a.rsh=a.onlineMs>=6e4?a.bruto/(a.onlineMs/36e5):null;return a}
-function weekStart(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
-
-/* ===== UI base ===== */
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function openSheet(html,onClose){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=html;document.body.appendChild(ov);document.body.classList.add('lock');
- const close=v=>{ov.remove();document.body.classList.remove('lock');document.removeEventListener('keydown',esk);onClose&&onClose(v)};
- const esk=e=>{if(e.key==='Escape')close(null)};document.addEventListener('keydown',esk);return {ov,close}}
-function fieldHtml(f){const id='f_'+f.id;let h='';
- if(f.type==='check')return '<label class="chk"><input type="checkbox" id="'+id+'"'+(f.value?' checked':'')+'> '+esc(f.label)+'</label>';
- h+='<label for="'+id+'">'+esc(f.label)+(f.opt?' (opcional)':'')+'</label>';
- if(f.type==='select')h+='<select class="in" id="'+id+'">'+f.options.map(o=>'<option'+(o===f.value?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
- else if(f.type==='date')h+='<input class="in" type="date" id="'+id+'" value="'+esc(f.value||'')+'">';
- else{const im=f.type==='km'||f.type==='int'?'numeric':f.type==='text'?'text':'decimal';
-  h+='<input class="in" id="'+id+'" inputmode="'+im+'" autocomplete="off" '+(f.type==='text'?'':'enterkeyhint="done" ')+'value="'+esc(f.value==null?'':f.value)+'" placeholder="'+esc(f.ph||'')+'">'}
- if(f.hint)h+='<div class="hint">'+esc(f.hint)+'</div>';return h}
-function ask(title,fields,ok,opts){opts=opts||{};
- return new Promise(res=>{let done=false;
-  const {ov,close}=openSheet('<form class="sheet" novalidate><h2>'+esc(title)+'</h2>'+(opts.intro?'<p class="muted">'+esc(opts.intro)+'</p>':'')+fields.map(fieldHtml).join('')+'<div class="err" role="alert"></div><div class="row"><button type="button" class="btn ghost" data-c>Cancelar</button><button class="btn primary">'+esc(ok||'Salvar')+'</button></div></form>',v=>{if(!done)res(null)});
-  const form=ov.querySelector('form'),err=ov.querySelector('.err');
-  ov.querySelector('[data-c]').onclick=()=>close(null);
-  form.onsubmit=e=>{e.preventDefault();const v={};
-   for(const f of fields){const el=ov.querySelector('#f_'+f.id);
-    if(f.type==='check'){v[f.id]=el.checked;continue}
-    const raw=el.value.trim();
-    if(f.type==='text'||f.type==='select'||f.type==='date'){if(!raw&&!f.opt){err.textContent='Preenche: '+f.label;el.focus();return}v[f.id]=raw;continue}
-    if(!raw&&f.opt){v[f.id]=null;continue}
-    const n=f.type==='km'||f.type==='int'?kmNum(raw):num(raw);
-    if(!isFinite(n)||n<0||(f.min!=null&&n<f.min)){err.textContent=f.min!=null&&isFinite(n)&&n<f.min?(f.label+' não pode ser menor que '+kmf(f.min)):('Confere o valor de: '+f.label);el.focus();return}
-    v[f.id]=n}
-   if(opts.validate){const m=opts.validate(v);if(m){err.textContent=m;return}}
-   done=true;ov.remove();document.body.classList.remove('lock');res(v)};
-  const first=ov.querySelector('input:not([type=checkbox]),select');first&&setTimeout(()=>{first.focus();first.select&&first.select()},60)})}
-function info(html,okLabel){return new Promise(res=>{const {ov,close}=openSheet('<div class="sheet">'+html+'<div class="row"><button class="btn primary" data-c>'+esc(okLabel||'Fechar')+'</button></div></div>',()=>res());ov.querySelector('[data-c]').onclick=()=>close()})}
-function confirmBox(title,msg,okLabel,danger){return new Promise(res=>{let r=false;const {ov,close}=openSheet('<div class="sheet"><h2>'+esc(title)+'</h2><p class="muted">'+esc(msg)+'</p><div class="row"><button class="btn ghost" data-n>Cancelar</button><button class="btn '+(danger?'danger':'primary')+'" data-y>'+esc(okLabel||'Confirmar')+'</button></div></div>',()=>res(r));
-  ov.querySelector('[data-n]').onclick=()=>close();ov.querySelector('[data-y]').onclick=()=>{r=true;close()}})}
-
-/* ===== componentes ===== */
-function grid(c){return '<div class="grid">'+
- '<div class="m"><span>Bruto R$</span><b>'+n2(c.bruto)+'</b></div>'+
- '<div class="m"><span>Km rodados</span><b>'+kmf(c.kmRod)+'</b></div>'+
- '<div class="m"><span>R$/km</span><b class="'+kmCls(c.rskm)+'">'+n2(c.rskm)+'</b><i class="'+kmCls(c.rskm)+'">'+kmLbl(c.rskm)+'</i></div>'+
- '<div class="m"><span>Horas online</span><b>'+dur(c.onlineMs)+'</b></div>'+
- '<div class="m"><span>R$/h</span><b class="'+hCls(c.rsh)+'">'+n2(c.rsh)+'</b></div>'+
- '<div class="m"><span>Lucro est. R$</span><b class="'+(c.lucro<0?'c-red':'')+'">'+n2(c.lucro)+'</b></div></div>'}
-function veredHtml(v){return '<div class="verd"><b class="'+v.cls+'">'+esc(v.t)+'</b><span>'+esc(v.s)+'</span></div>'}
-function fld(id,label,val,mode,hint,type){return '<label for="'+id+'">'+esc(label)+'</label><input class="in" id="'+id+'" inputmode="'+(mode||'decimal')+'" autocomplete="off" '+(type==='text'?'':'')+'value="'+esc(val==null?'':val)+'">'+(hint?'<div class="hint">'+esc(hint)+'</div>':'')}
-
-/* ===== telas ===== */
-const TABS=[['hoje','⏱️','Hoje'],['abast','⛽','Abastecer'],['metas','🎯','Metas'],['hist','📊','Histórico'],['desp','🧾','Despesas'],['ajus','⚙️','Ajustes']];
-const TITLES={hoje:'Hoje',abast:'Abastecer',metas:'Metas',hist:'Histórico',desp:'Despesas',ajus:'Ajustes'};
-let tab='hoje',histMode='dia';
-$('#tabs').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'"><span class="ic">'+t[1]+'</span>'+t[2]+'</button>').join('');
-function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('#sub').textContent=TITLES[tab];$('#app').innerHTML=({hoje:vHoje,abast:vAbast,metas:vMetas,hist:vHist,desp:vDesp,ajus:vAjus})[tab]();tickTimer()}
-
-function vHoje(){const t=S.turno;let h='';const o=oleo();
- if(o&&o.falta<=1000)h+='<div class="alert '+(o.falta<=0?'r':'y')+'">🛢️ '+(o.falta<=0?'Troca de óleo vencida há '+kmf(-o.falta)+' km!':'Troca de óleo daqui a '+kmf(o.falta)+' km (no KM '+kmf(o.prox)+').')+'</div>';
- if(!t){const w=agg(S.fech.filter(f=>weekStart(f.inicio).getTime()===weekStart(Date.now()).getTime()));
-  h+='<button class="btn primary big" data-a="start">▶ Começar o dia</button>';
-  if(w.n)h+='<div class="card"><h3>Semana até agora</h3>'+grid({bruto:w.bruto,kmRod:w.kmRod,onlineMs:w.onlineMs,rskm:w.rskm,rsh:w.rsh,lucro:w.lucro})+'<div class="muted" style="margin-top:8px">'+w.n+' turno'+(w.n>1?'s':'')+(w.viagens?' · '+w.viagens+' viagens':'')+'</div></div>';
-  else h+='<div class="card muted">Nenhum turno ainda. Toca em “Começar o dia” quando ligar o app, e informa o KM do painel.</div>';
-  const last=S.fech[S.fech.length-1];if(last){h+='<div class="card"><h3>Último fechamento · '+esc(fdow(dkey(last.inicio)))+'</h3>'+grid(last)+'</div>'}
- }else{const p=emPausa(t);
-  h+='<div class="card"><span class="chip '+(p?'pause':'on')+'">'+(p?'⏸ EM PAUSA':'● ONLINE')+'</span><div class="timer" id="tmr">0:00:00</div><div class="muted" id="tmrSub"></div></div>';
-  h+='<button class="btn primary big" data-a="parcial">📊 Parcial</button>';
-  h+='<div class="row" style="margin-bottom:10px">'+(p?'<button class="btn warn" data-a="retomar">▶ Retomar</button>':'<button class="btn warn" data-a="pausa">⏸ Pausa</button>')+'<button class="btn danger" data-a="final">🏁 Finalizar</button></div>';
-  const u=t.ultimaParcial;if(u){h+='<div class="card"><h3>Última parcial · '+hhmm(u.ts)+'</h3>'+grid(u)+faltas(u)+'</div>'}}
- const noite=new Date().getHours()>=21||new Date().getHours()<5;
- const chips=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('');
- h+='<div class="card"><details'+(noite&&t?' open':'')+'><summary>⚠️ Zonas a evitar <span class="muted" style="margin-left:auto">ver</span></summary><div class="zt">Sempre</div><div class="zonas">'+chips(S.cfg.zonas)+'</div><div class="zt">Depois das 21h'+(noite?' (agora!)':'')+'</div><div class="zonas n">'+chips(S.cfg.zonasNoite)+'</div></details></div>';
- return h}
-function tickTimer(){const t=S.turno,el=$('#tmr');if(!el||!t)return;const now=Date.now();el.textContent=hms(now-t.inicio-pausaTotal(t,now));
- const sub=$('#tmrSub');if(sub){const pm=pausaTotal(t,now);sub.textContent='Começou '+hhmm(t.inicio)+' · KM inicial '+kmf(t.kmIni)+(pm>0?' · Pausas '+dur(pm):'')+(t.kmPessoal?' · Km pessoais '+kmf(t.kmPessoal):'')}}
-setInterval(tickTimer,1000);
-
-function vAbast(){const c=consumos(),g=S.cfg;const a=S.abast.slice().sort((x,y)=>y.km-x.km);
- const ult=a[0];const precoL=ult?ult.valor/ult.litros:null;const cb=c.media&&precoL?precoL/c.media:null;
- let h='<button class="btn primary big" data-a="abastNovo">⛽ Registrar abastecimento</button>';
- h+='<div class="card"><h3>Seu consumo real</h3><div class="grid"><div class="m"><span>Último</span><b>'+(c.ultimo?n2(c.ultimo,1):'—')+'</b><i class="muted">km/L</i></div><div class="m"><span>Média</span><b>'+(c.media?n2(c.media,1):'—')+'</b><i class="muted">km/L</i></div><div class="m"><span>Autonomia</span><b>'+(c.media?kmf(c.media*g.tanque):'—')+'</b><i class="muted">km no tanque</i></div><div class="m"><span>Preço/L</span><b>'+(precoL?n2(precoL):'—')+'</b></div><div class="m"><span>Comb. por km</span><b>'+(cb?n2(cb):'—')+'</b></div><div class="m"><span>Custo/km</span><b>'+n2(g.custoKm)+'</b><i class="muted">nos ajustes</i></div></div>'+
- (c.media?'<div class="muted" style="margin-top:10px">Só a gasolina custa uns '+money(cb)+'/km. Seu custo total está em '+money(g.custoKm)+'/km (com desgaste).</div>':'<div class="muted" style="margin-top:10px">Pra calcular o consumo: abasteça com tanque cheio duas vezes (marque “encheu o tanque”). O app compara de um tanque pro outro.</div>')+'</div>';
- h+='<div class="card"><h3>Abastecimentos</h3>'+(a.length?a.map(x=>'<div class="item"><div class="t"><b>'+fdate(x.data)+' · '+n2(x.litros)+' L</b><small>KM '+kmf(x.km)+' · '+money(x.valor/x.litros)+'/L'+(x.cheio?' · cheio':' · parcial')+(c.por[x.id]?' · <span class="c-lg">'+n2(c.por[x.id],1)+' km/L</span>':'')+'</small></div><div class="v">'+money(x.valor)+'</div><button class="del" data-a="abastDel" data-id="'+x.id+'" aria-label="Apagar">✕</button></div>').join(''):'<div class="muted">Nenhum ainda.</div>')+'</div>';
- return h}
-
-function vMetas(){const g=S.cfg;
- return '<form class="card" id="fMetas" novalidate><h3>Metas por km (R$/km)</h3>'+fld('m_piso','Piso (abaixo disso fica vermelho)',dec(g.pisoKm))+fld('m_pico','Pico (a partir daqui é verde claro)',dec(g.picoKm))+fld('m_verde','Verde forte (meta ideal)',dec(g.verdeKm))+
- '<div class="sep"></div><h3>Meta por hora</h3>'+fld('m_h','R$ por hora online',dec(g.metaH))+'<div class="err" id="mErr"></div><button class="btn primary" style="margin-top:14px">Salvar metas</button>'+
- '<h3 style="margin-top:6px">Cores do R$/km</h3><div class="leg"><span class="c-red">abaixo de '+n2(g.pisoKm)+'</span><span class="c-yel">'+n2(g.pisoKm)+' a '+n2(g.picoKm-0.01)+'</span><span class="c-lg">'+n2(g.picoKm)+' a '+n2(g.verdeKm-0.01)+'</span><span class="c-sg">'+n2(g.verdeKm)+'+</span></div></form>'}
-
-function vHist(){let h='<div class="seg">'+[['dia','Dia'],['sem','Semana'],['mes','Mês']].map(x=>'<button data-hm="'+x[0]+'" class="'+(histMode===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
- const F=S.fech.slice().sort((a,b)=>b.inicio-a.inicio);if(!F.length)return h+'<div class="card muted">Nada por aqui ainda. Quando você finalizar um dia, o fechamento aparece aqui.</div>';
- const total=agg(F);
- if(histMode==='dia'){F.forEach(f=>{h+='<div class="card"><h3>'+esc(fdow(dkey(f.inicio)))+' · '+hhmm(f.inicio)+'–'+hhmm(f.fim)+'</h3>'+grid(f)+'<div class="row" style="margin-top:10px;align-items:center"><div class="muted" style="flex:1">'+(f.viagens?f.viagens+' viagens':'')+(f.kmPess?(f.viagens?' · ':'')+kmf(f.kmPess)+' km pessoais':'')+'</div><button class="del" data-a="fechDel" data-id="'+f.id+'" aria-label="Apagar">✕</button></div></div>'})}
- else{const gr={};F.forEach(f=>{const k=histMode==='sem'?dkey(weekStart(f.inicio)):dkey(f.inicio).slice(0,7);(gr[k]=gr[k]||[]).push(f)});
-  Object.keys(gr).sort().reverse().forEach(k=>{const a=agg(gr[k]);let ti;
-   if(histMode==='sem'){const s=new Date(k+'T00:00:00'),e=new Date(s);e.setDate(e.getDate()+6);ti='Semana '+pad(s.getDate())+'/'+pad(s.getMonth()+1)+' – '+pad(e.getDate())+'/'+pad(e.getMonth()+1)}
-   else{const [y,m]=k.split('-').map(Number);ti=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
-   let ex='';if(histMode==='mes'){const d=S.desp.filter(x=>x.data.slice(0,7)===k).reduce((s,x)=>s+x.valor,0);ex='<div class="muted" style="margin-top:8px">Despesas do mês: '+money(d)+' · Lucro depois das despesas: <b class="'+(a.lucro-d<0?'c-red':'')+'">'+money(a.lucro-d)+'</b></div>'}
-   h+='<div class="card"><h3>'+esc(ti)+'</h3>'+grid(a)+'<div class="muted" style="margin-top:8px">'+a.n+' turno'+(a.n>1?'s':'')+(a.viagens?' · '+a.viagens+' viagens':'')+'</div>'+ex+'</div>'})}
- return h}
-
-const TIPOS=['Manutenção','Troca de óleo','Lavagem','Pedágio','Lanche','Outros'];
-function vDesp(){const g=S.cfg,o=oleo();const D=S.desp.slice().sort((a,b)=>b.data.localeCompare(a.data)||b.id.localeCompare(a.id));
- const mk=dkey(Date.now()).slice(0,7);const mes=D.filter(x=>x.data.slice(0,7)===mk);const tm=mes.reduce((s,x)=>s+x.valor,0);
- let h='<button class="btn primary big" data-a="despNova">🧾 Nova despesa</button>';
- h+='<div class="card"><h3>🛢️ Troca de óleo</h3>'+(o?'<div class="big-n '+(o.falta<=0?'c-red':o.falta<=1000?'c-yel':'c-sg')+'">'+(o.falta<=0?'Vencida há '+kmf(-o.falta)+' km':'Faltam '+kmf(o.falta)+' km')+'</div><div class="muted">Última troca no KM '+kmf(g.oleoKm)+' · próxima no KM '+kmf(o.prox)+' (a cada '+kmf(g.oleoInt)+' km)</div>':'<div class="muted">Informe o KM da última troca pra ativar o lembrete.</div>')+'<button class="btn sm" style="margin-top:12px" data-a="oleoFeito">Troquei o óleo agora</button></div>';
- h+='<div class="card"><h3>Este mês · '+money(tm)+'</h3>'+(tm?TIPOS.map(t=>{const s=mes.filter(x=>x.tipo===t).reduce((a,x)=>a+x.valor,0);return s?'<div class="item"><div class="t"><b>'+t+'</b></div><div class="v">'+money(s)+'</div></div>':''}).join(''):'<div class="muted">Sem despesas este mês.</div>')+'</div>';
- h+='<div class="card"><h3>Lançamentos</h3>'+(D.length?D.map(x=>'<div class="item"><div class="t"><b>'+esc(x.tipo)+'</b><small>'+fdate(x.data)+(x.km?' · KM '+kmf(x.km):'')+(x.desc?' · '+esc(x.desc):'')+'</small></div><div class="v">'+money(x.valor)+'</div><button class="del" data-a="despDel" data-id="'+x.id+'" aria-label="Apagar">✕</button></div>').join(''):'<div class="muted">Nenhum ainda.</div>')+'</div>';
- return h}
-
-function vAjus(){const g=S.cfg;
- return '<form class="card" id="fAjus" novalidate><h3>Custo e carro</h3>'+fld('a_custo','Custo por km (R$)',dec(g.custoKm),'decimal','Gasolina ~R$0,65 + desgaste = R$0,90. É usado no lucro estimado.')+
- '<label for="a_carro">Carro</label><input class="in" id="a_carro" value="'+esc(g.carro)+'" autocomplete="off"><label for="a_comb">Combustível</label><input class="in" id="a_comb" value="'+esc(g.comb)+'" autocomplete="off">'+
- fld('a_tanque','Tanque (litros)',dec(g.tanque))+fld('a_oint','Trocar óleo a cada (km)',g.oleoInt,'numeric')+fld('a_okm','KM da última troca de óleo',g.oleoKm==null?'':g.oleoKm,'numeric','Deixa vazio se não sabe.')+
- '<div class="err" id="aErr"></div><button class="btn primary" style="margin-top:14px">Salvar ajustes</button></form>'+
- '<form class="card" id="fZonas"><h3>Zonas a evitar</h3><label for="z_d">Sempre (uma por linha)</label><textarea class="in" id="z_d">'+esc(g.zonas)+'</textarea><label for="z_n">Depois das 21h (uma por linha)</label><textarea class="in" id="z_n">'+esc(g.zonasNoite)+'</textarea><button class="btn primary" style="margin-top:14px">Salvar zonas</button></form>'+
- '<div class="card"><h3>Backup</h3><p class="muted" style="margin-top:0">Seus dados ficam só neste celular. Faz backup de vez em quando, principalmente antes de trocar de celular ou limpar o navegador.</p><button class="btn" data-a="exp">⬇ Exportar backup</button><button class="btn" data-a="imp">⬆ Importar backup</button><input type="file" id="fImp" accept="application/json,.json" hidden><button class="btn danger" data-a="wipe" style="margin-bottom:0">🗑 Apagar tudo</button></div>'+
- '<div class="card"><h3>Instalar na tela inicial</h3><div class="muted">iPhone: abre no Safari, toca em Compartilhar (quadradinho com seta) e depois em “Adicionar à Tela de Início”. Android: menu do navegador → “Instalar app”.</div></div>'+
- '<div class="muted" style="text-align:center;padding:6px 0 10px">Roda Certo · feito pela shtlab</div>'}
-
-/* ===== ações ===== */
-const act={
- async start(){const v=await ask('Começar o dia',[{id:'km',label:'KM do odômetro agora',type:'km',value:latestKm()||'',ph:'ex: 52340'}],'Começar',{intro:'Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+', '+hhmm(Date.now())+'.'});
-  if(!v)return;S.turno={id:uid(),inicio:Date.now(),kmIni:v.km,pausas:[],kmPessoal:0,ultimaParcial:null};save();render()},
- async parcial(){const t=S.turno;if(!t)return;const u=t.ultimaParcial,mk=minKm(t);
-  const v=await ask('Parcial',[{id:'km',label:'KM atual',type:'km',value:u?Math.max(u.km,mk):mk,min:mk},{id:'bruto',label:'Bruto até agora (R$)',type:'money',value:u?dec(u.bruto):'',ph:'ex: 187,50'},{id:'pess',label:'Km pessoais até agora',type:'km',opt:true,value:t.kmPessoal||'',hint:'Família, compras… esses km saem do cálculo.'}],'Ver parcial',{validate:v=>v.pess!=null&&v.pess>v.km-t.kmIni?'Km pessoais maior que o km rodado.':''});
-  if(!v)return;t.kmPessoal=v.pess||0;const c=calc(t,v.km,v.bruto);t.ultimaParcial=Object.assign({ts:Date.now(),km:v.km},c);save();render();
-  await info('<h2>Parcial · '+hhmm(Date.now())+'</h2>'+grid(c)+faltas(c)+'<div class="muted" style="margin-top:10px">Tempo online: '+dur(c.onlineMs)+(c.pausaMs?' (pausas de '+dur(c.pausaMs)+' já descontadas)':'')+'</div>','Beleza')},
- async pausa(){const t=S.turno;if(!t||emPausa(t))return;const mk=minKm(t);
-  const v=await ask('Pausar',[{id:'km',label:'KM atual',type:'km',value:Math.max(mk,t.ultimaParcial?t.ultimaParcial.km:0),min:mk}],'Pausar',{intro:'O tempo e o km da pausa não contam.'});
-  if(!v)return;t.pausas.push({ini:Date.now(),kmIni:v.km,fim:null,kmFim:null});save();render()},
- async retomar(){const t=S.turno;if(!t||!emPausa(t))return;const p=t.pausas[t.pausas.length-1];
-  const v=await ask('Retomar',[{id:'km',label:'KM atual',type:'km',value:p.kmIni,min:p.kmIni}],'Retomar',{intro:'Pausa de '+dur(Date.now()-p.ini)+'.'});
-  if(!v)return;p.fim=Date.now();p.kmFim=v.km;save();render()},
- async final(){const t=S.turno;if(!t)return;const u=t.ultimaParcial,mk=minKm(t);
-  const v=await ask('Finalizar o dia',[{id:'km',label:'KM final',type:'km',value:u?Math.max(u.km,mk):mk,min:mk},{id:'bruto',label:'Bruto do dia (R$)',type:'money',value:u?dec(u.bruto):'',ph:'ex: 312,80'},{id:'viag',label:'Nº de viagens',type:'int',opt:true},{id:'pess',label:'Km pessoais no turno',type:'km',opt:true,value:t.kmPessoal||''}],'Fechar o dia',{validate:v=>v.pess!=null&&v.pess>v.km-t.kmIni?'Km pessoais maior que o km rodado.':''});
-  if(!v)return;const now=Date.now();if(emPausa(t)){const p=t.pausas[t.pausas.length-1];p.fim=now;p.kmFim=v.km}
-  t.kmPessoal=v.pess||0;const c=calc(t,v.km,v.bruto,now);
-  const f=Object.assign({id:uid(),inicio:t.inicio,fim:now,kmIni:t.kmIni,kmFim:v.km,viagens:v.viag||0,custoKm:S.cfg.custoKm},c);
-  S.fech.push(f);S.turno=null;save();tab='hoje';render();
-  await info('<h2>Fechamento · '+esc(fdow(dkey(f.inicio)))+'</h2>'+veredHtml(veredito(f))+grid(f)+(f.viagens?'<div class="muted" style="margin-top:10px">'+f.viagens+' viagens</div>':''),'Fechar')},
- async abastNovo(){const v=await ask('Abastecimento',[{id:'data',label:'Data',type:'date',value:dkey(Date.now())},{id:'litros',label:'Litros',type:'dec',ph:'ex: 32,5'},{id:'valor',label:'Valor pago (R$)',type:'money',ph:'ex: 198,40'},{id:'km',label:'KM do odômetro',type:'km',value:latestKm()||''},{id:'cheio',label:'Encheu o tanque',type:'check',value:true}],'Salvar',{validate:v=>v.litros<=0?'Litros tem que ser maior que zero.':v.valor<=0?'Valor tem que ser maior que zero.':''});
-  if(!v)return;S.abast.push({id:uid(),data:v.data,litros:v.litros,valor:v.valor,km:v.km,cheio:v.cheio});save();render();toast('Abastecimento salvo')},
- async abastDel(d){if(await confirmBox('Apagar abastecimento?','Isso muda o cálculo de consumo.','Apagar',true)){S.abast=S.abast.filter(x=>x.id!==d.id);save();render()}},
- async fechDel(d){if(await confirmBox('Apagar esse fechamento?','Não dá pra desfazer (a menos que você tenha backup).','Apagar',true)){S.fech=S.fech.filter(x=>x.id!==d.id);save();render()}},
- async despNova(){const v=await ask('Nova despesa',[{id:'data',label:'Data',type:'date',value:dkey(Date.now())},{id:'tipo',label:'Tipo',type:'select',options:TIPOS,value:'Lanche'},{id:'valor',label:'Valor (R$)',type:'money'},{id:'desc',label:'Descrição',type:'text',opt:true},{id:'km',label:'KM (pra troca de óleo)',type:'km',opt:true}],'Salvar',{validate:v=>v.valor<=0?'Valor tem que ser maior que zero.':v.tipo==='Troca de óleo'&&!v.km?'Informa o KM da troca de óleo.':''});
-  if(!v)return;S.desp.push({id:uid(),data:v.data,tipo:v.tipo,valor:v.valor,desc:v.desc||'',km:v.km||null});if(v.tipo==='Troca de óleo')S.cfg.oleoKm=v.km;save();render();toast('Despesa salva')},
- async despDel(d){if(await confirmBox('Apagar despesa?','','Apagar',true)){S.desp=S.desp.filter(x=>x.id!==d.id);save();render()}},
- async oleoFeito(){const v=await ask('Troca de óleo feita',[{id:'km',label:'KM da troca',type:'km',value:latestKm()||''},{id:'valor',label:'Quanto custou (R$)',type:'money',opt:true}],'Salvar');
-  if(!v)return;S.cfg.oleoKm=v.km;if(v.valor)S.desp.push({id:uid(),data:dkey(Date.now()),tipo:'Troca de óleo',valor:v.valor,desc:'',km:v.km});save();render();toast('Óleo registrado')},
- exp(){try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='roda-certo-backup-'+dkey(Date.now())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Backup gerado')}catch(e){toast('Não consegui exportar')}},
- imp(){$('#fImp').click()},
- async wipe(){if(!await confirmBox('Apagar TUDO?','Turnos, abastecimentos, despesas e ajustes serão apagados deste celular. Faz um backup antes se quiser guardar.','Apagar tudo',true))return;
-  if(!await confirmBox('Tem certeza mesmo?','Isso não tem volta.','Sim, apagar tudo',true))return;
-  try{localStorage.removeItem(KEY)}catch(e){}S=defState();tab='hoje';render();toast('Tudo apagado')}
+/* ---------- ícones ---------- */
+const IC={
+ gauge:'<path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/>',
+ chart:'<path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/>',
+ fuel:'<path d="M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M7 8h4v3H7zM14 12h2a1 1 0 0 1 1 1v4a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+ bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+ tune:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+ pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+ flag:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/>',
+ check:'<path d="m5 13 4.5 4.5L19 7"/>',minus:'<path d="M5 9h14M5 15h14"/>',
+ wrench:'<path d="M20 7a5 5 0 0 1-6.6 5L7 19a2 2 0 0 1-3-3l7-6.4A5 5 0 0 1 17 4l-3 3 3 3z"/>',
+ drop:'<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3z"/>',
+ wash:'<path d="M4 17h16v-4l-2-4H6l-2 4zM7 17v2M17 17v2M8 3v2M12 3v2M16 3v2"/>',
+ toll:'<path d="M4 20V8h5v12zM9 11l11-5M3 20h18"/>',
+ food:'<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
+ dots:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.500"/>',
+ car:'<path d="M4 17v-5l2-6h12l2 6v5zM4 12h16M7 17v2M17 17v2M7.500 14.500h.01M16.500 14.500h.01"/>',
+ goal:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
+ pin:'<path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM9.500 7.500l5 5M14.500 7.500l-5 5"/>',
+ down:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',up:'<path d="M12 16V5M7 9l5-5 5 5M4 20h16"/>',
+ table:'<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+ copy:'<path d="M8 8h11v12H8zM5 16V4h11"/>',cloud:'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500 4.300 4.300 0 0 1 17.500 18z"/>'
 };
-document.addEventListener('click',e=>{
- const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
- const hm=e.target.closest('[data-hm]');if(hm){histMode=hm.dataset.hm;render();return}
- const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset)});
-document.addEventListener('change',e=>{if(e.target.id!=='fImp')return;const f=e.target.files[0];e.target.value='';if(!f)return;
- const r=new FileReader();r.onload=async()=>{let o;try{o=JSON.parse(r.result)}catch(x){toast('Arquivo inválido');return}
-  if(!o||typeof o!=='object'||!Array.isArray(o.fech)||!o.cfg){toast('Esse não parece um backup do Roda Certo');return}
-  if(!await confirmBox('Importar backup?','Isso substitui os dados atuais deste celular pelos do arquivo ('+o.fech.length+' fechamentos).','Importar'))return;
-  S=normalize(o);save();render();toast('Backup importado')};r.readAsText(f)});
-document.addEventListener('submit',e=>{const f=e.target;
- if(f.id==='fMetas'){e.preventDefault();const p=num($('#m_piso').value),c=num($('#m_pico').value),v=num($('#m_verde').value),h=num($('#m_h').value),er=$('#mErr');
-  if(![p,c,v,h].every(x=>isFinite(x)&&x>0)){er.textContent='Confere os números.';return}
-  if(!(p<c&&c<v)){er.textContent='Precisa ser: piso < pico < verde.';return}
-  Object.assign(S.cfg,{pisoKm:p,picoKm:c,verdeKm:v,metaH:h});save();render();toast('Metas salvas ✔')}
- else if(f.id==='fAjus'){e.preventDefault();const er=$('#aErr'),ck=num($('#a_custo').value),tq=num($('#a_tanque').value),oi=kmNum($('#a_oint').value),okRaw=$('#a_okm').value.trim(),ok=okRaw?kmNum(okRaw):null;
-  if(!(isFinite(ck)&&ck>=0&&isFinite(tq)&&tq>0&&isFinite(oi)&&oi>0&&(ok==null||isFinite(ok)))){er.textContent='Confere os números.';return}
-  Object.assign(S.cfg,{custoKm:ck,tanque:tq,oleoInt:oi,oleoKm:ok,carro:$('#a_carro').value.trim(),comb:$('#a_comb').value.trim()});save();render();toast('Ajustes salvos ✔')}
- else if(f.id==='fZonas'){e.preventDefault();S.cfg.zonas=$('#z_d').value;S.cfg.zonasNoite=$('#z_n').value;save();render();toast('Zonas salvas ✔')}});
-render();
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+/* ---------- formatos ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N=(n,d=2)=>(+n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const R=n=>(n<0?'-':'')+'R$\u00a0'+N(Math.abs(n));
+const R0=n=>(n<0?'-':'')+'R$\u00a0'+N(Math.abs(n),0);
+const M=n=>Math.abs(n)>=1000?R0(n):R(n);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dur=ms=>{const m=Math.floor(ms/60000);return Math.floor(m/60)+'h'+pad(m%60)};
+const dm=s=>{const d=day(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const long=s=>{const t=day(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)};
+const at=(date,time)=>{const d=day(date),[h,m]=time.split(':').map(Number);d.setHours(h,m,0,0);return d.getTime()};
+
+/* ---------- dados ---------- */
+const KEY='giro.v1'; // chave da primeira versão: não mudar, senão os dados salvos somem
+const LISTS=['history','fuel','exp'];
+const BASE={costKm:.9,car:'VW Fox 2019',tank:40,piso:1.5,verde:2.07,metaH:48,metaDia:300,oilEvery:10000,oilLastKm:null,kmBase:0,
+ zonas:'Cabo, Camaragibe, Paulista, S. Lourenço, Abreu e Lima, Cucurana, Barra de Jangada, Muribeca, Cohab',
+ noite:'Dom Helder, Ibura, Jordão, Alto Nova Olinda, Alto Sta Terezinha, Ceará-Mirim'};
+const num=v=>v==null||v===''||!isFinite(+v)?null:+v;
+const okId=i=>/^[\w-]{1,60}$/.test(i||'');
+const isDay=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+let seq=0;const newId=p=>p+Date.now()+'-'+(seq++);
+function clean(k,o){ // garante tipos: número é número, data é data
+ if(!o||typeof o!=='object')return null;
+ const b={id:okId(o.id)?o.id:newId(k[0]),u:num(o.u)||1};
+ if(k==='history'){const r={...b};for(const f of['start','end','kmStart','kmEnd','km','bruto','ms'])if((r[f]=num(o[f]))==null)return null;r.viagens=num(o.viagens);r.pauseMs=num(o.pauseMs)||0;return r}
+ if(!isDay(o.d)||num(o.valor)==null)return null;
+ if(k==='fuel')return num(o.l)>0&&num(o.km)!=null?{...b,d:o.d,l:+o.l,valor:+o.valor,km:+o.km,full:!!o.full}:null;
+ return{...b,d:o.d,t:String(o.t||'Outros'),valor:+o.valor,km:num(o.km),n:String(o.n||'')}}
+function cleanSet(o){const s={...BASE};for(const k in BASE)if(o&&o[k]!==undefined)s[k]=typeof BASE[k]==='string'?String(o[k]??''):num(o[k])??BASE[k];return s}
+function cleanShift(s){if(!s||num(s.start)==null||num(s.kmStart)==null)return null;
+ return{start:+s.start,kmStart:+s.kmStart,
+ pauses:(s.pauses||[]).filter(p=>num(p.from)!=null&&num(p.kmFrom)!=null).map(p=>({from:+p.from,kmFrom:+p.kmFrom,to:num(p.to),kmTo:num(p.kmTo)})),
+ partials:(s.partials||[]).filter(p=>num(p.t)!=null&&num(p.km)!=null&&num(p.bruto)!=null).map(p=>({t:+p.t,km:+p.km,bruto:+p.bruto}))}}
+function cleanAll(o){const s={settings:cleanSet(o?.settings),su:num(o?.su)??(o?1:0),shift:cleanShift(o?.shift),shu:num(o?.shu)??(o?1:0),lastClosed:o?.lastClosed||null,tomb:{}};
+ for(const k of LISTS)s[k]=(Array.isArray(o?.[k])?o[k]:[]).map(x=>clean(k,x)).filter(Boolean);
+ for(const i in o?.tomb||{})if(okId(i))s.tomb[i]=+o.tomb[i]||1;return s}
+// converte os dados da primeira versão do site (chave rodacerto:v1) e os backups dela
+const OLDKEY='rodacerto:v1';
+function convert(o){if(!o||!Array.isArray(o.fech))return o;
+ const c=o.cfg||{},t=o.turno,z=s=>s==null?undefined:String(s).split('\n').map(x=>x.trim()).filter(Boolean).join(', '),pz=(t?.pausas||[]).map(p=>({from:p.ini,kmFrom:p.kmIni,to:p.fim,kmTo:p.kmFim})),u=t?.ultimaParcial;
+ if(t?.kmPessoal)pz.unshift({from:t.inicio,kmFrom:t.kmIni,to:t.inicio,kmTo:t.kmIni+t.kmPessoal}); // km pessoal vira pausa sem duração
+ return{settings:{costKm:c.custoKm,car:c.carro,tank:c.tanque,piso:c.pisoKm,verde:c.verdeKm,metaH:c.metaH,oilEvery:c.oleoInt,oilLastKm:c.oleoKm,zonas:z(c.zonas),noite:z(c.zonasNoite)},
+  shift:t?{start:t.inicio,kmStart:t.kmIni,pauses:pz,partials:u?[{t:u.ts,km:u.km,bruto:u.bruto}]:[]}:null,
+  history:o.fech.map(f=>({id:f.id,start:f.inicio,end:f.fim,kmStart:f.kmIni,kmEnd:f.kmFim,km:f.kmRod,bruto:f.bruto,viagens:f.viagens,ms:f.onlineMs,pauseMs:f.pausaMs})),
+  fuel:(o.abast||[]).map(a=>({id:a.id,d:a.data,l:a.litros,valor:a.valor,km:a.km,full:a.cheio})),
+  exp:(o.desp||[]).map(e=>({id:e.id,d:e.data,t:e.tipo,valor:e.valor,km:e.km,n:e.desc}))}}
+let S,stored=true;
+try{S=cleanAll(convert(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLDKEY))))}catch(e){S=cleanAll(null)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}}
+// toda mudança passa por aqui: salva, redesenha, sincroniza e oferece desfazer
+function commit(fn,msg){const old=JSON.stringify(S);fn(Date.now());save();render();push();if(msg)toast(msg,()=>{swap(JSON.parse(old));toast('Desfeito')})}
+function swap(o){const u=Date.now(),t={...S.tomb,...o.tomb},n=cleanAll(o);
+ for(const k of LISTS){const cur=new Map(S[k].map(x=>[x.id,x])),keep=new Set();
+  for(const x of n[k]){keep.add(x.id);delete t[x.id];if(JSON.stringify(cur.get(x.id))!==JSON.stringify(x))x.u=u}
+  for(const i of cur.keys())if(!keep.has(i))t[i]=u}
+ if(JSON.stringify(n.settings)!==JSON.stringify(S.settings))n.su=u;else n.su=S.su;
+ if(JSON.stringify(n.shift)!==JSON.stringify(S.shift))n.shu=u;else n.shu=S.shu;
+ n.tomb=t;S=n;save();render();push()}
+const put=(k,o,u)=>{o.u=u;const i=S[k].findIndex(x=>x.id===o.id);i<0?S[k].push(o):S[k][i]=o};
+const drop=(k,id,u)=>{S[k]=S[k].filter(x=>x.id!==id);S.tomb[id]=u};
+
+/* ---------- cópia na conta (cada pessoa só vê a sua) ---------- */
+let coll=null,cloud='local',busy=false,again=false,retry=0;const remote=new Map();
+function pending(){const a=[];const add=(i,u,b)=>{if(u>(remote.get(i)||0))a.push([i,u,b])};
+ add('settings',S.su,{u:S.su,v:S.settings});add('shift',S.shu,{u:S.shu,v:S.shift});
+ for(const k of LISTS)for(const x of S[k])add('i_'+x.id,x.u,{u:x.u,k,v:x});
+ for(const i in S.tomb)if(remote.has('i_'+i))add('i_'+i,S.tomb[i],{u:S.tomb[i],x:true});
+ return a}
+async function push(){if(!coll)return;if(busy){again=true;return}
+ busy=true;clearTimeout(retry);
+ try{do{again=false;for(const[i,u,b]of pending()){setCloud('wait');await coll.doc(i).set(JSON.parse(JSON.stringify(b)));remote.set(i,u)}}while(again);setCloud('ok')}
+ catch(e){setCloud(e?.code==='invalid_argument'||e?.code==='quota_exceeded'?'local':'wait');if(cloud==='wait')retry=setTimeout(push,30000)}
+ busy=false}
+function setCloud(c){if(cloud===c)return;cloud=c;const e=$('#cloud');if(e)e.textContent=cloudText()}
+const cloudText=()=>!stored&&cloud!=='ok'?'Atenção: este navegador não está deixando salvar. Baixa um backup antes de fechar.':cloud==='ok'?'Tudo salvo na tua conta do Claude. Abre em outro aparelho e continua de onde parou.':cloud==='wait'?'Salvo no aparelho. Mando pra tua conta assim que a internet deixar.':'Salvo só neste aparelho. Baixa um backup de vez em quando.';
+function pull(snap){let ch=false;
+ for(const d of snap.docs){const b=d.data(),u=num(b?.u)||0;remote.set(d.id,u);
+  if(d.id==='settings'){if(u>S.su){S.settings=cleanSet(b.v);S.su=u;ch=true}continue}
+  if(d.id==='shift'){if(u>S.shu){S.shift=cleanShift(b.v);S.shu=u;ch=true}continue}
+  const id=d.id.slice(2);let mine=S.tomb[id]||0;for(const k of LISTS){const x=S[k].find(y=>y.id===id);if(x)mine=x.u}
+  if(u<=mine||!okId(id))continue;
+  for(const k of LISTS)S[k]=S[k].filter(y=>y.id!==id);
+  if(b.x)S.tomb[id]=u;else if(LISTS.includes(b.k)){const o=clean(b.k,b.v);if(o){o.u=u;S[b.k].push(o);delete S.tomb[id]}}
+  ch=true}
+ if(ch){save();render()}}
+async function connect(){try{const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user'),id=await user?.id();if(!db||!id)return;
+ const c=db.collection('data/users/'+id);
+ c.onSnapshot(s=>{pull(s);if(!s.metadata.fromCache&&!coll){coll=c;push()}},()=>{coll=null;setCloud('local')})}catch(e){}}
+addEventListener('online',push);
+
+/* ---------- contas ---------- */
+const lastKm=()=>{const a=[S.settings.kmBase||0],s=S.shift;
+ if(s){a.push(s.kmStart);s.partials.forEach(p=>a.push(p.km));s.pauses.forEach(p=>a.push(p.kmFrom,p.kmTo||0))}
+ S.history.forEach(h=>a.push(h.kmEnd));S.fuel.forEach(f=>a.push(f.km));S.exp.forEach(e=>a.push(e.km||0));return Math.max(...a)};
+const online=(s,t)=>Math.max(0,t-s.start-s.pauses.reduce((a,p)=>a+Math.max(0,Math.min(p.to??t,t)-Math.min(p.from,t)),0));
+const offKm=(s,t)=>s.pauses.reduce((a,p)=>a+(p.kmTo!=null&&p.from<=t?p.kmTo-p.kmFrom:0),0);
+const paused=s=>s.pauses.length>0&&s.pauses.at(-1).to==null;
+function calc(km,bruto,ms){const h=ms/36e5;return{km,bruto,ms,h,rkm:km>0?bruto/km:0,rh:h>=1/60?bruto/h:0,lucro:bruto-km*S.settings.costKm}}
+const snap=(s,t,km,b)=>calc(km-s.kmStart-offKm(s,t),b,online(s,t));
+function closing(s,km,b,t){const c=JSON.parse(JSON.stringify(s));if(paused(c)){const p=c.pauses.at(-1);p.to=Math.max(t,p.from);p.kmTo=km}
+ const x=snap(c,t,km,b);return{start:s.start,end:t,kmStart:s.kmStart,kmEnd:km,km:x.km,bruto:b,ms:x.ms,pauseMs:Math.max(0,t-s.start-x.ms)}}
+const kKm=v=>v>=S.settings.verde?'good':v>=S.settings.piso?'mid':'bad';
+const kH=v=>v>=S.settings.metaH?'good':'bad';
+function verdict(x){const a=x.rkm>=S.settings.piso,b=x.rh>=S.settings.metaH;return a&&b?['good','Valeu a pena','check']:a||b?['mid','Mais ou menos','minus']:['bad','Não valeu','x']}
+function sum(rs){const a={km:0,b:0,ms:0,v:0};rs.forEach(r=>{a.km+=r.km;a.b+=r.bruto;a.ms+=r.ms;a.v+=r.viagens||0});return{...calc(a.km,a.b,a.ms),v:a.v}}
+const dayOf=r=>ymd(new Date(r.start));
+function fuelStats(){const f=S.fuel.slice().sort((a,b)=>a.km-b.km),full=f.map((x,i)=>x.full?i:-1).filter(i=>i>=0);let d=0,l=0,v=0,exact=full.length>1;
+ const [a,z]=exact?[full[0],full.at(-1)]:[0,f.length-1];
+ if(z>a){d=f[z].km-f[a].km;f.slice(exact?a+1:a,exact?z+1:z).forEach(x=>{l+=x.l;v+=x.valor})}
+ return d>0&&l>0?{kml:d/l,ckm:v/d,exact}:null}
+
+/* ---------- pedaços de tela ---------- */
+const cell=(v,l,c='')=>`<div><b class="${c}">${v}</b><span>${l}</span></div>`;
+const cells=(x,v)=>`<div class="nums">${cell(M(x.bruto),'Bruto')}${cell(M(x.lucro),'Lucro estimado')}${cell(dur(x.ms),'Online')}${cell(R(x.rkm),'por km',kKm(x.rkm))}${cell(R(x.rh),'por hora',kH(x.rh))}${cell(N(x.km,0)+' km',v?v+' viagens':'Rodados')}</div>`;
+const verdBox=(x,v,a,b)=>{const[c,t,i]=verdict(x);return`<div class="verd"><div class="top"><span>${a}</span><span>${b||''}</span></div><strong class="${c}">${ic(i)}${t}</strong>${cells(x,v)}</div>`};
+const head=t=>`<header><h1>${t}</h1><span class="ver">v${VERSION}</span></header>`;
+const row=(i,a,b,v,act,id)=>`<button class="row" data-a="${act}" data-i="${esc(id)}">${i?ic(i):''}<span class="g"><b>${a}</b><small>${b}</small></span><span class="v">${v}</span>${ic('right').replace('"i"','"i ch"')}</button>`;
+const recRow=r=>{const x=calc(r.km,r.bruto,r.ms);return row('',`${dm(dayOf(r))}, ${hm(r.start)} às ${hm(r.end)}`,`${N(r.km,0)} km, ${dur(r.ms)}, <span class="${kKm(x.rkm)}">${R(x.rkm)}/km</span>`,`<b>${R(r.bruto)}</b>`,'closed',r.id)};
+function scale(v){const s=S.settings,max=s.verde*1.6,p=x=>Math.min(100,Math.max(0,x/max*100));
+ return`<div class="scale"><i style="width:${p(v)}%;background:var(--${kKm(v)})"></i><u style="left:${p(s.piso)}%"></u><u style="left:${p(s.verde)}%"></u></div><div class="marks"><span style="left:${p(s.piso)}%">piso ${N(s.piso)}</span><span style="left:${p(s.verde)}%">verde ${N(s.verde)}</span></div>`}
+
+/* ---------- telas ---------- */
+let mode='semana',ref=ymd(new Date());
+function goalLine(b,rh,onNow,ticking){const m=S.settings.metaDia;if(!m)return'';const left=m-b;let t;
+ if(left<=0)t=`<b class="good">Meta do dia batida.</b> Passou ${R(-left)}.`;
+ else{t=`Faltam <b>${R(left)}</b> pra meta de ${R0(m)}.`;if(rh>0&&ticking!=null){const eta=Date.now()+Math.max(0,left/rh*36e5-(onNow-ticking));t+=` Nesse ritmo, chega umas <b>${hm(eta)}</b>.`}}
+ return`<div class="bar"><i style="width:${Math.min(100,Math.max(0,b/m*100))}%"></i></div><div>${t}</div>`}
+const weekBars=(from,n,act)=>{const m=S.settings.metaDia,days=[...Array(n)].map((_,i)=>{const d=day(from);d.setDate(d.getDate()+i);const k=ymd(d);return{k,b:S.history.filter(r=>dayOf(r)===k).reduce((a,r)=>a+r.bruto,0)}}),mx=Math.max(m||0,...days.map(d=>d.b),1)*1.06;
+ return`<div class="cols">${days.map(d=>`<button data-a="${act}" data-i="${d.k}" aria-label="${dm(d.k)}: ${R(d.b)}"><i class="${!d.b?'z':m&&d.b>=m?'hit':''}" style="height:${d.b/mx*100}%"></i></button>`).join('')}${m?`<div class="goal" style="bottom:${m/mx*100}%"></div>`:''}</div><div class="lab">${days.map((d,i)=>`<span>${n>7?((i+1)%5===0||i===0?i+1:''):['seg','ter','qua','qui','sex','sáb','dom'][i]}</span>`).join('')}</div>`};
+const monday=s=>{const d=day(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+
+function vHoje(){const s=S.shift,now=Date.now(),today=ymd(new Date());
+ const top=`<header><span class="brand">Roda Certo</span><span class="ver">v${VERSION}</span></header>`;
+ if(!s){const last=S.history.slice().sort((a,b)=>b.end-a.end)[0],td=sum(S.history.filter(r=>dayOf(r)===today)),w=sum(S.history.filter(r=>monday(dayOf(r))===monday(today)));
+  let o=top+`<div class="st"><span><span class="dot o"></span>Fora de turno</span><span class="mut">${N(lastKm(),0)} km</span></div><div class="main"><b>${R(td.bruto)}</b><p class="mut">Bruto de hoje</p>${goalLine(td.bruto)}</div>`;
+  if(!last)return o+`<div class="box empty"><b>Nenhum turno ainda</b>Começa com o KM do painel. Durante o turno, faz parciais com o bruto do app da Uber pra ver se o ritmo tá pagando.</div><button class="btn line" style="margin-top:12px" data-a="rec">${ic('plus')}Lançar um dia que já passou</button>`;
+  return o+`<h2>Esta semana</h2><div class="box"><div class="nums">${cell(M(w.bruto),'Bruto')}${cell(M(w.lucro),'Lucro estimado')}${cell(dur(w.ms),'Online')}</div>${weekBars(monday(today),7,'day')}</div><h2>Último turno</h2><button style="display:block;width:100%" data-a="closed" data-i="${last.id}">${verdBox(calc(last.km,last.bruto,last.ms),last.viagens,long(dayOf(last)))}</button>`}
+ const pz=paused(s),on=online(s,now),p=s.partials.at(-1),x=p?snap(s,p.t,p.km,p.bruto):null,st=S.settings;
+ const prev=S.history.filter(r=>dayOf(r)===ymd(new Date(s.start))).reduce((a,r)=>a+r.bruto,0);
+ let o=top+`<div class="st"><button data-a="editStart"><span class="dot ${pz?'p':''}"></span>${pz?'Em pausa':'Rodando'} desde ${hm(s.start)}</button><span><b id="clk">${dur(on)}</b> <span class="mut">online</span></span></div>
+ <div class="main"><b class="${x?kKm(x.rkm):'mut'}">${x?N(x.rkm):'0,00'}<small>R$/km</small></b>${scale(x?x.rkm:0)}`;
+ if(x){const miss=x.rkm<st.piso?`Abaixo do piso. Faltam ${R(st.piso*x.km-x.bruto)} pra chegar nele.`:x.rkm<st.verde?`Acima do piso. Faltam ${R(st.verde*x.km-x.bruto)} pro verde.`:'No verde.';
+  o+=`<p>${miss}${x.rh<st.metaH&&x.h>=1/60?` Na hora, faltam ${R(st.metaH*x.h-x.bruto)} pra ${R0(st.metaH)}/h.`:''}</p></div><div class="box"><div class="nums">${cell(M(x.bruto),'Bruto')}${cell(R(x.rh),'por hora',kH(x.rh))}${cell(M(x.lucro),'Lucro estimado')}</div></div>`}
+ else o+=`<p class="mut">Saiu com ${N(s.kmStart,0)} km. Faz a primeira parcial pra ver o ritmo.</p></div>`;
+ if(st.metaDia)o+=`<div class="box" style="margin-top:12px">${goalLine(prev+(p?p.bruto:0),x?.rh,on,p?online(s,p.t):null)}</div>`;
+ o+=`<div class="two" style="margin-top:12px"><button class="btn" data-a="fuel">${ic('fuel')}Abasteci</button><button class="btn" data-a="exp">${ic('bill')}Gastei</button></div>`;
+ if(s.partials.length)o+=`<h2>Parciais</h2><div class="list">${s.partials.map((q,i)=>{const y=snap(s,q.t,q.km,q.bruto),b=i?s.partials[i-1]:null,z=b?snap(s,b.t,b.km,b.bruto):null,dk=y.km-(z?.km||0),db=y.bruto-(z?.bruto||0);
+  return row('',`${hm(q.t)}, ${R(q.bruto)}`,`${i?'Desde a anterior':'Desde o início'}: ${N(dk,0)} km, ${R(db)}`,`<b class="${kKm(dk>0?db/dk:0)}">${dk>0?N(db/dk):'–'}</b><small>/km</small>`,'partial',i)}).reverse().join('')}</div>`;
+ const h=new Date().getHours(),night=h>=21||h<5,z=(st.zonas+(night?','+st.noite:'')).split(',').map(a=>a.trim()).filter(Boolean);
+ if(z.length)o+=`<h2>${night?'Evitar agora, depois das 21h':'Lugares pra evitar'}</h2><p class="mut" style="margin:0">${z.map(esc).join(', ')}</p>`;
+ return o}
+function dockHTML(){const s=S.shift;if(route()!=='hoje')return'';if(!s)return`<div class="dock one"><div><button class="btn y" data-a="start">Começar turno</button></div></div>`;const pz=paused(s);
+ return`<div class="dock ${pz?'pz':''}"><div>${pz?`<button class="btn y" data-a="resume">${ic('play')}Retomar</button>`:`<button class="btn y" data-a="partial">${ic('gauge')}Parcial</button><button class="btn" data-a="pause">${ic('pause')}Pausar</button>`}<button class="btn" data-a="finish">${ic('flag')}Fechar</button></div></div>`}
+
+function range(){const d=day(ref);if(mode==='dia')return[ref,1,long(ref)];
+ if(mode==='semana'){const a=monday(ref),z=day(a);z.setDate(z.getDate()+6);return[a,7,`${dm(a)} a ${dm(ymd(z))}`]}
+ const a=new Date(d.getFullYear(),d.getMonth(),1),t=a.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return[ymd(a),new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),t[0].toUpperCase()+t.slice(1)]}
+function vHist(){const[a,n,lab]=range(),zd=day(a);zd.setDate(zd.getDate()+n-1);const z=ymd(zd),inn=k=>k>=a&&k<=z;
+ const rs=S.history.filter(r=>inn(dayOf(r))).sort((p,q)=>q.start-p.start),x=sum(rs),nd=new Set(rs.map(dayOf)).size;
+ const fu=S.fuel.filter(f=>inn(f.d)).reduce((p,f)=>p+f.valor,0),ex=S.exp.filter(f=>inn(f.d)).reduce((p,f)=>p+f.valor,0);
+ let o=head('Histórico')+`<div class="seg">${['dia','semana','mes'].map(m=>`<button data-a="mode" data-i="${m}" class="${m===mode?'on':''}" aria-pressed="${m===mode}">${{dia:'Dia',semana:'Semana',mes:'Mês'}[m]}</button>`).join('')}</div>
+ <div class="per"><button data-a="step" data-i="-1" aria-label="Anterior">${ic('left')}</button><b>${lab}</b><button data-a="step" data-i="1" aria-label="Próximo" ${z>=ymd(new Date())?'disabled':''}>${ic('right')}</button></div>`;
+ if(!rs.length&&!fu&&!ex)return o+`<div class="box empty" style="margin-top:16px"><b>Nada rodado aqui</b>Esqueceu de anotar? Dá pra lançar o turno na mão.</div><button class="btn line" data-a="rec">${ic('plus')}Lançar turno</button>`;
+ if(rs.length){o+=`<div class="tot">${R(x.bruto)}</div><div class="mut">bruto em ${nd} ${nd>1?'dias rodados':'dia rodado'}${nd>1?`, média de ${R(x.bruto/nd)}`:''}</div>`;
+  if(n>1)o+=weekBars(a,n,'day')+(S.settings.metaDia?`<p class="sm mut">Linha tracejada: meta de ${R0(S.settings.metaDia)} por dia. Branco bateu.</p>`:'');
+  o+=`<div style="margin-top:16px">${verdBox(x,x.v,{dia:'No dia',semana:'Na semana',mes:'No mês'}[mode])}</div>`}
+ if(fu||ex)o+=`<h2>Dinheiro que saiu</h2><div class="box"><div class="nums">${cell(M(fu),'Combustível')}${cell(M(ex),'Despesas')}${cell(M(x.bruto-fu-ex),'Sobrou no bolso',x.bruto-fu-ex<0?'bad':'')}</div></div>`;
+ if(mode==='mes'){const w=[1,2,3,4,5,6,0].map(d=>[d,sum(rs.filter(r=>new Date(r.start).getDay()===d))]).filter(q=>q[1].h>0),mx=Math.max(...w.map(q=>q[1].rh));
+  if(w.length>1)o+=`<h2>Que dia paga melhor a hora</h2><div class="box">${w.map(([d,q])=>`<div class="hb"><span>${['dom','seg','ter','qua','qui','sex','sáb'][d]}</span><div><i style="width:${q.rh/mx*100}%;${q.rh===mx?'background:var(--y)':''}"></i></div><b>${R(q.rh)}</b></div>`).join('')}</div>`}
+ if(rs.length)o+=`<h2>Turnos</h2><div class="list">${rs.map(recRow).join('')}</div>`;
+ return o+`<button class="btn line" style="margin-top:12px" data-a="rec">${ic('plus')}Lançar turno na mão</button>`}
+
+function vFuel(){const c=fuelStats(),f=S.fuel.slice().sort((a,b)=>b.km-a.km);
+ let o=head('Combustível')+`<button class="btn y" style="margin:12px 0" data-a="fuel">${ic('plus')}Abasteci agora</button>`;
+ if(!f.length)return o+`<div class="box empty"><b>Quanto teu carro faz de verdade?</b>Anota dois abastecimentos e eu calculo o consumo, o custo por km e a autonomia.</div>`;
+ if(c)o+=`<div class="box"><div class="tot" style="margin-top:0">${N(c.kml,1)} <span style="font-size:22px">km/l</span></div><p class="mut sm">${c.exact?'Consumo real, de tanque cheio a tanque cheio.':'Estimativa, contando que tu abastece sempre com o tanque no mesmo nível. Pra ficar exato, marca “encheu o tanque” em dois abastecimentos.'}</p><div class="nums" style="margin-top:14px">${cell(R(c.ckm),'gasolina por km')}${cell(N(c.kml*S.settings.tank,0)+' km','tanque cheio')}${cell(R(f[0].valor/f[0].l),'último litro')}</div></div>`;
+ else o+=`<div class="box empty">Falta mais um abastecimento pra eu calcular o consumo.</div>`;
+ return o+`<h2>Abastecimentos</h2><div class="list">${f.map(r=>row('fuel',`${dm(r.d)}, ${N(r.l)} L`,`${N(r.km,0)} km, ${R(r.valor/r.l)}/L${r.full?', encheu':''}`,`<b>${R(r.valor)}</b>`,'fuel',r.id)).join('')}</div>`}
+
+const TYPES={'Lanche':'food','Lavagem':'wash','Pedágio':'toll','Manutenção':'wrench','Troca de óleo':'drop','Outros':'dots'};
+function vExp(){const s=S.settings,cur=lastKm(),m=ymd(new Date()).slice(0,7),mon=S.exp.filter(e=>e.d.startsWith(m)),l=S.exp.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id));
+ let o=head('Despesas')+`<button class="btn y" style="margin:12px 0" data-a="exp">${ic('plus')}Lançar gasto</button>`;
+ if(s.oilLastKm==null)o+=`<button class="list row" data-a="oil">${ic('drop')}<span class="g"><b>Quando foi a última troca de óleo?</b><small>Bota o KM e eu aviso quando chegar a hora.</small></span>${ic('right')}</button>`;
+ else{const left=s.oilLastKm+s.oilEvery-cur,c=left<=0?'bad':left<1000?'mid':'good';o+=`<button class="box" style="display:block;width:100%" data-a="oil"><b style="font-size:17px" class="${c}">${left>0?`Óleo: faltam ${N(left,0)} km`:`Óleo vencido há ${N(-left,0)} km`}</b><div class="bar"><i style="width:${Math.min(100,Math.max(0,100-left/s.oilEvery*100))}%;background:var(--${c})"></i></div><span class="mut sm">Trocou com ${N(s.oilLastKm,0)}, próxima com ${N(s.oilLastKm+s.oilEvery,0)} km</span></button>`}
+ if(mon.length)o+=`<h2>Este mês: ${R(mon.reduce((a,e)=>a+e.valor,0))}</h2><div class="box">${Object.keys(TYPES).map(t=>[t,mon.filter(e=>e.t===t).reduce((a,e)=>a+e.valor,0)]).filter(t=>t[1]).sort((a,b)=>b[1]-a[1]).map((t,_,q)=>`<div class="hb" style="grid-template-columns:104px minmax(0,1fr) 92px"><span class="sm">${t[0]}</span><div><i style="width:${t[1]/q[0][1]*100}%"></i></div><b class="sm">${R(t[1])}</b></div>`).join('')}</div>`;
+ o+='<h2>Lançamentos</h2>';
+ return o+(l.length?`<div class="list">${l.map(e=>row(TYPES[e.t]||'dots',esc(e.n||e.t),`${dm(e.d)}${e.n?', '+esc(e.t):''}${e.km?`, ${N(e.km,0)} km`:''}`,`<b>${R(e.valor)}</b>`,'exp',e.id)).join('')}</div>`:`<div class="box empty">Nenhum gasto lançado. Água, lanche, lavagem: bota tudo aqui.</div>`)}
+
+function vSet(){const s=S.settings;return head('Ajustes')+`<h2>Metas</h2><div class="list">${row('goal','Por km',`Piso ${R(s.piso)}, verde ${R(s.verde)}`,'','goals')}${row('gauge','Por hora',`Meta de ${R(s.metaH)}`,'','goals')}${row('flag','Por dia',s.metaDia?`Meta de ${R(s.metaDia)} bruto`:'Sem meta','','goals')}</div>
+ <h2>Carro e rua</h2><div class="list">${row('car',esc(s.car||'Meu carro'),`Custo de ${R(s.costKm)}/km, tanque de ${N(s.tank,0)} L`,'','car')}${row('pin','Lugares pra evitar','Aparecem durante o turno','','zones')}</div>
+ <h2>Teus dados</h2><div class="box" style="display:flex;gap:12px;margin-bottom:12px"><span class="mut">${ic('cloud')}</span><span id="cloud">${cloudText()}</span></div>
+ <div class="list">${row('down','Baixar backup','Arquivo com tudo','','backup')}${row('table','Baixar planilha','Turnos em CSV, abre no Excel e no Google','','csv')}${row('up','Restaurar backup','Troca o que tem aqui pelo do arquivo','','import')}${row('trash','Apagar tudo','Turnos, abastecimentos e gastos','','wipe')}</div>
+ <p class="mut sm" style="margin-top:22px">Lucro estimado é o bruto menos ${R(s.costKm)} por km rodado, que cobre gasolina e desgaste. “Valeu a pena” é passar do piso por km e bater a meta por hora. Só um dos dois dá “mais ou menos”.</p>`}
+
+/* ---------- formulários ---------- */
+const kmF=(n,l,v,o={})=>({n,l,t:'km',v,...o});
+const F={
+ start(ed){const s=S.shift,edit=ed&&s;return{title:edit?'Corrigir início':'Começar turno',ok:edit?'Salvar':'Começar',fields:[kmF('km','KM do painel',edit?s.kmStart:lastKm()),{n:'t',l:'Hora de início',t:'time',v:hm(edit?s.start:Date.now())}],
+  pv:v=>{if(v.t&&ymd(new Date(when(v.t)))!==ymd(new Date()))return`<span class="mid">Vai contar desde ontem, às ${v.t}.</span>`;if(edit||v.km==null||!S.history.length)return'';const d=v.km-Math.max(...S.history.map(h=>h.kmEnd));return d>0?`<span class="mut">${N(d,0)} km fora da Uber desde o último turno. Não entram na conta.</span>`:''},
+  check:v=>v.km==null?['km','Falta o KM do painel.']:!v.t?['t','Hora inválida.']:edit&&s.partials.some(p=>p.km<v.km)?['km','Tem parcial com KM menor que esse.']:edit&&when(v.t)>Math.min(Date.now(),...s.partials.map(p=>p.t),...s.pauses.map(p=>p.from))?['t','Tem anotação antes dessa hora.']:null,
+  done:v=>commit(u=>{const t=v.t===hm(edit?s.start:Date.now())?(edit?s.start:u):when(v.t);S.shift={...(edit?s:{pauses:[],partials:[]}),start:t,kmStart:v.km};S.shu=u},edit?'Início corrigido':null)}},
+ partial(i){const s=S.shift;if(!s)return;const q=i!=null&&i!==''?s.partials[i]:null,lp=s.partials.at(-1);return{title:q?`Parcial das ${hm(q.t)}`:'Parcial',ok:'Salvar',fields:[kmF('km','KM agora',q?q.km:lastKm()),{n:'b',l:'Bruto até agora',t:'rs',v:q?q.bruto:lp?.bruto}],
+  pv:v=>v.km>s.kmStart&&v.b!=null?live(snap(s,q?q.t:Date.now(),v.km,v.b)):'',
+  check:v=>badKm(v.km,s.kmStart)||(v.b==null?['b','Falta o bruto.']:null),
+  done:v=>commit(u=>{if(q)Object.assign(q,{km:v.km,bruto:v.b});else s.partials.push({t:u,km:v.km,bruto:v.b});S.shu=u},'Parcial salva'),
+  del:q&&(()=>commit(u=>{s.partials.splice(i,1);S.shu=u},'Parcial apagada'))}},
+ pause(){const s=S.shift;if(!s)return;return{title:'Pausar',ok:'Pausar',fields:[kmF('km','KM agora',lastKm(),{w:1})],pv:()=>'<span class="mut">Tempo e KM param de contar até tu retomar.</span>',check:v=>badKm(v.km,s.kmStart),done:v=>commit(u=>{s.pauses.push({from:u,kmFrom:v.km,to:null,kmTo:null});S.shu=u},'Turno pausado')}},
+ resume(){const s=S.shift,p=s?.pauses.at(-1);if(!p||p.to!=null)return;return{title:'Retomar',ok:'Retomar',fields:[kmF('km','KM agora',lastKm(),{w:1})],pv:v=>v.km>p.kmFrom?`<span class="mut">${N(v.km-p.kmFrom,0)} km na pausa, fora da conta.</span>`:'',check:v=>badKm(v.km,p.kmFrom),done:v=>commit(u=>{p.to=u;p.kmTo=v.km;S.shu=u},'Rodando de novo')}},
+ finish(){const s=S.shift;if(!s)return;const t0=hm(Date.now()),pz=paused(s);
+  const end=t=>{if(!t||t===t0)return Date.now();let e=at(ymd(new Date(s.start)),t);if(e<s.start)e+=864e5;return e};
+  return{title:'Fechar turno',ok:'Fechar turno',note:pz?'Tu tá em pausa: o que rodou desde a pausa não conta.':'',fields:[kmF('km','KM final',lastKm()),{n:'b',l:'Bruto total',t:'rs',v:s.partials.at(-1)?.bruto},{n:'v',l:'Viagens, se quiser',t:'int'},{n:'t',l:'Parou às',t:'time',v:t0}],
+  pv:v=>{if(!(v.km>s.kmStart)||v.b==null)return'';const r=closing(s,v.km,v.b,end(v.t));return live(calc(r.km,r.bruto,r.ms))},
+  check:v=>badKm(v.km,pz?s.pauses.at(-1).kmFrom:Math.max(s.kmStart,...s.partials.map(p=>p.km)))||(v.b==null?['b','Falta o bruto total.']:!v.t?['t','Hora inválida.']:end(v.t)>Date.now()+6e4?['t','Essa hora ainda não chegou.']:null),
+  done:v=>{const r={id:newId('r'),...closing(s,v.km,v.b,end(v.t)),viagens:v.v};commit(u=>{put('history',r,u);S.lastClosed=r.id;S.shift=null;S.shu=u},'Turno fechado');open('closed',r.id)}}},
+ closed(id){const r=S.history.find(x=>x.id===id);if(!r)return;const x=calc(r.km,r.bruto,r.ms);return{title:'Fechamento',body:verdBox(x,r.viagens,long(dayOf(r)),'')+`<p class="mut sm" style="margin-top:12px">Das ${hm(r.start)} às ${hm(r.end)}${r.pauseMs>59999?`, com ${dur(r.pauseMs)} de pausa`:''}. Painel de ${N(r.kmStart,0)} a ${N(r.kmEnd,0)} km.</p><div class="two"><button class="btn" data-a="copy" data-i="${r.id}">${ic('copy')}Copiar</button><button class="btn" data-a="rec" data-i="${r.id}">${ic('tune')}Corrigir</button></div>`,ok:'Beleza',done(){}}},
+ rec(id){const r=S.history.find(x=>x.id===id);const mins=r?Math.round(r.pauseMs/6e4):null,off=r?r.kmEnd-r.kmStart-r.km:null;
+  const mk=v=>{const a=at(v.d,v.a);let b=at(v.d,v.b);if(b<=a)b+=864e5;const pm=(v.pm||0)*6e4,same=r&&v.a===hm(r.start)&&v.b===hm(r.end)&&v.d===dayOf(r)&&v.pm===mins;return{start:same?r.start:a,end:same?r.end:b,kmStart:v.ks,kmEnd:v.ke,km:v.ke-v.ks-(v.pk||0),bruto:v.g,viagens:v.v,ms:same?r.ms:b-a-pm,pauseMs:same?r.pauseMs:pm}};
+  return{title:r?'Corrigir turno':'Lançar turno',ok:'Salvar',fields:[{n:'d',l:'Dia',t:'date',v:r?dayOf(r):mode==='dia'?ref:ymd(new Date()),w:1},{n:'a',l:'Começou às',t:'time',v:r&&hm(r.start)},{n:'b',l:'Parou às',t:'time',v:r&&hm(r.end)},kmF('ks','KM inicial',r?.kmStart),kmF('ke','KM final',r?.kmEnd),{n:'g',l:'Bruto',t:'rs',v:r?.bruto},{n:'v',l:'Viagens, se quiser',t:'int',v:r?.viagens},{n:'pm',l:'Pausa, em minutos',t:'int',v:mins||null},{n:'pk',l:'KM fora da Uber',t:'int',v:off||null}],
+  pv:v=>v.d&&v.a&&v.b&&v.ke>v.ks&&v.ks!=null&&v.g!=null&&mk(v).ms>0?live(calc(mk(v).km,v.g,mk(v).ms)):'',
+  check:v=>!v.d?['d','Escolhe o dia.']:!v.a?['a','Que horas começou?']:!v.b?['b','Que horas parou?']:v.ks==null?['ks','Falta o KM inicial.']:badKm(v.ke,v.ks,'ke')||(v.g==null?['g','Falta o bruto.']:mk(v).ms<=0?['pm','A pausa ficou maior que o turno.']:mk(v).km<0?['pk','Tem mais KM fora do que rodado.']:mk(v).start>Date.now()?['d','Esse dia ainda não chegou.']:null),
+  done:v=>commit(u=>put('history',{id:r?.id||newId('r'),...mk(v)},u),r?'Turno corrigido':'Turno lançado'),
+  del:r&&(()=>commit(u=>drop('history',r.id,u),'Turno apagado'))}},
+ fuel(id){const r=S.fuel.find(x=>x.id===id);return{title:r?'Corrigir abastecimento':'Abastecimento',ok:'Salvar',fields:[{n:'l',l:'Litros',t:'dec',v:r?.l},{n:'p',l:'Valor pago',t:'rs',v:r?.valor},kmF('km','KM do painel',r?r.km:lastKm()),{n:'d',l:'Dia',t:'date',v:r?r.d:ymd(new Date())},{n:'full',t:'opt',o:['Não encheu','Encheu o tanque'],v:r?.full?'Encheu o tanque':'Não encheu'}],
+  pv:v=>v.l>0&&v.p!=null?`<b>${R(v.p/v.l)}</b> o litro`:'',check:v=>!(v.l>0)?['l','Faltam os litros.']:v.p==null?['p','Falta o valor.']:v.km==null?['km','Falta o KM.']:!v.d?['d','Escolhe o dia.']:null,
+  done:v=>commit(u=>put('fuel',{id:r?.id||newId('f'),d:v.d,l:v.l,valor:v.p,km:v.km,full:v.full==='Encheu o tanque'},u),'Abastecimento salvo'),del:r&&(()=>commit(u=>drop('fuel',r.id,u),'Abastecimento apagado'))}},
+ exp(id){const r=S.exp.find(x=>x.id===id);return{title:r?'Corrigir gasto':'Lançar gasto',ok:'Salvar',fields:[{n:'t',t:'opt',o:Object.keys(TYPES),v:r?.t||'Lanche'},{n:'p',l:'Valor',t:'rs',v:r?.valor},kmF('km','KM, se quiser',r?.km),{n:'d',l:'Dia',t:'date',v:r?r.d:ymd(new Date())},{n:'n',l:'O que foi, se quiser',t:'text',v:r?.n}],
+  check:v=>!(v.p>0)?['p','Falta o valor.']:!v.d?['d','Escolhe o dia.']:v.t==='Troca de óleo'&&v.km==null?['km','Bota o KM da troca pra eu avisar a próxima.']:null,
+  done:v=>commit(u=>{put('exp',{id:r?.id||newId('e'),d:v.d,t:v.t,valor:v.p,km:v.km,n:v.n.trim()},u);if(v.t==='Troca de óleo'&&v.km>(S.settings.oilLastKm||0)){S.settings.oilLastKm=v.km;S.su=u}},'Gasto salvo'),del:r&&(()=>commit(u=>drop('exp',r.id,u),'Gasto apagado'))}},
+ oil(){const s=S.settings;return{title:'Troca de óleo',ok:'Salvar',fields:[kmF('l','KM da última troca',s.oilLastKm),kmF('e','Trocar a cada, em km',s.oilEvery)],check:v=>v.l==null?['l','Falta o KM da última troca.']:!(v.e>0)?['e','De quantos em quantos km?']:null,done:v=>commit(u=>{s.oilLastKm=v.l;s.oilEvery=v.e;S.su=u},'Óleo atualizado')}},
+ goals(){const s=S.settings;return{title:'Metas',ok:'Salvar',fields:[{n:'p',l:'Piso por km',t:'rs',v:s.piso},{n:'v',l:'Verde por km',t:'rs',v:s.verde},{n:'h',l:'Por hora',t:'rs',v:s.metaH},{n:'m',l:'Bruto por dia',t:'rs',v:s.metaDia||null}],pv:()=>'<span class="mut">Deixa o bruto por dia vazio se não quiser meta diária.</span>',check:v=>!(v.p>0)?['p','Falta o piso.']:!(v.v>v.p)?['v','O verde tem que ser maior que o piso.']:!(v.h>0)?['h','Falta a meta por hora.']:null,done:v=>commit(u=>{Object.assign(s,{piso:v.p,verde:v.v,metaH:v.h,metaDia:v.m||0});S.su=u},'Metas salvas')}},
+ car(){const s=S.settings,c=fuelStats();return{title:'Carro',ok:'Salvar',fields:[{n:'c',l:'Custo por km',t:'rs',v:s.costKm},{n:'k',l:'Tanque, em litros',t:'int',v:s.tank},{n:'n',l:'Carro',t:'text',v:s.car}],pv:()=>c?`<span class="mut">Só de gasolina tá dando ${R(c.ckm)} por km. O resto do custo é desgaste.</span>`:'',check:v=>v.c==null?['c','Falta o custo por km.']:!(v.k>0)?['k','Falta o tamanho do tanque.']:null,done:v=>commit(u=>{Object.assign(s,{costKm:v.c,tank:v.k,car:v.n.trim()});S.su=u},'Carro salvo')}},
+ zones(){const s=S.settings;return{title:'Lugares pra evitar',ok:'Salvar',fields:[{n:'z',l:'Sempre (separa com vírgula)',t:'area',v:s.zonas},{n:'n',l:'Só depois das 21h',t:'area',v:s.noite}],done:v=>commit(u=>{s.zonas=v.z;s.noite=v.n;S.su=u},'Lugares salvos')}},
+ import(){return{title:'Restaurar backup',ok:'Restaurar',body:`<label class="btn" style="margin-bottom:10px">${ic('up')}Escolher arquivo<input type="file" id="file" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0"></label>`,fields:[{n:'j',l:'Ou cola o texto do backup aqui',t:'area'}],check:v=>{try{const o=convert(JSON.parse(v.j));if(!Array.isArray(o.history))throw 0}catch(e){return['j','Isso não parece um backup do Roda Certo.']}},done:v=>{const old=JSON.stringify(S);swap(convert(JSON.parse(v.j)));toast('Backup restaurado',()=>swap(JSON.parse(old)))}}},
+ wipe(){return{title:'Apagar tudo?',ok:'Apagar tudo',danger:1,body:`<p>Some com os turnos, abastecimentos, gastos e ajustes${coll?', neste aparelho e na tua conta':''}. Se tiver dúvida, baixa um backup antes.</p>`,done(){const old=JSON.stringify(S);swap({settings:BASE,history:[],fuel:[],exp:[],shift:null});toast('Tudo apagado',()=>swap(JSON.parse(old)))}}},
+ text(a){return{title:a.t,ok:'Copiar',body:'<p class="mut">Copia tudo e guarda num lugar seguro.</p>',fields:[{n:'j',l:'Texto',t:'area',v:a.s}],done:v=>copy(v.j)}}
+};
+function when(t){let e=at(ymd(new Date()),t);if(e>Date.now()+6e4)e-=864e5;return e}
+const badKm=(k,min,f='km')=>k==null?[f,'Falta o KM.']:k<min?[f,`KM menor que o anterior (${N(min,0)}). Confere no painel.`]:k-min>1500?[f,`Isso dá ${N(k-min,0)} km de uma vez. Confere no painel.`]:null;
+const live=x=>`<div class="nums">${cell(R(x.rkm),'por km',kKm(x.rkm))}${cell(R(x.rh),'por hora',kH(x.rh))}${cell(N(x.km,0)+' km','rodados')}</div>`;
+
+/* ---------- folha com teclado próprio ---------- */
+let cur=null;
+const NUMT={rs:7,dec:5,km:7,int:3,time:4};
+const toRaw=(t,v)=>v==null||v===''?'':t==='rs'||t==='dec'?String(Math.round(v*100)):t==='time'?v.replace(':',''):String(Math.round(v));
+const fromRaw=(t,r)=>{if(t==='time')return/^([01]\d|2[0-3])[0-5]\d$/.test(r)?r.slice(0,2)+':'+r.slice(2):null;if(r==='')return null;return t==='rs'||t==='dec'?+r/100:+r};
+const shown=(t,r)=>t==='rs'?'R$ '+N(+r/100):t==='dec'?N(+r/100)+' L':t==='time'?(r+'____').slice(0,2).replace(/_/g,'–')+':'+(r+'____').slice(2,4).replace(/_/g,'–'):r===''?'0':N(+r,0);
+function vals(){const v={};for(const f of cur.d.fields)v[f.n]=NUMT[f.t]?fromRaw(f.t,cur.v[f.n]):cur.v[f.n];return v}
+function open(k,a,keep){close();const d=F[k]?.(a);if(!d)return;d.fields=d.fields||[];
+ cur={k,a,d,v:{},on:null,fr:true,dirty:!!keep};for(const f of d.fields)cur.v[f.n]=keep?.[f.n]??(NUMT[f.t]?toRaw(f.t,f.v):f.v??'');
+ const first=d.fields.find(f=>NUMT[f.t]),kp=!!first;
+ $('#over').innerHTML=`<div class="ov"><form class="sheet" role="dialog" aria-modal="true" aria-label="${esc(d.title)}" tabindex="-1" novalidate><div class="sh"><h2>${esc(d.title)}</h2><button type="button" data-a="close" aria-label="Fechar">${ic('x')}</button></div><div class="sb">${d.note?`<p class="mid">${d.note}</p>`:''}${d.body||''}<div class="fs">${d.fields.map(f=>
+  f.t==='opt'?`<div class="opts" role="group">${f.o.map(o=>`<button type="button" data-o="${f.n}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:
+  NUMT[f.t]?`<button type="button" class="f ${f.w?'w':''}" data-f="${f.n}"><span>${f.l}</span><b></b></button>`:
+  `<label class="f ${f.w||f.t!=='date'?'w':''}" data-l="${f.n}"><span>${f.l}</span>${f.t==='area'?`<textarea id="x-${f.n}" data-t="${f.n}">${esc(cur.v[f.n])}</textarea>`:`<input id="x-${f.n}" data-t="${f.n}" type="${f.t}" value="${esc(cur.v[f.n])}" autocomplete="off">`}</label>`).join('')}</div><div class="pv" aria-live="polite"></div></div>${kp?`<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" class="t" data-k="c">Limpar</button><button type="button" data-k="0">0</button><button type="button" class="t" data-k="b" aria-label="Apagar">${ic('back')}</button></div>`:''}<div class="act">${d.del?`<button type="button" class="btn line" style="width:64px;flex:none" data-a="del" aria-label="Apagar">${ic('trash')}</button>`:''}${kp?'<button type="button" class="btn" id="next">Próximo</button>':''}<button class="btn ${d.danger?'r':'y'}">${d.ok}</button></div></form></div>`;
+ $('.sheet').focus({preventScroll:true});focusF(first?.n);paint()}
+function close(){cur=null;$('#over').innerHTML=''}
+const nums=()=>cur.d.fields.filter(f=>NUMT[f.t]);
+function focusF(n){cur.on=n||null;cur.fr=true;cur.err=null;document.activeElement?.matches?.('.sheet input,.sheet textarea')&&document.activeElement.blur();$(`[data-f="${n}"]`)?.scrollIntoView({block:'nearest'})}
+function paint(){const d=cur.d;for(const f of d.fields){
+  if(f.t==='opt'){document.querySelectorAll(`[data-o="${f.n}"]`).forEach(b=>{const on=b.dataset.v===cur.v[f.n];b.className=on?'on':'';b.setAttribute('aria-pressed',on)});continue}
+  const er=cur.err?.[0]===f.n,e=$(`[data-f="${f.n}"]`)||$(`[data-l="${f.n}"]`);e.classList.toggle('er',er);
+  if(NUMT[f.t]){const r=cur.v[f.n],on=cur.on===f.n,b=e.querySelector('b');e.classList.toggle('on',on);e.classList.toggle('fr',on&&cur.fr&&r!=='');b.textContent=shown(f.t,r);b.className=r===''?'nil':''}}
+ $('.pv').innerHTML=cur.err?`<span class="err">${cur.err[1]}</span>`:d.pv?.(vals())||'';
+ const nx=$('#next'),l=nums();if(nx)nx.hidden=!l.length||l.at(-1).n===cur.on,nx.style.display=nx.hidden?'none':''}
+function key(k){const f=cur.d.fields.find(x=>x.n===cur.on);if(!f)return;let r=cur.v[f.n];cur.err=null;cur.dirty=true;
+ if(k==='c')r='';else if(k==='b')r=cur.fr?'':r.slice(0,-1);else{if(cur.fr)r='';if(r.length<NUMT[f.t])r+=k;if(f.t!=='time')r=r.replace(/^0+(?=\d)/,'')}
+ if((f.t==='rs'||f.t==='dec')&&+r===0&&k!=='0')r='';
+ cur.fr=false;cur.v[f.n]=r;if(f.t==='time'&&r.length===4&&k!=='b'){const l=nums(),i=l.indexOf(f);if(l[i+1])focusF(l[i+1].n)}paint()}
+function next(){const l=nums(),i=l.findIndex(f=>f.n===cur.on);focusF(l[(i+1)%l.length].n);paint()}
+function submit(){const v=vals(),e=cur.d.check?.(v);if(e){if(nums().some(f=>f.n===e[0]))focusF(e[0]);cur.err=e;paint();$('.pv').scrollIntoView({block:'nearest'});return}const d=cur.d;close();d.done(v)}
+
+/* ---------- avisos e arquivos ---------- */
+let tt=0;
+function toast(m,undo){clearTimeout(tt);const e=$('#say');e.innerHTML=`<div class="toast"><span></span>${undo?'<button>Desfazer</button>':''}</div>`;e.querySelector('span').textContent=m;if(undo)e.querySelector('button').onclick=()=>{e.innerHTML='';close();undo()};tt=setTimeout(()=>e.innerHTML='',undo?7000:2600)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copiado')}catch(e){if(cur?.k!=='text')open('text',{t:'Copiar',s});else toast('Segura no texto e copia na mão')}}
+let dl=null;
+async function file(name,data){try{if(dl){await dl.save({filename:name,data});return}
+ if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return}}catch(e){if(/declin|cancel|denied/i.test(e?.code||''))return}open('text',{t:name,s:data})}
+function csv(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"';return'\ufeff'+[['Dia','Início','Fim','KM inicial','KM final','KM rodados','Horas online','Bruto','R$/km','R$/hora','Lucro estimado','Viagens'],...S.history.slice().sort((a,b)=>a.start-b.start).map(r=>{const x=calc(r.km,r.bruto,r.ms);return[dayOf(r).split('-').reverse().join('/'),hm(r.start),hm(r.end),r.kmStart,r.kmEnd,r.km,...[x.h,x.bruto,x.rkm,x.rh,x.lucro].map(n=>n.toFixed(2).replace('.',',')),r.viagens??'']})].map(l=>l.map(q).join(';')).join('\r\n')}
+function resumo(r){const x=calc(r.km,r.bruto,r.ms);return`${long(dayOf(r))}\n${verdict(x)[1]}\nBruto: ${R(x.bruto)}\nKM: ${N(x.km,0)} (${R(x.rkm)}/km)\nOnline: ${dur(x.ms)} (${R(x.rh)}/h)\nLucro estimado: ${R(x.lucro)}${r.viagens?`\nViagens: ${r.viagens}`:''}`}
+
+/* ---------- rotas e eventos ---------- */
+const V={hoje:['gauge','Hoje',vHoje],historico:['chart','Histórico',vHist],abastecer:['fuel','Tanque',vFuel],despesas:['bill','Despesas',vExp],ajustes:['tune','Ajustes',vSet]};
+const route=()=>{const h=location.hash.slice(1);return V[h]?h:h==='metas'?'ajustes':'hoje'};
+function render(){const r=route();$('#app').innerHTML=V[r][2]();$('#dock').innerHTML=dockHTML();
+ $('#nav').innerHTML=Object.entries(V).map(([k,v])=>`<a href="#${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${ic(v[0])}${v[1]}</a>`).join('')}
+addEventListener('hashchange',()=>{close();render();$('#main').scrollTop=0});
+const act={close,del(){const d=cur.d;close();d.del()},
+ editStart:()=>open('start',true),copy:i=>copy(resumo(S.history.find(r=>r.id===i))),
+ mode(i){mode=i;render()},day(i){mode='dia';ref=i;if(route()!=='historico')location.hash='historico';else render()},
+ step(i){const d=day(ref);if(mode==='mes'){d.setDate(1);d.setMonth(d.getMonth()+ +i)}else d.setDate(d.getDate()+ +i*(mode==='semana'?7:1));ref=ymd(d);render()},
+ backup:()=>file(`roda-certo-${ymd(new Date())}.json`,JSON.stringify(S)),csv:()=>file(`roda-certo-${ymd(new Date())}.csv`,csv())};
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('button,[data-a]');
+ if(t.classList.contains('ov')&&!cur?.dirty)return close();if(!b)return;const d=b.dataset;
+ if(d.k)return key(d.k);if(d.f){focusF(d.f);return paint()}if(d.o){cur.v[d.o]=d.v;cur.dirty=true;cur.err=null;return paint()}if(b.id==='next')return next();
+ if(d.a)act[d.a]?act[d.a](d.i):open(d.a,d.i||undefined)});
+document.addEventListener('submit',e=>{e.preventDefault();submit()});
+document.addEventListener('input',e=>{const n=e.target.dataset?.t;if(n&&cur){cur.v[n]=e.target.value;cur.dirty=true;cur.err=null;paint()}});
+document.addEventListener('focusin',e=>{if(cur&&e.target.dataset?.t){cur.on=null;paint()}});
+document.addEventListener('change',async e=>{if(e.target.id==='file'&&e.target.files[0]){const s=await e.target.files[0].text();if(cur?.k!=='import')return;cur.v.j=s;$('#x-j').value=s;cur.err=null;submit()}});
+document.addEventListener('keydown',e=>{if(!cur||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return close();
+ if(e.target.matches('input,textarea')||!cur.on)return;
+ if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('b');else if(e.key==='Enter'){if(e.target.closest('button')&&!e.target.dataset.f)return;const l=nums();l.at(-1).n===cur.on?submit():next()}else return;e.preventDefault()});
+setInterval(()=>{const c=$('#clk');if(c&&S.shift)c.textContent=dur(online(S.shift,Date.now()))},5000);
+let seen=ymd(new Date());document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=ymd(new Date());if(ref===seen)ref=t;seen=t;render();push()});
+
+render();connect();
+navigator.storage?.persist?.().catch(()=>{});
+window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({mode,ref,f:cur&&cur.dirty?{k:cur.k,a:cur.a,v:cur.v}:null}));
+hot?.ready?.(d=>{if(d?.mode){mode=d.mode;ref=d.ref;render()}if(d?.f)open(d.f.k,d.f.a,d.f.v)});
+}
 </script>
 </body>
 </html>

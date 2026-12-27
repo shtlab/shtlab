@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-aba-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icone-aba-16.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="style.css?v=20261225d">
-<link rel="stylesheet" href="ficha.css?v=20261225d">
-<link rel="stylesheet" href="logo_gto.css?v=20261225d">
-<link rel="stylesheet" href="ranking.css?v=20261225d">
+<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="ficha.css?v=20261227b">
+<link rel="stylesheet" href="logo_gto.css?v=20261227b">
+<link rel="stylesheet" href="ranking.css?v=20261227b">
 </head>
 <body>
 <div class="muro" id="muro"></div>
@@ -34,13 +34,14 @@
 <div id="abre" class="abre mostra">
   <div class="abre-logo">
     <h1 class="logo-img"><img src="logo_gto.png" alt="GTO, Guerra das Tropas Organizadas"></h1>
-    <div class="abre-carga"><div class="carga-poster"><canvas id="abreArte" width="960" height="420"></canvas></div><small>CARREGANDO</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="abreDica"></p></div>
+    <div class="abre-carga"><small>CARREGANDO</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="abreDica"></p></div>
     <div class="abre-aviso" id="avCard"><div id="avCorpo"></div><div class="aviso-aperte"><b class="so-pc">APERTE QUALQUER TECLA PARA CONTINUAR</b><b class="so-movel">TOQUE NA TELA PARA CONTINUAR</b></div></div>
+    <p class="abre-som">CLIQUE NA TELA PRA LIGAR O SOM</p><!-- GTO-fix: (26/12) -->
     <span class="abre-versao">VERSÃO 1.0</span>
   </div>
 </div>
-<!-- GTO-fix: tela de carregamento da partida (cartaz + barra + dica) (23/12) -->
-<div id="carga" class="carga escondido"><div class="abre-carga"><div class="carga-poster"><canvas id="cargaArte" width="960" height="420"></canvas></div><small>CARREGANDO A PARTIDA</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="cargaDica"></p></div></div>
+<!-- GTO-fix: tela de carregamento da partida (logo + barra + dica) (26/12) -->
+<div id="carga" class="carga escondido"><div class="abre-carga"><h1 class="carga-logo"><img src="logo_gto.png" alt="GTO"></h1><small>CARREGANDO A PARTIDA</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="cargaDica"></p></div></div>
 <section id="menu" class="tela">
   <div id="filtro" class="filtro" data-grade="quente"><i class="grao"></i><i class="vinheta"></i><i class="faixa cima"></i><i class="faixa baixo"></i></div>
   <div id="legenda" class="legenda"></div>
@@ -367,8 +368,8 @@
 </section>
 
 <div id="versaoRodape" style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.85;pointer-events:none">versao</div><!-- GTO-fix: rodape de versao preenchido por src/versao.js (2026-12-23) -->
-<script src="texturas_dados.js?v=20261225d"></script>
-<script src="dist/jogo.js?v=20261225d"></script>
+<script src="texturas_dados.js?v=20261227b"></script>
+<script src="dist/jogo.js?v=20261227b"></script>
 
 
 </body>

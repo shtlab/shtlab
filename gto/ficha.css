@@ -869,3 +869,18 @@ html.canhoto[data-entrada=toque] .joy.dica { left: calc(100% - 108px - env(safe-
 html.canhoto[data-entrada=toque] .acoes-toque { right: auto; left: calc(16px + env(safe-area-inset-left)); }
 html.canhoto .acoes-toque .gr { right: auto; left: calc(24px + env(safe-area-inset-left)); }
 html.canhoto .acoes-toque .md, html.canhoto[data-entrada=toque] #tForma { right: auto; left: calc(134px + env(safe-area-inset-left)); }
+
+/* GTO-fix (26/12): abertura so com o logo grande; ao terminar a barra o logo encolhe e o aviso entra em movimento */
+#abre .abre-logo .logo-img { display: block; width: clamp(260px, min(74vw, 80vh), 760px); transition: width .7s cubic-bezier(.3,.9,.3,1); animation: logoChega .7s cubic-bezier(.2,1.2,.4,1) both; }
+#abre.aviso .abre-logo .logo-img { width: clamp(70px, min(14vw, 19vh), 210px); }
+@media (max-height: 460px) { #abre .abre-logo .logo-img { width: min(46vw, 46vh); } #abre.aviso .abre-logo .logo-img { width: 17vh; } }
+#abre.aviso .av-bloco { animation: avisoLinha .5s cubic-bezier(.2,1,.4,1) both; animation-delay: .35s; }
+#abre.aviso .av-bloco + .av-bloco { animation-delay: .6s; }
+#abre.aviso .aviso-aperte { animation: avisoLinha .5s ease-out .9s both; }
+@keyframes logoChega { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes avisoLinha { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+.abre-som { display: none; margin: 0; z-index: 1; font: 400 15px Anton, Impact, sans-serif; letter-spacing: 4px; color: #121212; text-align: center; animation: pulsa 1.1s ease-in-out infinite; }
+body.som-preso #abre:not(.aviso) .abre-som { display: block; }
+/* GTO-fix (26/12): carregamento da partida so com logo e barra, sem cartaz da torcida */
+.carga-logo { width: clamp(220px, min(70vw, 62vh), 640px); margin: 0 auto 22px; }
+.carga-logo img { display: block; width: 100%; height: auto; }

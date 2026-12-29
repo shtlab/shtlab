@@ -876,7 +876,7 @@ html.movel .selo-jogo, html[data-entrada=toque] .selo-jogo { display: none !impo
 .btn-tutorial:hover { transform: rotate(0deg) scale(1.05); }
 /* GTO-fix: aviso discreto pro jogador novo no botão do tutorial (23/12) */
 .btn-tutorial.novo { animation: tutPulsa 1.6s ease-in-out infinite; }
-.btn-tutorial.novo::after { content: 'NOVO POR AQUI? APRENDE EM 1 MINUTO'; position: absolute; top: calc(100% + 10px); right: 0; width: max-content; max-width: min(230px, 70vw); padding: 5px 9px; background: var(--tinta); color: #fff; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 2px; line-height: 1.3; text-align: center; white-space: normal; box-shadow: 3px 3px 0 rgba(0,0,0,.5); pointer-events: none; }
+.btn-tutorial.novo::after { content: 'NOVO POR AQUI?'; position: absolute; top: calc(100% + 10px); right: 0; width: max-content; max-width: min(230px, 70vw); padding: 5px 9px; background: var(--tinta); color: #fff; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 2px; line-height: 1.3; text-align: center; white-space: normal; box-shadow: 3px 3px 0 rgba(0,0,0,.5); pointer-events: none; }
 @keyframes tutPulsa { 50% { transform: rotate(-1.5deg) scale(1.07); } }
 .tour { position: fixed; inset: 0; z-index: 9000; pointer-events: none; }
 .tour.escondido { display: none !important; }
@@ -960,3 +960,29 @@ html.movel .selo-jogo, html[data-entrada=toque] .selo-jogo { display: none !impo
 
 /* GTO-fix: botão FORMAÇÃO no toque, em cima do TROPAS, sem tocar nos outros botões (23/12) */
 html[data-entrada=toque] #tForma { right: calc(134px + env(safe-area-inset-right)); bottom: calc(116px + env(safe-area-inset-bottom)); }
+
+/* ===== treino do tutorial: etapa só passa fazendo (29/12) ===== */
+.tour.treino .tour-bt { display: none; }
+.tour.treino .tour-balao { pointer-events: none; width: min(400px, 90vw); }
+.tour.treino #tourPula { pointer-events: auto; white-space: nowrap; }
+.tour.treino .tour-topo small { font-size: 17px; letter-spacing: 2px; }
+.tour.treino .tour-balao p { margin-bottom: 2px; }
+.tour-balao.espera p { color: #555; }
+.tour-balao.feito { background: var(--tinta); color: #fff; }
+.tour-balao.feito p { font: 400 24px Anton, Impact, sans-serif; letter-spacing: 3px; }
+.tour-balao.feito .tour-topo small, .tour-balao.feito #tourPula { color: #fff; }
+.tour-balao.feito .tour-barra { background: rgba(255,255,255,.25); }
+.tour.treino .tour-anel { animation: tourPulsa 1s ease-in-out infinite; }
+@keyframes tourPulsa { 50% { outline-width: 6px; } }
+.roda .fatia.tour-alvo .tile { outline: 5px solid var(--cor); outline-offset: 3px; animation: tourPulsaT .8s ease-in-out infinite; }
+.roda-hub .ra.tour-alvo { outline: 4px solid var(--cor); outline-offset: 2px; animation: tourPulsaT .8s ease-in-out infinite; }
+@keyframes tourPulsaT { 50% { outline-color: #fff; } }
+html.treino-on #tutBtn, html.treino-on #tTutorial { display: none !important; }
+html.roda-on .tour.treino .tour-topo { flex-wrap: wrap; gap: 2px 10px; }
+.tour.treino .tour-topo small { white-space: nowrap; }
+html.roda-on .tour.treino .tour-balao { left: 10px !important; top: 10px !important; width: min(300px, max(170px, calc((100vw - min(94vh, 540px)) / 2 - 20px))); }
+@media (max-height: 480px) {
+  .tour.treino .tour-balao { width: min(330px, 60vw); padding: 6px 10px 7px; }
+  .tour.treino .tour-balao p { font-size: 13px; line-height: 1.25; }
+  .tour.treino .tour-topo small { font-size: 14px; }
+}

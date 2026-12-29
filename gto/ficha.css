@@ -419,8 +419,8 @@ html:not(.movel) .placar-rivais div { padding: 3px 6px 3px 4px; gap: 6px; }
 /* contagem por classe: só ícone + número, dentro da placa, sob a moral */
 html:not(.movel) .placa-torcida { grid-template-areas: "esc info" "cls cls"; }
 html:not(.movel) .placa-torcida .pt-esc { grid-area: esc; } html:not(.movel) .placa-torcida .pt-info { grid-area: info; }
-html:not(.movel) .placa-torcida #classes { grid-area: cls; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 2px; }
-.placa-torcida .classe { --c: 7px; --b: 2px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 4px; min-height: 34px; min-width: 0; }
+html:not(.movel) .placa-torcida #classes { grid-area: cls; display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 4px; margin-top: 2px; }
+.placa-torcida .classe { --c: 7px; --b: 2px; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 5px 2px; min-height: 34px; min-width: 0; }
 .placa-torcida .classe svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
 .placa-torcida .classe i { font: 400 17px Anton, Impact, sans-serif; color: inherit !important; min-width: 0; }
 .placa-torcida .classe.vazia { --fill: var(--kit-escuro); --txt: #2a2a2c; }
@@ -656,18 +656,6 @@ html.movel .moral::before { inset: 1.5px; }
 #vSelecao.confirma #ajMais.escondido { display: block !important; }
 #vSelecao.confirma #bAjuste { display: none; }
 #vSelecao.confirma .sel-base .carrossel, #vSelecao.confirma .sel-base .seta { display: none; }
-#vSelecao .sel-resumo { flex: 1; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 4px 6px; color: var(--tinta); scrollbar-width: thin; }
-#vSelecao .sel-resumo h4 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 3px; font-size: 22px; margin: 4px 0 10px; border-bottom: 3px solid var(--tinta); }
-#vSelecao .sel-resumo .res-vs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-#vSelecao .sel-resumo .res-vs > div, #vSelecao .sel-resumo .res-riv span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 120px; text-align: center; }
-#vSelecao .sel-resumo .res-riv { display: flex; flex-wrap: wrap; gap: 10px; flex-direction: row; max-width: none; }
-#vSelecao .sel-resumo img { width: 64px; height: 80px; object-fit: contain; }
-#vSelecao .sel-resumo b { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 14px; }
-#vSelecao .sel-resumo em { font-style: normal; font-family: Anton, Impact, sans-serif; font-size: 28px; }
-#vSelecao .sel-resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; font-size: 13px; }
-#vSelecao .sel-resumo dt { font-weight: 900; letter-spacing: 2px; font-size: 10px; opacity: .65; align-self: center; }
-#vSelecao .sel-resumo dd { margin: 0; font-weight: 800; }
-#vSelecao .sel-resumo .res-dica { font-size: 12px; opacity: .75; margin: 0; }
 
 /* ====================================================================
    GTO-fix (23/12) HUD v4: mais compacta, minimapa com moldura de cartaz, legenda do controle nova, HUD que some inteira
@@ -677,6 +665,10 @@ html.hud-off #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(
 #hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: pointer; pointer-events: auto; transition: opacity .15s; }
 #hudVolta:hover, #hudVolta:focus-visible { opacity: 1; }
 html.hud-off #hudVolta { display: block; }
+/* cena do fim da partida: nada na frente, so a faixa de quem venceu (29/12) */
+html.cena-fim #hud > *:not(#banner) { display: none !important; }
+#banner span:empty { display: none; }
+html.cena-fim.cena-fim body #banner.banner { top: auto !important; bottom: calc(5vh + env(safe-area-inset-bottom)) !important; } /* embaixo: nao tapa o rosto de quem ta em destaque */
 html.hud-off #padMenu { opacity: 1; }
 .pausa-h { margin: 10px 0 4px; }
 
@@ -711,7 +703,7 @@ html:not(.movel) .dock .classe { padding: 7px 9px; }
 
 /* --- minimapa: moldura de cartaz colado (tinta + faixa na cor da torcida + etiqueta) --- */
 html:not(.movel) .quadro-radar { padding: 20px 9px 9px; background: #131313; clip-path: none; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.5)); transform: rotate(.6deg); }
-html:not(.movel) .quadro-radar::before { content: 'RADAR DA CIDADE'; position: absolute; left: 9px; top: 4px; color: #f1f1ee; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 2.5px; line-height: 1; }
+html:not(.movel) .quadro-radar::before { content: 'RADAR'; position: absolute; left: 9px; top: 4px; color: #f1f1ee; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 2.5px; line-height: 1; }
 html:not(.movel) .quadro-radar::after { content: ''; position: absolute; right: 9px; top: 6px; width: 34px; height: 7px; background: var(--acc); }
 html:not(.movel) .quadro-radar #radar { width: 176px; height: 176px; outline: 3px solid var(--acc); outline-offset: 0; }
 html:not(.movel) .fase { right: calc(var(--M) + 176px + 18px + 14px); }
@@ -783,7 +775,7 @@ html.movel .fase { background: #131313; color: #f1f1ee; } html.movel .fase b, ht
   .legenda { bottom: calc(4vh + 24px); }
   .legenda span { font-size: 10px; letter-spacing: 1px; }
   #vInicio .titulo .logo-img { width: min(118px, 28vh); }
-  #vInicio .titulo .picho { font-size: 18px; right: -105px; bottom: 16px; }
+  #vInicio .titulo .picho { font-size: 16px; right: -88px; bottom: 16px; }
   #vInicio .botoes-menu { width: 300px; margin-top: 6px; gap: 5px; }
   #vInicio .bm { min-height: 42px; padding: 4px 24px 3px 14px; }
   #vInicio .bm b { font-size: 19px; line-height: 1.1; }
@@ -884,3 +876,68 @@ body.som-preso #abre:not(.aviso) .abre-som { display: block; }
 /* GTO-fix (26/12): carregamento da partida so com logo e barra, sem cartaz da torcida */
 .carga-logo { width: clamp(220px, min(70vw, 62vh), 640px); margin: 0 auto 22px; }
 .carga-logo img { display: block; width: 100%; height: auto; }
+
+/* avisos nunca cobrem o placar (rivais em cima, placar do jogo logo abaixo): banner e lista descem; FPS vai pro rodapé (main.js) */
+html:not(.movel) body #banner.banner { top: 122px !important; }
+html:not(.movel) body #feed.feed { top: 190px !important; }
+html.movel body #banner.banner, html[data-entrada=toque] body #banner.banner { top: calc(108px + env(safe-area-inset-top)) !important; }
+html.movel body #feed.feed, html[data-entrada=toque] body #feed.feed { top: calc(170px + env(safe-area-inset-top)) !important; }
+
+/* ===== GTO-fix (29/12): menus mais leves ===== */
+.bm { display: flex; flex-direction: column; justify-content: center; } .bm small:empty { display: none; }
+/* ajuste em linha: nome na esquerda, opções na direita */
+.aj-l { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; margin: 6px 0; }
+.aj-l > span { font: 400 15px Anton, Impact, sans-serif; letter-spacing: 1px; } .aj-l > div { display: flex; gap: 6px; }
+.aj-rola { min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; padding-right: 4px; } .aj-rola > * { flex: none; }
+#vAjustes .painel { overflow: hidden; } #vAjustes .painel > .voltar, #vAfinidade .afin-rodape { position: relative !important; bottom: auto !important; flex: none; }
+.tq-aj { margin-top: 4px; }
+/* pausa: ajustes num bloco só; no fim de jogo ficam só o resultado e os botões */
+.pausa-aj { display: flex; flex-direction: column; gap: 4px; } #pausa.fim .pausa-aj { display: none; }
+@media (max-height: 520px) {
+  #pausa .caixa .pausa-aj { grid-column: 2; grid-row: 2 / span 9; align-self: start; }
+  #pausa .caixa .botao, #pausa .caixa .botao-grande { align-self: start; }
+  #pausa.fim .caixa { grid-template-columns: 1fr; width: min(420px, 92vw); } #pausa.fim .caixa > * { grid-column: 1 !important; }
+  .aj-l { margin: 2px 0; } .aj-l > span { font-size: 13px; } .aj-l .chip { font-size: 12px; padding: 6px 9px; }
+  /* afinidade: só a grade rola; a escolha da relação e o VOLTAR ficam sempre à vista */
+  #vAfinidade .painel.afin { overflow: hidden; } #vAfinidade .painel.afin > .afin-grade { flex: 1 1 auto; min-height: 0; overflow-y: auto; grid-template-rows: none; grid-auto-rows: 66px; align-content: start; padding: 4px; }
+  #vAfinidade .afin-menu.oculto { display: none; }
+}
+/* seleção: os ajustes da partida só aparecem no passo de confirmar (antes repetiam nos passos 1 e 2) */
+#vSelecao:not(.confirma) .sel-ajustes { display: none; }
+/* atalhos: o papel tava transparente e não dava pra ler */
+#hud .ajuda { background: var(--papel) var(--ruido) !important; padding: 10px 14px; font-size: 13px; line-height: 2; z-index: 8; max-width: calc(100vw - 20px); }
+#hud .ajuda kbd { font-size: 11px; letter-spacing: .5px; padding: 1px 6px; margin-left: 10px; } #hud .ajuda p > kbd:first-child { margin-left: 0; }
+/* versão só no menu principal */
+#versaoRodape { display: none; } body.em-menu:has(#vInicio:not(.escondido)):not(:has(#abre.mostra)):not(:has(#menu.escondido)) #versaoRodape { display: block; }
+.ag i:empty { background: none; padding: 0; }
+#pausa.fim #tTutorial { display: none !important; }
+/* GTO-fix (29/12): passo de confirmar sem o papel da esquerda, título no meio do espaço livre */
+#vSelecao.confirma .sel-base { display: none; }
+#vSelecao.confirma .sel-topo, #vSelecao.confirma .dica-teclas.sel { left: calc((100vw - min(350px, 30vw) - 28px) / 2); }
+#vSelecao.confirma .sel-topo { max-width: min(620px, calc(100vw - min(350px, 30vw) - 60px)); }
+html.movel #vSelecao.confirma .sel-topo { left: calc((100vw - min(350px, 30vw) - 28px) / 2); }
+#vSelecao.confirma .sel-topo span { display: block; overflow-wrap: anywhere; }
+/* GTO-fix (29/12): Copa com a chave inteira, do primeiro jogo até a final */
+#torneioConteudo .chave { flex: 1; min-height: 0; overflow: auto; align-items: stretch; gap: 0 20px; padding: 0 4px 4px; scrollbar-width: thin; }
+.coluna-k { display: flex; flex-direction: column; min-width: 0; }
+.coluna-k h3 { position: sticky; top: 0; z-index: 2; margin: 0 0 4px; padding: 2px 6px; background: var(--papel2); border-bottom: 3px solid rgba(0,0,0,.25); white-space: nowrap; }
+.coluna-k.agora h3 { border-bottom-color: var(--tema, var(--cor)); }
+.vaga { flex: 1; display: flex; align-items: center; position: relative; min-height: 50px; }
+.vaga > .jogo { width: 100%; margin: 2px 0; padding: 3px 6px; box-sizing: border-box; background: rgba(0,0,0,.06); }
+.chave .jogo div { align-items: center; justify-content: flex-start; gap: 4px; line-height: 1.25; }
+.chave .jogo div span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chave .jogo div.v { color: inherit; font-weight: 900; } .chave .jogo div.fora { opacity: .5; }
+.chave .jogo img { width: 14px; height: 17px; margin: 0; flex: none; }
+.chave .jogo.eu { outline: none; box-shadow: inset 5px 0 0 var(--tema, var(--cor)); background: rgba(0,0,0,.14); padding-left: 11px; }
+.chave .jogo.aberto { background: none; border: 2px dashed rgba(0,0,0,.25); padding: 9px 6px; text-align: center; opacity: .6; }
+.coluna-k:not(:last-child) .vaga::after { content: ''; position: absolute; right: -11px; width: 10px; height: 50%; border-right: 2px solid rgba(0,0,0,.3); }
+.coluna-k:not(:last-child) .vaga:nth-of-type(odd)::after { top: 50%; border-top: 2px solid rgba(0,0,0,.3); }
+.coluna-k:not(:last-child) .vaga:nth-of-type(even)::after { bottom: 50%; border-bottom: 2px solid rgba(0,0,0,.3); }
+.coluna-k:not(:first-child) .vaga::before { content: ''; position: absolute; left: -10px; top: 50%; width: 10px; border-top: 2px solid rgba(0,0,0,.3); }
+@media (max-height: 520px) {
+  #torneio .caixa-larga { height: 94vh; padding: 12px 16px; gap: 6px; } #torneio .tor-topo h2 { font-size: 24px; }
+  #torneio .botoes-tor button { font-size: 16px; padding: 6px 14px; }
+  .chave .jogo { font-size: 10.5px; } #torneio .fita { display: none; }
+}
+@media (min-height: 700px) { .chave .jogo { font-size: 13px; } .chave .jogo img { width: 16px; height: 20px; } }
+#pergunta .caixa h2 { padding-bottom: 12px; font-size: 46px; }

@@ -44,9 +44,6 @@
 @media (min-height: 521px) and (max-height: 820px) { #pausa .caixa { max-height: 98vh; overflow: auto; gap: 6px; padding: 16px 24px; } #pausa .caixa h2 { font-size: 38px; } }
 
 /* jogar online em destaque */
-#vInicio .bm.bm-online { --fill: var(--sel-fill); --txt: var(--sel-txt); }
-#vInicio .bm.bm-online b, #vInicio .bm.bm-online small { color: var(--sel-txt); opacity: 1; }
-#vInicio .bm.bm-online:hover { --fill: #3a3a3a; }
 .rk .rk-jogar.botao { flex: none; width: 100%; margin: 0; --fill: var(--sel-fill); --txt: var(--sel-txt); font-size: 20px; }
 .rk .rk-jogar.botao:disabled { --fill: var(--kit-escuro); --txt: #2a2a2c; cursor: default; }
 .rk-regra { text-align: center; }

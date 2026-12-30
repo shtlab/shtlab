@@ -661,7 +661,7 @@ html.movel .moral::before { inset: 1.5px; }
    GTO-fix (23/12) HUD v4: mais compacta, minimapa com moldura de cartaz, legenda do controle nova, HUD que some inteira
    ==================================================================== */
 /* --- esconder a HUD: some tudo, fica só o jogo. Roda de ordens e controles de toque continuam (senão não dá pra jogar) --- */
-html.hud-off #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(#hudVolta):not(#caixaSel):not(#tropasToque) { display: none !important; }
+html.hud-off:not(.cena-fim) #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(#hudVolta):not(#caixaSel):not(#tropasToque) { display: none !important; }
 #hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: pointer; pointer-events: auto; transition: opacity .15s; }
 #hudVolta:hover, #hudVolta:focus-visible { opacity: 1; }
 html.hud-off #hudVolta { display: block; }

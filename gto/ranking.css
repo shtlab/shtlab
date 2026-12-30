@@ -53,3 +53,29 @@
 #menu #vRanking { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; box-sizing: border-box; }
 #menu #vRanking.escondido { display: none; }
 #menu #vRanking .painel.largo.rk { max-height: 100%; }
+
+/* CARTAZ v2 (29/12): mesma folha rasgada e retícula do menu, na cor da torcida (--mc). O painel vira a camada da cor
+   e o papel fica por cima, então a cor aparece no rasgo da direita. Tudo preso no #vRanking. */
+#vRanking { --cr: var(--mc, #c4161f); }
+#vRanking .painel.largo.rk { background: none; clip-path: none; isolation: isolate; overflow: visible; padding: 20px 46px 20px 26px; }
+#vRanking .rk > .fita, #vRanking .rk::before { content: ''; display: block; position: absolute; inset: 0; width: auto; height: auto; transform: none; box-shadow: none; pointer-events: none; }
+#vRanking .rk > .fita { z-index: -3; background: var(--cr);
+  clip-path: polygon(0 1%, 20% 0, 45% 1%, 70% 0, 98.5% 1%, 99.5% 9%, 98.4% 17%, 100% 26%, 98.6% 35%, 99.8% 45%, 98.3% 54%, 99.6% 63%, 98.5% 73%, 100% 82%, 98.6% 91%, 99.5% 99%, 72% 100%, 45% 99%, 20% 100%, 0 99%); }
+#vRanking .rk::before { z-index: -2; right: 14px; background: var(--papel2) var(--ruido);
+  clip-path: polygon(0 1%, 6% 0, 14% 1.4%, 24% 0, 36% 1.2%, 48% 0, 60% 1.4%, 73% 0, 86% 1.2%, 97.6% 0, 98.8% 7%, 97.5% 15%, 99.3% 24%, 97.8% 33%, 99.5% 43%, 97.6% 52%, 98.9% 61%, 97.5% 71%, 99.4% 80%, 97.8% 89%, 98.8% 100%, 86% 98.8%, 72% 100%, 58% 98.6%, 44% 100%, 30% 98.8%, 16% 100%, 7% 98.7%, 0 100%); }
+#vRanking .rk::after { right: 40px; bottom: 9px; } /* os pontos vêm do pontilhado.css */
+#vRanking .rk h2 { text-align: left; border: 0; padding: 0; margin: 0; font-size: clamp(26px, 5.4vh, 42px); line-height: 1.1; }
+#vRanking .rk-lista { background: rgba(255,255,255,.72); }
+/* a mesma pincelada do CONTINUAR no botão que leva pra partida */
+#vRanking .rk-jogar.botao { clip-path: none !important; background: none !important; color: var(--mc-txt, #fff) !important; font-size: clamp(20px, 3.6vh, 27px); min-height: 48px; }
+#vRanking .rk-jogar.botao::after { display: none; }
+#vRanking .rk-jogar.botao::before { inset: 0; background: var(--cr);
+  clip-path: polygon(0 18%, 3% 6%, 22% 9%, 48% 0, 74% 7%, 96% 2%, 100% 14%, 97.5% 30%, 99.5% 46%, 96% 62%, 98.5% 80%, 93% 95%, 70% 91%, 44% 100%, 20% 93%, 2% 98%, 1% 70%, 2.5% 48%, .5% 34%); }
+#vRanking .rk-jogar.botao:hover::before, #vRanking .rk-jogar.botao:focus::before { background: var(--tinta); }
+#vRanking .rk-jogar.botao:hover, #vRanking .rk-jogar.botao:focus { color: #fff !important; }
+#vRanking .rk-jogar.botao:disabled { color: #2a2a2c !important; } #vRanking .rk-jogar.botao:disabled::before { background: var(--kit-escuro); }
+@media (max-height: 520px) {
+  #vRanking .painel.largo.rk { padding: 10px 34px 10px 16px; } #vRanking .rk h2 { font-size: 22px; }
+  #vRanking .rk-jogar.botao { font-size: 17px; min-height: 44px; }
+}
+@media (max-height: 520px) { #vRanking .rk-eu b { font-size: 17px; } #vRanking .rk-eu img { width: 36px; height: 36px; } } /* nome de 16 letras numa linha só */

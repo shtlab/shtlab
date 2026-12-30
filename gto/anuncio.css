@@ -1,0 +1,26 @@
+/* anúncio entre as partidas (src/anuncio.js) */
+.anuncio { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(10,10,10,.93); }
+.an-caixa { width: min(860px, 100%, calc((100vh - 170px) * 16 / 9)); min-width: min(300px, 100%); display: flex; flex-direction: column; background: #e4e3df; color: #141210; border: 3px solid #141210; }
+.an-topo { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 12px; font: 700 13px Archivo, sans-serif; }
+.an-rot { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; }
+.an-tempo { margin-left: auto; font-variant-numeric: tabular-nums; }
+.an-x { position: relative; width: 44px; height: 44px; flex: none; background: #141210; color: #fff; }
+.an-x::before, .an-x::after { content: ''; position: absolute; left: 11px; top: 20px; width: 22px; height: 4px; background: currentColor; transform: rotate(45deg); }
+.an-x::after { transform: rotate(-45deg); }
+.an-x:disabled { opacity: .25; cursor: default; }
+.an-x:focus-visible, .an-ir:focus-visible, .an-banner:focus-visible { outline: 3px solid #d4202a; outline-offset: 2px; }
+.an-banner { container-type: inline-size; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #141210; text-decoration: none; }
+.an-banner img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.an-arte { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqw; padding: 2cqw; text-align: center; color: #fff; background: linear-gradient(#141210 0 33.3%, #f1efe9 33.3% 66.6%, #c4161f 66.6%); }
+.an-arte b { font: 400 9.5cqw/1 Anton, Impact, sans-serif; text-transform: uppercase; color: #141210; overflow-wrap: anywhere; }
+.an-arte span { font: 700 max(12px, 2.8cqw) Archivo, sans-serif; color: #141210; }
+.an-barra { height: 8px; background: #b9b7b0; } .an-barra i { display: block; height: 100%; width: 0; background: #c4161f; transition: width .1s linear; }
+.an-ir { padding: 10px; text-align: center; background: #141210; color: #fff; text-decoration: none; font: 400 20px Anton, Impact, sans-serif; letter-spacing: 1px; }
+.an-pe { padding: 8px 12px; text-align: center; font: 700 13px Archivo, sans-serif; }
+
+/* retícula e cor da torcida, igual ao menu (29/12) */
+.anuncio { --cr: var(--mc, #c4161f); }
+.an-caixa { position: relative; background: #f1f1ee; border-bottom: 10px solid var(--cr); }
+.an-barra i { background: var(--cr); }
+.an-x:focus-visible, .an-ir:focus-visible, .an-banner:focus-visible { outline-color: var(--cr); }
+.an-caixa.pontilhado::after { opacity: .22; } /* o rodapé tem texto em cima dos pontos */

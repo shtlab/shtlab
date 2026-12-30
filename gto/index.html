@@ -16,10 +16,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-aba-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icone-aba-16.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="style.css?v=20261230b">
-<link rel="stylesheet" href="ficha.css?v=20261230b">
-<link rel="stylesheet" href="logo_gto.css?v=20261230b">
-<link rel="stylesheet" href="ranking.css?v=20261230b">
+<link rel="stylesheet" href="style.css?v=20261230i">
+<link rel="stylesheet" href="ficha.css?v=20261230i">
+<link rel="stylesheet" href="logo_gto.css?v=20261230i">
+<link rel="stylesheet" href="ranking.css?v=20261230i">
+<link rel="stylesheet" href="login.css?v=20261230i">
+<link rel="stylesheet" href="anuncio.css?v=20261230i">
+<link rel="stylesheet" href="menu.css?v=20261230i">
+<link rel="stylesheet" href="pontilhado.css?v=20261230i">
 </head>
 <body>
 <div class="muro" id="muro"></div>
@@ -47,6 +51,7 @@
   <div id="legenda" class="legenda"></div>
   <!-- abertura: título + botões grandes, as cutscenes rolam no fundo -->
   <div id="vInicio" class="vista">
+    <div class="folha" aria-hidden="true"><i class="folha-cor"></i><i class="folha-papel"></i></div>
     <header class="cartaz titulo">
       <span class="fita f1"></span><span class="fita f2"></span>
       <small id="versaoTopo">VERSÃO</small>
@@ -54,8 +59,8 @@
       <p class="picho" id="picho">bonde formado</p>
     </header>
     <nav class="botoes-menu">
-      <button id="bNovo" class="bm"><b>NOVO JOGO</b><small>campanha</small></button>
-      <button id="bContinuar" class="bm"><b>CONTINUAR</b><small id="subCont"></small></button>
+      <button id="bContinuar" class="bm forte escondido"><img id="contEscudo" alt=""><b>CONTINUAR</b><small id="subCont"></small></button>
+      <button id="bNovo" class="bm"><b>NOVO JOGO</b></button>
       <button id="bModos" class="bm"><b>MODO DE JOGO</b></button>
       <button id="bAjustes" class="bm"><b>AJUSTES</b></button>
     </nav>
@@ -357,6 +362,7 @@
     <button id="pReiniciar" class="botao">REINICIAR</button>
     <button id="tTutorial" class="botao so-toque">TUTORIAL</button>
     <button id="pMenu" class="botao">MENU PRINCIPAL</button>
+    <button id="pCartaz" class="pt-cartaz escondido" type="button">BAIXAR CARTAZ</button>
     <div class="pausa-aj"><!-- GTO-fix: ajustes da pausa num bloco só; somem no fim de jogo (29/12) -->
       <div class="aj-l"><span>HUD</span><div><button class="chip" data-hud="on" type="button">LIGADA</button><button class="chip" data-hud="off" type="button">ESCONDIDA</button></div></div>
       <div class="aj-l"><span>MÚSICA NA PARTIDA</span><div><button class="chip" data-muspartida="on" type="button">LIGADA</button><button class="chip" data-muspartida="off" type="button">DESLIGADA</button></div></div>
@@ -373,9 +379,9 @@
 </section>
 
 <div id="versaoRodape" style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.85;pointer-events:none">versao</div><!-- GTO-fix: rodape de versao preenchido por src/versao.js (2026-12-23) -->
-<script src="texturas_dados.js?v=20261230b"></script>
-<script src="materiais_dados.js?v=20261230b"></script>
-<script src="dist/jogo.js?v=20261230b"></script>
+<script src="texturas_dados.js?v=20261230i"></script>
+<script src="materiais_dados.js?v=20261230i"></script>
+<script src="dist/jogo.js?v=20261230i"></script>
 
 
 </body>

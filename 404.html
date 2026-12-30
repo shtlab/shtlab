@@ -8,6 +8,13 @@
 <script>
 // O GitHub Pages diferencia maiúscula de minúscula: /GTO, /Gto e afins caem aqui e vão pro jogo.
 (() => {
+  // Loja: recarregar numa tela de dentro (sacola, produto, pedido) volta pra loja na mesma tela.
+  const l = location.pathname.match(/^\/lariacessorios(\/.*)?$/i);
+  if (l) {
+    const t = (l[1] || '').replace(/^\/+|\/+$/g, '');
+    if (t || location.pathname !== '/lariacessorios/') location.replace('/lariacessorios/' + (t ? '?tela=' + encodeURIComponent(t) : ''));
+    return;
+  }
   const m = location.pathname.match(/^\/(gto|arenadastorcidas)(\/.*)?$/i);
   if (!m) return;
   const novo = '/gto' + (m[1].toLowerCase() === 'gto' ? (m[2] || '/').toLowerCase() : '/');

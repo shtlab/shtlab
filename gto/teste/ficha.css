@@ -743,7 +743,7 @@ html.roda-on #legendaPad.pad-leg { display: none !important; }
 
 /* GTO-fix: celular: cards da campanha rolam em vez de ficar um em cima do outro (23/12) */
 @media (max-width: 900px), (max-height: 520px) {
-  .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; grid-template-areas: "prox tabela" "jornal tabela" "agenda top"; overflow: auto; padding: 10px 14px; gap: 10px; }
+  .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; grid-template-areas: "prox tabela" "jornal tabela" "agenda tabela"; overflow: auto; padding: 10px 14px; gap: 10px; }
   .pn { min-height: 0; }
 }
 @media (max-height: 520px) {

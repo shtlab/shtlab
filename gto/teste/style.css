@@ -746,7 +746,7 @@ html.movel body #feed.feed, html[data-entrada=toque] body #feed.feed { top: 100p
 .hub-id b { font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: clamp(24px, 3.4vw, 40px); line-height: 1.05; color: var(--tinta); text-shadow: 2px 2px 0 var(--hc); }
 .hub-id span { font-weight: 900; letter-spacing: 2px; font-size: 12px; }
 .hub-logo { height: 54px; object-fit: contain; }
-.hub-grid { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 14px 20px; grid-template-columns: 1fr 1fr 1.1fr; grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "prox tabela jornal" "agenda top jornal"; }
+.hub-grid { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 14px 20px; grid-template-columns: 1fr 1fr 1.1fr; grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "prox tabela jornal" "agenda tabela jornal"; }
 .pn { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: rgba(255,255,255,.4); border: 2px solid var(--tinta); }
 .pn h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 2px; font-size: 14px; padding: 6px 12px 4px; background: var(--tinta); color: var(--papel); border-left: 8px solid var(--hc); }
 .pn-c { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent; }
@@ -769,7 +769,10 @@ html.movel body #feed.feed, html[data-entrada=toque] body #feed.feed { top: 100p
 .hub-tab td.nome img { width: 14px; height: 17px; vertical-align: middle; margin-right: 6px; object-fit: contain; }
 .hub-tab tr.z-titulo td.pos { border-left-color: #d9a400; } .hub-tab tr.z-liberta td.pos { border-left-color: #2b6fb8; } .hub-tab tr.z-rebaixa td.pos { border-left-color: #c81e1e; }
 .hub-tab tr.eu td { background: var(--hc); color: var(--hc-txt); }
-.pn-tabela .hub-tab td:nth-child(6), .pn-tabela .hub-tab td:nth-child(7), .pn-tabela .hub-tab td:nth-child(8), .pn-tabela .hub-tab th:nth-child(6), .pn-tabela .hub-tab th:nth-child(7), .pn-tabela .hub-tab th:nth-child(8) { display: none; }
+.pn-tabela .hub-tab:not(.tor) td:nth-child(n+6):nth-child(-n+8), .pn-tabela .hub-tab:not(.tor) th:nth-child(n+6):nth-child(-n+8) { display: none; }
+.hub-tab.tor th:nth-child(n+3), .hub-tab.tor td:nth-child(n+3) { text-align: right; }
+.hub-tab.tor { font-size: 10px; } .hub-tab.tor th { letter-spacing: 0; } .hub-tab.tor th, .hub-tab.tor td { padding: 2px 2px; } .hub-tab.tor td.pos { width: 18px; } .hub-tab.tor td.nome img { width: 11px; height: 14px; margin-right: 3px; }
+.pn-tabela .abas button { letter-spacing: 0; padding-left: 1px; padding-right: 1px; flex: 1 1 auto; }
 .hub .seta-pos { font-size: 9px; } .hub .seta-pos.sobe { color: #1f8a4c; } .hub .seta-pos.desce { color: #c81e1e; } .hub .seta-pos.igual { opacity: .3; } .hub-tab tr.eu .seta-pos { color: inherit; }
 .hub .zonas { display: flex; gap: 10px; margin-top: 8px; font-size: 9px; font-weight: 900; letter-spacing: .5px; flex-wrap: wrap; }
 .hub .zonas span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; background: currentColor; }
@@ -808,7 +811,7 @@ html.movel body #feed.feed, html[data-entrada=toque] body #feed.feed { top: 100p
 .hub-pe .botao:first-child { margin-right: auto; }
 .hub-pe .botao-grande { margin: 0; font-size: 28px; padding: 8px 26px 6px; }
 .hub-pe .botao { font-size: 16px; padding: 8px 16px; }
-@media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "prox prox" "tabela jornal" "tabela top" "agenda agenda"; overflow: auto; } .pn { min-height: 220px; } }
+@media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "prox prox" "tabela jornal" "tabela agenda"; overflow: auto; } .pn { min-height: 220px; } }
 
 /* ===== MENU CENTRALIZADO · cards sem texto vazando ===== */
 #vInicio, #vModos, #vAjustes, #vAfinidade { display: flex; flex-direction: column; align-items: center; justify-content: center; }

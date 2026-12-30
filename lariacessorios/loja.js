@@ -19,7 +19,7 @@
   if (tela && /^[a-z0-9\/-]+$/i.test(tela)) history.replaceState(history.state, "", base + "/" + tela);
   const esgotado = p => p.tamanhos.length > 0 && !p.tamanhos.some(t => t.tem);
   const vende = p => p.situacao === "ativo" && p.tamanhos.some(t => t.tem);
-  const recado = p => p.situacao === "em_breve" ? "Em breve" : p.situacao === "encerrado" ? "Vendas encerradas" : esgotado(p) ? "Esgotado" : !p.tamanhos.length ? "Indisponível" : p.tipo === "pre_venda" ? "Pré-venda" + (p.previsao ? ", previsão " + dia(p.previsao) : "") : p.promo || null;
+  const recado = p => p.situacao === "em_breve" ? "Em breve" : p.situacao === "encerrado" ? "Vendas encerradas" : esgotado(p) ? voz("Esgotado", "Esgotada") : !p.tamanhos.length ? "Indisponível" : p.tipo === "pre_venda" ? "Pré-venda" + (p.previsao ? ", previsão " + dia(p.previsao) : "") : p.promo || null;
   // Opções do produto: nenhuma (["Único"]), uma ("M") ou duas ("Preto / M"). Cada combinação pode ter preço próprio.
   const nomes = p => p.opcoes || ["Tamanho"], valores = (p, t) => nomes(p).length > 1 ? t.split(" / ") : [t];
   const custa = (p, t) => t && t.preco || p.preco, menor = p => { const v = p.tamanhos.filter(t => t.tem).concat(p.tamanhos.some(t => t.tem) ? [] : p.tamanhos).map(t => custa(p, t)); return v.length ? [Math.min(...v), Math.max(...v)] : [p.preco, p.preco]; };
@@ -205,7 +205,8 @@
   const grade = lista => el("ul", { className: "grade n4" }, lista.map(p => el("li", {}, cartao(p))));
   const abertas = () => (history.state && history.state.abertas) || [];
   function secao(c, i) {
-    const l = c ? dados.produtos.filter(p => p.categoria === c) : dados.produtos, resto = l.slice(PRIMEIRAS), ul = grade(l.slice(0, PRIMEIRAS)), nome = (c || "peças").toLowerCase();
+    const l = [...(c ? dados.produtos.filter(p => p.categoria === c) : dados.produtos)].sort((a, b) => esgotado(a) - esgotado(b)), // esgotadas vão pro fim
+      resto = l.slice(PRIMEIRAS), ul = grade(l.slice(0, PRIMEIRAS)), nome = (c || "peças").toLowerCase();
     const sec = el("section", { className: "vit", id: "c-" + i });
     const botao = resto.length > 0 && el("button", { type: "button", className: "bt leve ver" }), atalho = resto.length > 0 && el("button", { type: "button", className: "menos", hidden: true }, "ver menos");
     const mostrar = (aberta, anima) => {
@@ -313,6 +314,8 @@
       return d;
     };
     if (delicado()) {
+      // Esgotada: no lugar de comprar, a cliente pede pra ser avisada. O link vai junto porque há peças de nome parecido.
+      if (p.situacao === "ativo" && esgotado(p) && loja.whatsapp) corpo.splice(corpo.indexOf(tams), 0, fora(zap(`Olá! Gostaria de ser avisada quando a peça "${p.nome}" chegar. ${location.href}`), { className: "bt avise" }, icone("whatsapp"), "Me avise quando chegar"));
       corpo.unshift(p.categoria && el("p", { className: "sobretitulo" }, p.categoria));
       corpo.push(loja.whatsapp && fora(zap(`Olá! Gostaria de tirar uma dúvida sobre a peça "${p.nome}" (${reais(menor(p)[0])}).`), { className: "bt leve" }, icone("whatsapp"), "Tire sua dúvida no WhatsApp"),
         el("div", { className: "dobras" },

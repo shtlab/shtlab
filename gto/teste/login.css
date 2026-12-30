@@ -1,0 +1,67 @@
+/* login na abertura (src/login.js) */
+.login { position: fixed; inset: 0; z-index: 90000; background: #0b0b0c; overflow: hidden; color: #121212; user-select: text; transition: opacity .24s; }
+.login.sai { opacity: 0; pointer-events: none; }
+.lg-foto { position: absolute; inset: -3%; background: url(login_fundo.jpg) 30% 60% / cover; animation: lgAnda 24s ease-in-out infinite alternate; }
+.lg-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,9,.12) 35%, rgba(8,8,9,.72)); }
+@keyframes lgAnda { from { transform: scale(1) translateX(-1%); } to { transform: scale(1.06) translateX(1.2%); } }
+.lg-marca { position: absolute; left: 4vw; bottom: 5vh; width: min(30vw, 400px); transform: rotate(-2deg); animation: lgCola .42s cubic-bezier(.2,1.3,.4,1) both; }
+.lg-marca img { display: block; width: 100%; }
+@keyframes lgCola { from { opacity: 0; transform: rotate(3deg) scale(1.25); } }
+.lg-papel { position: absolute; top: 0; bottom: 0; right: 0; width: min(470px, 46vw); display: flex; background: linear-gradient(100deg, transparent 0 31%, rgba(0,0,0,.06) 31.4%, transparent 32.4% 66%, rgba(255,255,255,.4) 66.3%, transparent 67.2%), #dcdcd8;
+  clip-path: polygon(3% 0, 100% 0, 100% 100%, 2% 100%, 5% 94%, 2% 87%, 4.5% 79%, 1% 71%, 4% 63%, 2% 54%, 5% 46%, 1.5% 37%, 4% 29%, 1% 20%, 4.5% 12%, 1.5% 6%); animation: lgPapel .4s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes lgPapel { from { transform: translateX(60px); opacity: 0; } }
+.lg-rola { margin: auto 0; width: 100%; max-height: 100%; overflow: auto; padding: 24px 34px 24px 50px; }
+.login h2, .lg-abas button, .lg-bt { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; }
+.login h2 { font-size: 32px; line-height: 1.1; margin-bottom: 16px; }
+.lg-abas { display: flex; gap: 24px; margin-bottom: 18px; border-bottom: 3px solid #121212; }
+.lg-abas button { background: none; color: #5b5a56; font-size: 26px; padding: 4px 0 6px; border-bottom: 7px solid transparent; margin-bottom: -5px; }
+.lg-abas button[aria-selected=true] { color: #121212; border-color: #c4161f; }
+.login form { display: grid; }
+.login label { font: 700 14px Archivo, sans-serif; margin-bottom: 4px; }
+.login input, .login select { width: 100%; min-width: 0; font: 500 17px Archivo, sans-serif; color: #121212; background: #fbfaf6; border: 2px solid #121212; border-radius: 0; padding: 11px 12px; margin-bottom: 12px; }
+.lg-senha { position: relative; } .lg-senha input { padding-right: 98px; }
+.lg-senha button { position: absolute; right: 2px; top: 2px; height: calc(100% - 16px); padding: 0 12px; background: none; font: 700 12px Archivo, sans-serif; color: #121212; }
+.lg-bt { width: 100%; min-height: 50px; padding: 8px 18px; font-size: 22px; background: #c4161f; color: #fff; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); transition: background .12s; }
+.lg-bt:hover { background: #a30f17; } .lg-bt:disabled { opacity: .55; cursor: default; }
+.lg-outros { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 2px solid rgba(18,18,18,.3); }
+.lg-link { background: none; color: #121212; font: 700 14px Archivo, sans-serif; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
+.lg-erro { min-height: 20px; font: 700 14px/1.35 Archivo, sans-serif; color: #9c1018; margin-bottom: 6px; }
+.lg-nota, .lg-leis { font: 500 14px/1.4 Archivo, sans-serif; margin-bottom: 12px; overflow-wrap: anywhere; } .lg-menos { margin: 10px 0 4px; font-weight: 700; } .lg-leis { font-size: 13px; margin: 0; } .lg-leis a { color: inherit; }
+.login :focus-visible { outline: 3px solid #c4161f; outline-offset: 2px; } .lg-bt:focus-visible { outline-offset: -5px; outline-color: #fff; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .lg-foto { bottom: 45%; } .lg-marca { left: 50%; margin-left: -23vw; bottom: auto; top: 3vh; width: 46vw; }
+  .lg-papel { width: 100%; top: auto; max-height: 74%; clip-path: polygon(0 2%, 8% 0, 17% 1.8%, 27% .2%, 38% 2%, 50% .3%, 61% 1.9%, 73% 0, 85% 2%, 94% .4%, 100% 1.6%, 100% 100%, 0 100%); } .lg-rola { padding: 28px 22px 22px; }
+}
+@media (max-height: 520px) {
+  .lg-papel { width: min(440px, 56vw); } .lg-rola { padding: 12px 22px 12px 36px; } .lg-marca { width: 24vw; }
+  .lg-abas { margin-bottom: 8px; } .lg-abas button { font-size: 20px; } .login h2 { font-size: 24px; margin-bottom: 8px; }
+  .login input, .login select { padding: 7px 10px; margin-bottom: 7px; font-size: 16px; } .lg-senha button { height: calc(100% - 11px); } .login label { font-size: 13px; margin-bottom: 2px; }
+  .lg-erro { min-height: 0; margin-bottom: 4px; } .lg-bt { min-height: 42px; font-size: 19px; }
+  .lg-outros { grid-template-columns: 1fr 1fr; margin-top: 8px; padding-top: 8px; } .lg-link { padding: 7px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .lg-foto, .lg-marca, .lg-papel { animation: none; } }
+/* logo em papel colado, igual ao menu */
+.lg-marca { padding: 20px 26px 16px; background: #f1f1ee; clip-path: polygon(0 4%, 9% 0, 20% 3%, 33% 0, 47% 3%, 60% 0, 74% 3%, 88% 0, 100% 3%, 99% 30%, 100% 62%, 98.5% 97%, 86% 100%, 71% 97%, 55% 100%, 40% 97%, 24% 100%, 10% 97%, 0 100%, 1.2% 66%, 0 34%); }
+@media (max-height: 520px), (max-width: 640px) { .lg-marca { padding: 10px 14px 8px; } }
+/* Google em destaque, visitante em preto */
+.lg-google { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 18px 4px 4px; background: #1a66d9; font: 700 18px Archivo, sans-serif; letter-spacing: 0; } .lg-google:hover { background: #1453b8; }
+.lg-google i { flex: none; align-self: stretch; width: 48px; display: grid; place-items: center; background: #fff; } .lg-google svg { width: 26px; height: 26px; } .lg-google span { flex: 1; }
+.lg-visita { background: #121212; font: 700 16px Archivo, sans-serif; letter-spacing: 0; min-height: 46px; } .lg-visita:hover { background: #343432; }
+@media (max-height: 520px) { .lg-outros { grid-template-columns: 1.15fr 1fr; } .lg-google { min-height: 46px; font-size: 14px; gap: 8px; padding-right: 8px; } .lg-google i { width: 38px; } .lg-google svg { width: 22px; height: 22px; } .lg-visita { font-size: 14px; padding: 4px 8px; } }
+
+/* folha rasgada e retícula do menu, na cor da torcida; sem torcida ainda, vermelho (29/12) */
+.login { --cr: var(--mc, #c4161f); --cr-txt: var(--mc-txt, #fff); }
+.lg-papel { background: none; clip-path: none; isolation: isolate; }
+.lg-cor, .lg-papel::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.lg-cor { z-index: -3; background: var(--cr); clip-path: polygon(3% 0, 100% 0, 100% 100%, 2% 100%, 5% 94%, 2% 87%, 4.5% 79%, 1% 71%, 4% 63%, 2% 54%, 5% 46%, 1.5% 37%, 4% 29%, 1% 20%, 4.5% 12%, 1.5% 6%); }
+.lg-papel::before { z-index: -2; left: 16px; background: linear-gradient(100deg, transparent 0 31%, rgba(0,0,0,.05) 31.4%, transparent 32.4%), #f1f1ee var(--ruido, none);
+  clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 3.5% 100%, 1.5% 92%, 4.5% 84%, 2% 76%, 4% 67%, 1% 59%, 3.5% 50%, 1.5% 42%, 4.5% 33%, 2% 24%, 4% 15%, 1% 7%); }
+.lg-papel.pontilhado::after { -webkit-mask-image: linear-gradient(-20deg, #000, transparent 62%); mask-image: linear-gradient(-20deg, #000, transparent 62%); } /* pontos do pontilhado.css, subindo pela direita pra não sair do rasgo */
+.lg-abas button[aria-selected=true] { border-color: var(--cr); }
+.lg-bt:not(.lg-google, .lg-visita) { background: var(--cr); color: var(--cr-txt); } .lg-bt:not(.lg-google, .lg-visita):hover { background: #121212; color: #fff; }
+.login :focus-visible { outline-color: var(--cr); } .lg-bt:focus-visible { outline-color: currentColor; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .lg-cor { clip-path: polygon(0 2%, 8% 0, 17% 1.8%, 27% .2%, 38% 2%, 50% .3%, 61% 1.9%, 73% 0, 85% 2%, 94% .4%, 100% 1.6%, 100% 100%, 0 100%); }
+  .lg-papel::before { left: 0; top: 12px; clip-path: polygon(0 .4%, 9% 2%, 20% .2%, 31% 1.8%, 43% 0, 55% 1.9%, 67% .3%, 78% 2%, 90% .2%, 100% 1.8%, 100% 100%, 0 100%); }
+}
+@media (max-width: 640px) and (orientation: portrait) { .lg-foto { bottom: 25%; } } /* sem faixa preta entre a foto e o papel */

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel · GTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#d9d7d1;color:#141210;font:500 16px/1.45 Archivo,Arial,sans-serif;padding:24px 16px 60px}
+main{max-width:860px;margin:auto;display:grid;gap:20px}h1,h2,button,.arquivo{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px}h1{font-size:34px}h2{font-size:22px}
+.bloco{background:#f1efe9;border:2px solid #141210;padding:18px;display:grid;gap:14px}.ad{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start}
+.campos{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:700;font-size:14px}input{font:inherit;padding:9px;border:2px solid #141210;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:#c4161f}.liga{display:flex;align-items:center;gap:10px}.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.arquivo{font-size:17px;padding:9px 16px;border:2px solid #141210;background:#141210;color:#fff;cursor:pointer;display:inline-block}button.leve,.arquivo{background:transparent;color:#141210}button:disabled{opacity:.5}
+:focus-visible,.arquivo:focus-within{outline:3px solid #c4161f;outline-offset:2px}.arquivo input{position:absolute;opacity:0;width:1px;height:1px}
+.ver{aspect-ratio:16/9;background:#141210;color:#fff;display:grid;place-items:center;overflow:hidden;text-align:center;padding:0}.ver img{width:100%;height:100%;object-fit:contain;display:block}
+.dica{font-size:14px;color:#4b4843}.msg{min-height:1.4em;font-weight:700}.tres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.abas{display:flex;gap:8px}.abas button[aria-selected=false]{background:transparent;color:#141210}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nums b{display:block;font:400 32px/1.1 Anton,Impact,sans-serif}.nums span{font-size:14px}.rola{overflow:auto;max-height:460px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #bdb9b0;white-space:nowrap}th{position:sticky;top:0;background:#f1efe9}td.d,th.d{text-align:right;font-variant-numeric:tabular-nums}a{color:#9c1018}@media(max-width:640px){.ad,.tres{grid-template-columns:1fr}}
+/* retícula do menu do jogo (29/12) */
+:root{--cr:#c4161f}body{background:linear-gradient(20deg,transparent,#e4e3df 55%) fixed,radial-gradient(circle,#c4161f80 0 32%,transparent 36%) 0 0/11px 11px fixed,#e4e3df;min-height:100vh}h1{font-size:44px;line-height:1.1;border-bottom:8px solid var(--cr);justify-self:start;padding-bottom:4px}.bloco{border-left:10px solid var(--cr)}
+</style></head><body><main>
+<h1>Painel do GTO</h1><p id="aviso" class="msg" role="status">Abrindo...</p><div id="tudo" hidden style="display:none"></div>
+</main><script>
+const BASE='https://ulsfqccjmdpjfespkowx.supabase.co',CHAVE='sb_publishable_QICUKI8MgUScwOGNMOMAHg_O7bQP_Yf',K='gto_conta',$=s=>document.querySelector(s);
+const ler=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const n=(tag,p={},...f)=>{const e=Object.assign(document.createElement(tag),p);e.append(...f);return e};
+async function token(){let c=ler();if(!c)return null;if(Date.now()<c.vence-60000)return c.token;
+  const r=await fetch(BASE+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:c.renova})});
+  if(!r.ok)throw Error('Tua entrada venceu. Entra de novo pelo jogo.');const d=await r.json();c={...c,token:d.access_token,renova:d.refresh_token,vence:Date.now()+(d.expires_in||3600)*1000};localStorage.setItem(K,JSON.stringify(c));return c.token}
+async function api(cam,metodo='GET',corpo,tipo){const t=await token(),bin=corpo instanceof Blob;
+  const r=await fetch(BASE+cam,{method:metodo,headers:{apikey:CHAVE,Authorization:'Bearer '+t,'Content-Type':bin?tipo:'application/json',Prefer:'return=representation'},body:corpo==null?undefined:bin?corpo:JSON.stringify(corpo)});
+  const d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.message||'Não deu certo ('+r.status+').');return d}
+const diz=t=>{$('#aviso').textContent=t};
+async function encolher(arq){const im=await createImageBitmap(arq),e=Math.min(1,1280/im.width,1280/im.height),c=n('canvas',{width:Math.round(im.width*e),height:Math.round(im.height*e)});c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  for(const q of[.88,.75,.6]){const b=await new Promise(o=>c.toBlob(o,'image/webp',q));if(b.size<900000)return b}throw Error('Essa imagem ficou pesada demais. Tenta outra.')}
+const campo=(t,i)=>n('label',{},t,i);
+function cartao(a){let imagem=a.imagem,novo=null;const ver=n('div',{className:'ver'});const pinta=u=>ver.replaceChildren(u?n('img',{src:u,alt:'Banner de '+a.nome}):'Arte provisória');pinta(imagem);
+  const nome=n('input',{value:a.nome,maxLength:60}),link=n('input',{type:'url',value:a.link||'',placeholder:'https://'}),seg=n('input',{type:'number',min:3,max:60,value:a.segundos}),liga=n('input',{type:'checkbox',checked:a.ativo});
+  const arq=n('input',{type:'file',accept:'image/*'}),msg=n('p',{className:'msg'}),salva=n('button',{type:'button',textContent:'Salvar'}),apaga=n('button',{type:'button',className:'leve',textContent:'Apagar'});msg.setAttribute('role','status');
+  arq.onchange=async()=>{const f=arq.files[0];if(!f)return;try{novo=await encolher(f);pinta(URL.createObjectURL(novo));msg.textContent='Banner escolhido. Falta salvar.'}catch(e){novo=null;msg.textContent=e.message.startsWith('Essa')?e.message:'Não consegui abrir essa imagem. Usa JPG ou PNG.'}};
+  salva.onclick=async()=>{const l=link.value.trim(),s=+seg.value;if(!nome.value.trim())return msg.textContent='Bota um nome no anúncio.';if(l&&!/^https:\/\/[^\s"<>]+$/.test(l))return msg.textContent='O link precisa começar com https://';if(!Number.isInteger(s)||s<3||s>60)return msg.textContent='O tempo vai de 3 a 60 segundos.';
+    salva.disabled=true;msg.textContent='Salvando...';try{if(novo){const cam=crypto.randomUUID()+(novo.type==='image/webp'?'.webp':'.png');await api('/storage/v1/object/anuncios/'+cam,'POST',novo,novo.type);imagem=BASE+'/storage/v1/object/public/anuncios/'+cam;novo=null}
+      const r=await api('/rest/v1/anuncios?id=eq.'+a.id,'PATCH',{nome:nome.value.trim(),link:l||null,segundos:s,ativo:liga.checked,imagem});if(!r?.length)throw Error('O banco não aceitou a mudança.');msg.textContent='Salvo. Aparece pra quem abrir o jogo a partir de agora.'}catch(e){msg.textContent=e.message}salva.disabled=false};
+  let certeza=false;apaga.onclick=async()=>{if(!certeza){certeza=true;apaga.textContent='Apagar mesmo?';setTimeout(()=>{certeza=false;apaga.textContent='Apagar'},4000);return}try{await api('/rest/v1/anuncios?id=eq.'+a.id,'DELETE');bl.remove()}catch(e){msg.textContent=e.message}};
+  const bl=n('section',{className:'bloco ad'},n('div',{className:'campos'},ver,n('label',{className:'arquivo'},'Trocar banner',arq),n('p',{className:'dica',textContent:'Na horizontal, de preferência 1280 x 720.'})),
+    n('div',{className:'campos'},campo('Nome',nome),campo('Link que abre no clique',link),campo('Segundos até liberar o X',seg),n('label',{className:'liga'},liga,'Aparecendo no jogo'),n('div',{className:'linha'},salva,apaga),msg));return bl}
+function ajustes(j){const liga=n('input',{type:'checkbox',checked:j.ligado}),v=n('input',{type:'number',min:1,max:20,value:j.visitante_a_cada}),c=n('input',{type:'number',min:1,max:20,value:j.conta_a_cada}),b=n('button',{type:'button',textContent:'Salvar'}),m=n('p',{className:'msg'});m.setAttribute('role','status');
+  b.onclick=async()=>{const x=+v.value,y=+c.value;if(![x,y].every(q=>Number.isInteger(q)&&q>0&&q<21))return m.textContent='Usa um número de 1 a 20.';b.disabled=true;try{const r=await api('/rest/v1/anuncios_ajuste?unico=is.true','PATCH',{ligado:liga.checked,visitante_a_cada:x,conta_a_cada:y});if(!r?.length)throw Error('O banco não aceitou a mudança.');m.textContent='Salvo.'}catch(e){m.textContent=e.message}b.disabled=false};
+  return n('section',{className:'bloco'},n('h2',{textContent:'Quando aparece'}),n('label',{className:'liga'},liga,'Anúncios ligados'),n('div',{className:'tres'},campo('Visitante: um anúncio a cada quantas partidas',v),campo('Com conta: um anúncio a cada quantas partidas',c)),n('div',{className:'linha'},b),m)}
+const tempo=s=>{s=+s||0;const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+' h '+m+' min':m+' min'},num=v=>Number(v||0).toLocaleString('pt-BR'),quando=v=>v?new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+function tabela(cab,linhas){return n('div',{className:'rola',tabIndex:0},n('table',{},n('thead',{},n('tr',{},...cab.map(([c,d])=>n('th',{textContent:c,className:d?'d':'',scope:'col'})))),n('tbody',{},...linhas.map(l=>n('tr',{},...l.map((v,i)=>n('td',{textContent:v??'',className:cab[i][1]?'d':''})))))))}
+function planilha(nome,cab,linhas){const c=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const u=URL.createObjectURL(new Blob(['\ufeff'+[cab.map(x=>x[0]),...linhas].map(l=>l.map(c).join(';')).join('\r\n')],{type:'text/csv'}));n('a',{href:u,download:nome}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function acessos(dias,gente){const hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Recife'}),soma=(l,k)=>l.reduce((a,x)=>a+ +x[k],0),h=dias.filter(d=>d.dia===hoje),tot=soma(dias,'acessos');
+  const card=(v,t)=>n('div',{},n('b',{textContent:v}),n('span',{textContent:t}));
+  const cd=[['Dia'],['Acessos',1],['Com conta',1],['Visitantes',1],['No celular',1],['Tempo',1],['Partidas',1]],ld=dias.map(d=>[d.dia.split('-').reverse().join('/'),num(d.acessos),num(d.com_conta),num(d.visitantes),num(d.celular),tempo(d.segundos),num(d.partidas)]);
+  const cg=[['Nickname'],['E-mail'],['Acessos',1],['Tempo no jogo',1],['Partidas',1],['Último acesso'],['Cadastro']],lg=gente.map(g=>[g.nome||'Ainda sem nome',g.email,num(g.acessos),tempo(g.segundos),num(g.partidas),quando(g.ultimo),quando(g.cadastro)]);
+  const baixa=(nm,c,l)=>n('button',{type:'button',className:'leve',textContent:'Baixar planilha',onclick:()=>planilha(nm,c,l)});
+  return n('div',{style:'display:grid;gap:20px'},n('section',{className:'bloco nums'},card(num(soma(h,'acessos')),'acessos hoje'),card(num(tot),'acessos em 90 dias'),card(num(gente.length),'contas criadas'),card(tempo(tot?soma(dias,'segundos')/tot:0),'tempo médio por acesso')),
+    n('section',{className:'bloco'},n('h2',{textContent:'Quem tem conta'}),tabela(cg,lg),n('div',{},baixa('gto_jogadores.csv',cg,lg))),
+    n('section',{className:'bloco'},n('h2',{textContent:'Por dia'}),dias.length?tabela(cd,ld):n('p',{textContent:'Ainda não tem acesso contado. Começa quando esta versão do jogo estiver no ar.'}),n('div',{},baixa('gto_acessos.csv',cd,ld))))}
+(async()=>{try{if(!ler()){diz('');$('#aviso').append('Entra no ',n('a',{href:'./',textContent:'jogo'}),' com tua conta em JOGAR ONLINE e depois abre esta página de novo, no mesmo navegador.');return}
+  const dono=await api('/rest/v1/donos?select=id');if(!dono.length)return diz('Essa conta não tem acesso ao painel.');
+  const [dias,gente,ads,[aj]]=await Promise.all([api('/rest/v1/rpc/painel_dias','POST',{}),api('/rest/v1/rpc/painel_jogadores','POST',{}),api('/rest/v1/anuncios?select=*&order=criado_em'),api('/rest/v1/anuncios_ajuste?select=*')]);diz('');
+  const t=$('#tudo');t.hidden=false;t.style.cssText='display:grid;gap:20px';const mais=n('button',{type:'button',textContent:'Adicionar patrocinador'});
+  mais.onclick=async()=>{mais.disabled=true;try{const [a]=await api('/rest/v1/anuncios','POST',{nome:'Patrocinador novo',ativo:false});const c=cartao(a);mais.before(c);c.querySelector('input:not([type=file])').focus()}catch(e){diz(e.message)}mais.disabled=false};
+  const pa=acessos(dias,gente),pb=n('div',{style:'display:grid;gap:20px'},ajustes(aj),n('h2',{textContent:'Patrocinadores'}),n('p',{className:'dica',textContent:'O jogo mostra um de cada, na ordem, e depois recomeça.'}),...ads.map(cartao),mais);
+  const abas=[['Acessos',pa],['Anúncios',pb]].map(([nm,p])=>{const b=n('button',{type:'button',textContent:nm});b.setAttribute('role','tab');b.onclick=()=>abas.forEach(([x,q])=>{x.setAttribute('aria-selected',x===b);q.style.display=q===p?'grid':'none'});return[b,p]});
+  const barra=n('div',{className:'abas'},...abas.map(a=>a[0]));barra.setAttribute('role','tablist');t.append(barra,pa,pb);abas[0][0].click()}catch(e){diz(e.message==='Failed to fetch'?'Sem internet. Abre de novo quando voltar.':e.message)}})();
+</script></body></html>

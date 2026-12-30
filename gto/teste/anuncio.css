@@ -12,7 +12,8 @@
 .an-x::before, .an-x::after { content: ''; position: absolute; left: 11px; top: 20px; width: 22px; height: 4px; background: currentColor; transform: rotate(45deg); }
 .an-x::after { transform: rotate(-45deg); }
 .an-x:disabled { opacity: .25; cursor: default; }
-.an-x:focus-visible, .an-ir:focus-visible, .an-banner:focus-visible, .an-comprar:focus-visible { outline: 3px solid var(--cr); outline-offset: 2px; }
+.an-x:focus-visible, .an-ir:focus-visible, .an-banner:focus-visible { outline: 3px solid var(--cr); outline-offset: 2px; }
+.an-comprar:hover, .an-comprar:focus-visible { outline: 0; background: #141210; } /* outline sumiria no recorte */
 .an-banner { container-type: inline-size; display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #141210; text-decoration: none; }
 .an-banner img { width: 100%; height: 100%; object-fit: contain; display: block; }
 /* arte provisória (sem banner baixado): cartaz de papel com as três faixas em cima e embaixo */
@@ -25,12 +26,14 @@
 .an-ir { flex: none; margin-left: auto; padding: 8px 18px; text-align: center; background: #141210; color: #fff; text-decoration: none; font: 400 18px Anton, Impact, sans-serif; letter-spacing: 1px; }
 .an-dica { flex: 1 1 220px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 2px; font: 700 13px/1.35 Archivo, sans-serif; border: 2px solid transparent; transition: padding .3s, background-color .3s; }
 .an-dica small { flex-basis: 100%; font-size: 12px; font-weight: 500; }
-.an-comprar { padding: 4px 10px; background: transparent; color: #141210; border: 2px solid #141210; font: 400 14px Anton, Impact, sans-serif; letter-spacing: .5px; cursor: pointer; }
+.an-comprar { padding: 4px 18px; background: var(--cr); color: #fff; border: 0; font: 400 14px Anton, Impact, sans-serif; letter-spacing: .5px; text-shadow: 1px 1px 0 #141210; cursor: pointer;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat; }
 /* acabou de exibir: a dica vira um bloco grande */
 .an-fim .an-dica { flex-basis: 100%; order: -1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; text-align: center; gap: 2px 16px; padding: 10px 14px; margin-right: 5px; background: #fff; border-color: #141210; box-shadow: 5px 5px 0 var(--cr); animation: an-cresce .45s cubic-bezier(.2,1.4,.4,1); }
 .an-fim .an-dica b { font: 400 28px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; }
 .an-fim .an-dica span { font-size: 15px; }
-.an-fim .an-comprar { margin-top: 6px; padding: 8px 22px; font-size: 19px; background: var(--cr); color: #fff; border-color: #141210; text-shadow: 1px 1px 0 #141210; }
+.an-fim .an-comprar { margin-top: 6px; padding: 9px 30px; font-size: 20px; }
 /* tela larga: texto na esquerda e o botão do lado, pra não roubar altura do banner */
 @media (min-width: 700px) and (min-height: 541px) {
   .an-fim .an-dica:has(.an-comprar) { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: left; }

@@ -65,3 +65,6 @@
   .lg-papel::before { left: 0; top: 12px; clip-path: polygon(0 .4%, 9% 2%, 20% .2%, 31% 1.8%, 43% 0, 55% 1.9%, 67% .3%, 78% 2%, 90% .2%, 100% 1.8%, 100% 100%, 0 100%); }
 }
 @media (max-width: 640px) and (orientation: portrait) { .lg-foto { bottom: 25%; } } /* sem faixa preta entre a foto e o papel */
+.lg-dica { margin: -8px 0 12px; font-size: 13px; } .lg-alerta { font-weight: 700; }
+@media (max-height: 520px) { .lg-dica { margin: -4px 0 6px; } }
+.lg-link + .lg-link { margin-left: 22px; } .login input:focus-visible, .login select:focus-visible { outline-offset: 0; }

@@ -1,0 +1,26 @@
+/* loja (src/premium.js): papel claro, faixa na cor da torcida (--mc). Fica acima do anúncio (z-index 100000). */
+.loja { --cr: var(--mc, #c4161f); position: fixed; inset: 0; z-index: 100100; display: flex; padding: 12px; background: rgba(10,10,10,.9); overflow: auto; }
+.lj-caixa { position: relative; margin: auto; width: min(620px, 100%); box-sizing: border-box; padding: 14px 16px; background: #f1f1ee; color: #141210; border: 3px solid #141210; border-bottom: 10px solid var(--cr); font: 500 13px/1.35 Archivo, sans-serif; }
+.lj-caixa.pontilhado::after { opacity: .16; }
+.lj-caixa h2 { margin: 0 0 8px; font: 400 30px/1.1 Anton, Impact, sans-serif; letter-spacing: 1px; }
+.lj-corpo { display: flex; flex-wrap: wrap; gap: 12px; }
+.lj-item { flex: 1 1 210px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: #fff; border: 2px solid #141210; box-shadow: 4px 4px 0 var(--cr); }
+.lj-item b { font: 400 22px/1.15 Anton, Impact, sans-serif; }
+.lj-item span { flex: 1; }
+.lj-bt { margin-top: 4px; padding: 8px; background: var(--cr); color: #fff; border: 2px solid #141210; font: 400 19px Anton, Impact, sans-serif; letter-spacing: 1px; text-shadow: 1px 1px 0 #141210; cursor: pointer; }
+.lj-bt:disabled { background: #b9b7b0; cursor: default; }
+.lj-clima { flex-basis: 100%; display: flex; flex-direction: column; gap: 8px; }
+.lj-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lj-linha b { min-width: 76px; font: 400 16px Anton, Impact, sans-serif; }
+.lj-op, .lj-voltar { padding: 6px 12px; background: #fff; color: #141210; border: 2px solid #141210; font: 400 15px Anton, Impact, sans-serif; cursor: pointer; }
+.lj-op.ativo { background: #141210; color: #fff; }
+.lj-cerveja { flex-basis: 100%; }
+.lj-valor { display: flex; align-items: center; gap: 4px; font: 400 16px Anton, Impact, sans-serif; }
+.lj-valor input { width: 76px; padding: 5px 8px; border: 2px solid #141210; font: 700 15px Archivo, sans-serif; }
+.lj-nota { flex-basis: 100%; margin: 0; font-weight: 700; }
+.lj-nota:empty { display: none; }
+.lj-voltar { margin-top: 10px; }
+.loja button:focus-visible, .lj-menu:focus-visible { outline: 3px solid var(--mc, #c4161f); outline-offset: 2px; }
+.lj-menu { justify-self: start; align-self: flex-start; margin-top: 4px; padding: 6px 14px; background: #141210; color: #fff; border: 2px solid #141210; border-left: 8px solid var(--mc, #c4161f); font: 400 16px Anton, Impact, sans-serif; letter-spacing: 1px; cursor: pointer; }
+.lj-menu[hidden] { display: none; }
+@media (max-height: 540px) { .lj-caixa { padding: 8px 12px; } .lj-caixa h2 { font-size: 22px; } .lj-item b { font-size: 18px; } .lj-menu { padding: 3px 10px; font-size: 13px; } }

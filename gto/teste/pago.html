@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>GTO | Pagamento</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:#141210;font:700 15px/1.45 Arial,sans-serif;color:#141210}
+main{width:min(420px,100%);box-sizing:border-box;padding:24px;background:#f1f1ee;border-bottom:10px solid #c4161f;text-align:center}
+h1{margin:0 0 8px;font:400 30px/1.15 Impact,sans-serif}
+a{display:inline-block;margin-top:12px;padding:10px 22px;background:#141210;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<main><h1 id="t">CONFERINDO O PAGAMENTO</h1><p id="p">Só um instante.</p><a href="./">VOLTAR PRO JOGO</a></main>
+<script>
+const q = new URLSearchParams(location.search), corpo = JSON.stringify({ acao: 'conferir', payment_id: q.get('payment_id') || q.get('collection_id') || '' });
+const diz = (t, p) => { document.querySelector('#t').textContent = t; document.querySelector('#p').textContent = p; };
+let n = 0;
+async function conferir() {
+  try {
+    const d = await (await fetch('https://ulsfqccjmdpjfespkowx.supabase.co/functions/v1/loja', { method: 'POST', headers: { apikey: 'sb_publishable_QICUKI8MgUScwOGNMOMAHg_O7bQP_Yf', 'Content-Type': 'application/json' }, body: corpo })).json();
+    if (d.paga) return diz('PAGAMENTO CONFIRMADO', 'Valeu demais! Pode fechar essa aba e voltar pro jogo. Se teu pagamento dá direito ao pacote, já tá na tua conta.');
+  } catch (e) {}
+  if (++n < 20) setTimeout(conferir, 4000); else diz('AINDA NÃO CONFIRMOU', 'Se tu pagou, libera sozinho em alguns minutos. Abre o jogo de novo depois.');
+}
+conferir();
+</script>
+</body>
+</html>

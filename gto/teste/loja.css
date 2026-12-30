@@ -29,10 +29,11 @@
 .lj-placa { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px 8px; border-bottom: 8px solid var(--mc, #c4161f); transform: rotate(1.5deg); }
 .lj-placa svg { width: 76px; height: 76px; }
 .lj-placa b { font: 400 20px/1.15 Anton, Impact, sans-serif; letter-spacing: .6px; }
-.lj-placa small { font: 800 11px/1.2 Archivo, sans-serif; }
+.lj-placa small { font: 800 12px/1.2 Archivo, sans-serif; }
+.lj-placa strong { margin-top: 3px; padding: 1px 12px; background: var(--mc, #c4161f); color: var(--mc-txt, #fff); border: 2px solid #141210; font: 400 22px/1.25 Anton, Impact, sans-serif; white-space: nowrap; }
 .lj-cerva { display: flex; align-items: center; gap: 8px; padding: 6px 8px; text-align: left; font: 800 12px/1.25 Archivo, sans-serif; transform: rotate(-1deg); }
 .lj-cerva svg { width: 26px; height: 26px; flex: none; color: var(--mc, #c4161f); }
 .lj-placa:hover, .lj-cerva:hover { transform: rotate(0) scale(1.05); }
 .lj-placa:focus-visible, .lj-cerva:focus-visible { outline: 3px solid var(--mc, #c4161f); outline-offset: 3px; transform: rotate(0) scale(1.05); }
 @media (prefers-reduced-motion: reduce) { .lj-placa, .lj-cerva { transition: none; } }
-@media (max-height: 540px) { .lj-caixa { padding: 8px 12px; } .lj-caixa h2 { font-size: 22px; } .lj-item b { font-size: 18px; } .lj-lado { top: 72px; width: 146px; gap: 8px; } .btn-tutorial.novo ~ .lj-lado { top: 116px; } .lj-placa { padding: 6px 4px 5px; border-bottom-width: 6px; } .lj-placa svg { width: 54px; height: 54px; } .lj-placa b { font-size: 16px; } .lj-placa small { font-size: 9px; } .lj-cerva { padding: 4px 6px; font-size: 11px; } .lj-cerva svg { width: 20px; height: 20px; } }
+@media (max-height: 540px) { .lj-caixa { padding: 8px 12px; } .lj-caixa h2 { font-size: 22px; } .lj-item b { font-size: 18px; } .lj-lado { top: 72px; width: 146px; gap: 8px; } .btn-tutorial.novo ~ .lj-lado { top: 116px; } .lj-placa { padding: 6px 4px 5px; border-bottom-width: 6px; } .lj-placa svg { width: 46px; height: 46px; } .lj-placa b { font-size: 16px; } .lj-placa small { font-size: 10px; } .lj-placa strong { margin-top: 1px; font-size: 16px; } .lj-cerva { padding: 4px 6px; font-size: 11px; } .lj-cerva svg { width: 20px; height: 20px; } }

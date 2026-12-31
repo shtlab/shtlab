@@ -71,5 +71,5 @@ body.em-menu:has(#vInicio:not(.escondido)) #versaoRodape { right: auto !importan
 #pTexto .fim-pos i { font: 400 18px/1 Anton, Impact, sans-serif; width: 16px; } #pTexto .fim-pos b { margin-left: auto; font: 400 18px/1 Anton, Impact, sans-serif; }
 #pTexto .fim-pos.eu { background: var(--tinta); color: #fff; }
 /* cartaz pra postar: só um texto sublinhado embaixo dos botões */
-.pt-cartaz { justify-self: center; align-self: center; display: block; margin: 2px auto 0; min-height: 44px; padding: 8px 14px; background: none; border: 0; color: var(--tinta); font: 800 13px/1.2 Archivo, sans-serif; letter-spacing: 1px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pt-cartaz { justify-self: center; align-self: center; display: block; margin: 2px auto 0; min-height: 44px; padding: 8px 14px; background: none; border: 0; color: var(--tinta); font: 800 13px/1.2 Archivo, sans-serif; letter-spacing: 1px; text-decoration: underline; text-underline-offset: 4px; cursor: var(--cur-mao, pointer); }
 .pt-cartaz:hover, .pt-cartaz:focus-visible { background: var(--tinta); color: #fff; } .pt-cartaz:disabled { opacity: .6; }

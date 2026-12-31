@@ -326,7 +326,7 @@ html[data-entrada=mouse]:not(.movel) #ordensBtn { display: none; }
 html[data-entrada=mouse]:not(.movel) #atalhosRoda { display: flex; position: absolute; left: 50%; bottom: var(--M); transform: translateX(-50%); gap: 12px; z-index: 5; }
 .atalhos-roda button {
   --fill: var(--papel2); position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; padding: 9px 22px 9px 9px; border: 0; border-radius: 0; background: var(--acc); color: var(--tinta);
-  clip-path: var(--ch12); font: 400 17px Anton, Impact, sans-serif; letter-spacing: 1.5px; cursor: pointer; transition: transform .08s;
+  clip-path: var(--ch12); font: 400 17px Anton, Impact, sans-serif; letter-spacing: 1.5px; cursor: var(--cur-mao, pointer); transition: transform .08s;
 }
 .atalhos-roda button::before { content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--fill) var(--ruido); clip-path: polygon(10.8px 0, 100% 0, 100% calc(100% - 10.8px), calc(100% - 10.8px) 100%, 0 100%, 0 10.8px); }
 .atalhos-roda kbd { display: grid; place-items: center; width: 36px; height: 36px; background: var(--acc); color: var(--sel-txt); font: 400 22px Anton, Impact, sans-serif; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
@@ -437,13 +437,13 @@ html.movel .placa-torcida #classes { display: none; }
 .buffs div { font-size: 15px; letter-spacing: 1.5px; }
 
 /* 05 slider com gema · 07 checkbox */
-input[type=range] { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
+input[type=range] { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: var(--cur-mao, pointer); }
 input[type=range]::-webkit-slider-runnable-track { height: 16px; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), #cfcfcd calc(20% - 2px) 20%) bottom / 100% 6px no-repeat, var(--trilha); border: 3px solid var(--moldura); outline: 2px solid #0d0d0d; }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 30px; margin-top: -10px; background: linear-gradient(90deg, #8e8e90, #f4f4f2 45%, #a0a0a2); clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 78%, 70% 100%, 30% 100%, 0 78%, 0 22%); filter: drop-shadow(0 0 0 #000); border: 0; }
 input[type=range]::-moz-range-track { height: 10px; background: var(--trilha); border: 3px solid var(--moldura); outline: 2px solid #0d0d0d; }
 input[type=range]::-moz-range-progress { height: 10px; background: var(--cheio); }
 input[type=range]::-moz-range-thumb { width: 18px; height: 28px; border: 0; border-radius: 0; background: #f4f4f2; clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 78%, 70% 100%, 30% 100%, 0 78%, 0 22%); }
-input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin: 0; vertical-align: middle; cursor: pointer; background: #131313; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); position: relative; }
+input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin: 0; vertical-align: middle; cursor: var(--cur-mao, pointer); background: #131313; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); position: relative; }
 input[type=checkbox]::before { content: ''; position: absolute; inset: 3px; background: var(--papel2); clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
 input[type=checkbox]:checked::after { content: ''; position: absolute; inset: 2px; background: #131313; clip-path: polygon(14% 52%, 28% 40%, 42% 58%, 78% 10%, 92% 22%, 44% 88%); }
 
@@ -473,12 +473,14 @@ input[type=checkbox]:checked::after { content: ''; position: absolute; inset: 2p
   --cur-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3v22l6-5.500 4 9 4-1.800-4-8.700h8.500z' fill='%23ececea' stroke='%23111' stroke-width='2.400' stroke-linejoin='round'/%3E%3Cpath d='M7 8.500v11l3.400-3.200' fill='none' stroke='%238c8c8e' stroke-width='1.800'/%3E%3C/svg%3E") 4 3, default;
   --cur-ataque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23111' stroke-width='6.500' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Cpath d='M20 3v8M20 29v8M3 20h8M29 20h8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f1f1ee' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Cpath d='M20 3v8M20 29v8M3 20h8M29 20h8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.600' fill='%23f1f1ee' stroke='%23111' stroke-width='1.600'/%3E%3C/svg%3E") 20 20, crosshair;
   --cur-alvo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23f1f1ee' stroke='%23111' stroke-width='2.400' stroke-linejoin='round'%3E%3Ccircle cx='20' cy='20' r='9.500' fill='none' stroke-width='6'/%3E%3Ccircle cx='20' cy='20' r='9.500' fill='none' stroke='%23f1f1ee' stroke-width='3'/%3E%3Cpath d='M20 2l5 8h-10zM20 38l5-8h-10zM2 20l8-5v10zM38 20l-8-5v10z'/%3E%3Ccircle cx='20' cy='20' r='3.200'/%3E%3C/g%3E%3C/svg%3E") 20 20, move;
+  --cur-mao: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2732%27%20height=%2732%27%20viewBox=%270%200%2032%2032%27%3E%3Cpath%20d=%27M9.5%2017V4.6a2.4%202.4%200%200%201%204.8%200V12a2.2%202.2%200%200%201%204.4.3v1a2.1%202.1%200%200%201%204.2.4v.9a2%202%200%200%201%204%20.4V19c0%203.4-1%204.8-2%206.400V27H13.500v-1.600c-1.6-2.200-4.3-5-6.1-7.8c-1.1-2%201-3.6%202.100-2z%27%20fill=%27%23ececea%27%20stroke=%27%23111%27%20stroke-width=%272.200%27%20stroke-linejoin=%27round%27/%3E%3Cpath%20d=%27M14.3%2012v5M18.700%2013v4.200M22.900%2014v3.600%27%20fill=%27none%27%20stroke=%27%238c8c8e%27%20stroke-width=%271.600%27%20stroke-linecap=%27round%27/%3E%3Cpath%20d=%27M12.500%2026.500h13.500v4.500h-13.500z%27%20fill=%27%23141210%27%20stroke=%27%23111%27%20stroke-width=%271.800%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E") 12 3, pointer; /* dedinho dos botoes; o main.js pinta o punho na cor da torcida (30/12) */
 }
 html:not(.movel) body { cursor: var(--cur-seta); }
 html:not(.movel) #tela { cursor: var(--cur-seta); }
 html:not(.movel) #tela[data-cur=ataque] { cursor: var(--cur-ataque); }
 html:not(.movel) #tela[data-cur=alvo] { cursor: var(--cur-alvo); }
-html:not(.movel) button, html:not(.movel) .clube, html:not(.movel) input[type=range], html:not(.movel) input[type=checkbox] { cursor: pointer; }
+html:not(.movel) button, html:not(.movel) .clube, html:not(.movel) input[type=range], html:not(.movel) input[type=checkbox], html:not(.movel) a[href], html:not(.movel) select, html:not(.movel) label[for], html:not(.movel) summary { cursor: var(--cur-mao, pointer); }
+html:not(.movel) button:disabled { cursor: var(--cur-seta); }
 .placa-torcida .classe i { order: 2; }
 .placa-torcida .classe svg { order: 1; }
 .placa-torcida .pt-moral .moral i, html.com-torcida .placa-torcida .pt-moral .moral i, .placa-torcida .pt-moral .moral i.media, .placa-torcida .pt-moral .moral i.baixa, .placa-torcida .pt-moral .moral i.deb { background: var(--cheio) !important; }
@@ -662,7 +664,7 @@ html.movel .moral::before { inset: 1.5px; }
    ==================================================================== */
 /* --- esconder a HUD: some tudo, fica só o jogo. Roda de ordens e controles de toque continuam (senão não dá pra jogar) --- */
 html.hud-off:not(.cena-fim) #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(#hudVolta):not(#caixaSel):not(#tropasToque) { display: none !important; }
-#hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: pointer; pointer-events: auto; transition: opacity .15s; }
+#hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: var(--cur-mao, pointer); pointer-events: auto; transition: opacity .15s; }
 #hudVolta:hover, #hudVolta:focus-visible { opacity: 1; }
 html.hud-off #hudVolta { display: block; }
 /* cena do fim da partida: nada na frente, so a faixa de quem venceu (29/12) */

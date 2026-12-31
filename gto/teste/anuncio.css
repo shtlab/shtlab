@@ -8,7 +8,7 @@
 .an-rot span { font-size: 10px; letter-spacing: 2px; }
 .an-rot b { font: 400 19px/1.15 Anton, Impact, sans-serif; letter-spacing: .5px; overflow-wrap: anywhere; }
 .an-tempo { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; }
-.an-x { position: relative; width: 44px; height: 44px; flex: none; background: #141210; color: #fff; cursor: pointer; }
+.an-x { position: relative; width: 44px; height: 44px; flex: none; background: #141210; color: #fff; cursor: var(--cur-mao, pointer); }
 .an-x::before, .an-x::after { content: ''; position: absolute; left: 11px; top: 20px; width: 22px; height: 4px; background: currentColor; transform: rotate(45deg); }
 .an-x::after { transform: rotate(-45deg); }
 .an-x:disabled { opacity: .25; cursor: default; }
@@ -32,7 +32,7 @@
 .an-preco strong { font: 400 23px/1.1 Anton, Impact, sans-serif; white-space: nowrap; }
 .an-preco small { font-size: 10px; }
 .an-dica .an-extra { display: none; }
-.an-comprar { padding: 4px 18px; background: var(--cr); color: #fff; border: 0; font: 400 14px Anton, Impact, sans-serif; letter-spacing: .5px; text-shadow: 1px 1px 0 #141210; cursor: pointer;
+.an-comprar { padding: 4px 18px; background: var(--cr); color: #fff; border: 0; font: 400 14px Anton, Impact, sans-serif; letter-spacing: .5px; text-shadow: 1px 1px 0 #141210; cursor: var(--cur-mao, pointer);
   -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
   mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat; }
 /* acabou de exibir: a dica vira um bloco grande */

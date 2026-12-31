@@ -1,0 +1,95 @@
+/* HUD DO CELULAR (30/12): só vale no toque em aparelho móvel. PC e controle não passam por aqui.
+   Em cima é uma FILA (flex): placa, rivais, placar, relógio, pausa e radar se ajeitam sozinhos e nunca ficam um por cima do outro.
+   Avisos na esquerda, embaixo da placa. Meio da tela livre. Botões de ordem no canto do polegar.
+   Conferir com: node ferramentas/revisao/hud_cel.mjs pasta */
+html.movel[data-entrada=toque] { --hud-e: max(8px, env(safe-area-inset-left)); --hud-d: max(8px, env(safe-area-inset-right)); --hud-b: max(10px, env(safe-area-inset-bottom)); --hud-t: max(6px, env(safe-area-inset-top)); }
+html.movel[data-entrada=toque] #hud:not(.escondido) { display: flex; align-items: flex-start; gap: 6px; padding: var(--hud-t) var(--hud-d) 0 var(--hud-e); }
+html.movel[data-entrada=toque] #hud > :is(.col-esq, #placar, #placarJogo, #fase, .quadro-radar) { position: relative; inset: auto; transform: none; flex: none; margin: 0; pointer-events: none; }
+html.movel[data-entrada=toque] #hud > #toqueBtns { position: relative; inset: auto; flex: none; order: 5; }
+html.movel[data-entrada=toque] #hud > .quadro-radar { order: 6; }
+html.movel[data-entrada=toque] #hud > #placarJogo { order: 3; }
+html.movel[data-entrada=toque] #hud > #fase { order: 4; }
+
+/* placa: escudo, quantos são e a moral */
+html.movel[data-entrada=toque] #hud .placa-torcida { position: relative; inset: auto; transform: none; gap: 6px; padding: 3px 8px 3px 5px; min-height: 44px; }
+html.movel[data-entrada=toque] #hud .pt-esc { width: 32px; height: 32px; }
+html.movel[data-entrada=toque] #hud .pt-esc img { width: 18px; height: 23px; }
+html.movel[data-entrada=toque] #hud #hNome { display: none; }
+html.movel[data-entrada=toque] #hud #hConta { font-size: 21px; line-height: 1; }
+html.movel[data-entrada=toque] #hud .pt-num { margin: 0 0 1px; height: 21px; }
+html.movel[data-entrada=toque] #hud .pt-num .delta { font-size: 16px; }
+html.movel[data-entrada=toque] #hud .pt-moral .moral { width: 72px; min-width: 0; height: 12px; }
+
+/* rivais */
+html.movel[data-entrada=toque] #hud #placar { display: flex; gap: 4px; }
+html.movel[data-entrada=toque] #hud #placar > div { padding: 2px 4px 2px 3px; gap: 3px; }
+html.movel[data-entrada=toque] #hud #placar img { width: 14px; height: 18px; }
+html.movel[data-entrada=toque] #hud #placar b { min-width: 19px; height: 19px; font-size: 12px; padding: 0 3px; }
+
+/* placar do jogo no meio da fila; sem ele, o relógio encosta na pausa */
+html.movel[data-entrada=toque] #hud #placarJogo { margin: 0 auto; font-size: 18px; gap: 5px; padding: 1px 8px; border-bottom-width: 3px; }
+html.movel[data-entrada=toque] #hud #placarJogo img { width: 16px; height: 20px; }
+html.movel[data-entrada=toque] #hud #placarJogo i { font-size: 12px; padding: 0 2px; }
+html.movel[data-entrada=toque] #hud #fase { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; column-gap: 8px; flex: 0 1 auto; min-width: 0; max-width: 150px; margin-left: auto; padding: 3px 8px; }
+html.movel[data-entrada=toque] #hud #placarJogo:not(.escondido) ~ #fase, html.movel[data-entrada=toque] #hud:has(#placarJogo:not(.escondido)) #fase { margin-left: 0; }
+html.movel[data-entrada=toque] #hud #fase b { flex: 1 0 100%; text-align: right; font-size: 11px; line-height: 1.15; letter-spacing: .6px; }
+html.movel[data-entrada=toque] #hud #fase span { order: 3; font-size: 17px; line-height: 1.1; }
+html.movel[data-entrada=toque] #hud #fase small { order: 2; font-size: 11px; line-height: 1.15; text-align: right; }
+html.movel[data-entrada=toque] #hud #fase :is(span, small):empty { display: none; }
+html.movel[data-entrada=toque] #hud #fase[data-f=ato2] { display: none; } /* na partida o minuto já tá no placar */
+html.movel[data-entrada=toque] #hud:has(#fase.escondido) > #toqueBtns, html.movel[data-entrada=toque] #hud:has(#fase[data-f=ato2]):not(:has(#placarJogo:not(.escondido))) > #toqueBtns { margin-left: auto; }
+
+/* pausa e radar; TROCAR e SAIR (possuindo) descem pra linha de baixo */
+html.movel[data-entrada=toque] #hud #tPausa { min-width: 44px; min-height: 44px; padding: 0 10px; }
+html.movel[data-entrada=toque] #hud :is(#tPossuir, #tSair) { position: absolute; top: calc(100% + 6px); right: 0; min-height: 44px; padding: 0 12px; font-size: 13px; }
+html.movel[data-entrada=toque] #hud #tPossuir { right: 62px; }
+html.movel[data-entrada=toque] #hud #tSair { width: 56px; padding: 0; }
+html.movel[data-entrada=toque] #hud #radar { position: static; display: block; width: 76px; height: 76px; }
+html.movel.hud-off[data-entrada=toque] #hud > #toqueBtns { margin: 0 48px 0 auto; }
+html.movel[data-entrada=toque] #hudVolta { right: var(--hud-d); top: var(--hud-t); width: 42px; height: 44px; }
+
+/* avisos: faixa numa altura só, lista curta na esquerda */
+html.movel[data-entrada=toque] body #banner.banner { top: calc(var(--hud-t) + 50px) !important; max-width: calc(100vw - 2 * var(--hud-d) - 180px); }
+html.movel[data-entrada=toque] body #banner.banner b { font-size: 16px !important; padding: 2px 12px 0 !important; border-width: 2px !important; }
+html.movel[data-entrada=toque] body #banner.banner span { font-size: 10px !important; margin-top: 2px !important; padding: 1px 8px !important; letter-spacing: .8px !important; }
+html.movel[data-entrada=toque] body #feed.feed { left: var(--hud-e); top: calc(var(--hud-t) + 96px) !important; transform: none; align-items: flex-start; gap: 2px !important; max-width: 48vw; }
+html.movel[data-entrada=toque] body #feed.feed div { font-size: 12px !important; line-height: 1.2; padding: 1px 7px !important; letter-spacing: .5px !important; border-left-width: 3px !important; box-shadow: none; }
+html.movel[data-entrada=toque] body #feed.feed div:nth-last-child(n+3) { display: none; }
+html.movel[data-entrada=toque] #hud #metas { position: absolute; left: 0; top: calc(100% + 4px); margin: 0; padding: 1px 7px; font-size: 10px; letter-spacing: .4px; white-space: nowrap; }
+html.movel[data-entrada=toque] #hud #metas span { font-size: 12px !important; }
+/* festa: só aparece quando tem algo aceso, recarregando ou empurrando o time */
+html.movel[data-entrada=toque] #gasFesta { bottom: var(--hud-b); }
+html.movel[data-entrada=toque] #gasFesta span.ok, html.movel[data-entrada=toque] #gasFesta .gas-linha:not(:has(.on, .rec, i)) { display: none; }
+
+/* botões no canto do polegar: ORDENS na quina, TROPAS do lado, FORMAÇÃO em cima */
+html.movel[data-entrada=toque] #acoesToque { right: var(--hud-d); bottom: var(--hud-b); width: 160px; height: 160px; }
+html.movel[data-entrada=toque] #acoesToque #bOrdens { width: 84px; height: 84px; right: 0; bottom: 0; }
+html.movel[data-entrada=toque] #acoesToque #tTropas { width: 62px; height: 62px; right: 92px; bottom: 0; }
+html.movel[data-entrada=toque] #acoesToque #tForma { width: 62px; height: 62px; right: 11px; bottom: 92px; }
+html.movel[data-entrada=toque] #acoesToque button .tile { width: 34px; height: 34px; }
+html.movel[data-entrada=toque] #acoesToque #bOrdens .tile { width: 48px; height: 48px; }
+html.movel[data-entrada=toque] #acoesToque button b { width: auto; height: auto; }
+html.movel[data-entrada=toque] #acoesToque button span:not(.tile) { font-size: 9px; letter-spacing: .5px; }
+html.movel[data-entrada=toque] #acoesToque #bOrdens span:not(.tile) { font-size: 11px; letter-spacing: 1.5px; }
+html.movel.canhoto[data-entrada=toque] #acoesToque { right: auto; left: var(--hud-e); }
+html.movel.canhoto[data-entrada=toque] #acoesToque #bOrdens { right: auto; left: 0; }
+html.movel.canhoto[data-entrada=toque] #acoesToque #tTropas { right: auto; left: 92px; }
+html.movel.canhoto[data-entrada=toque] #acoesToque #tForma { right: auto; left: 11px; }
+
+/* roda aberta: só a roda, os botões e a pausa; o resto volta quando fecha */
+html.movel.roda-on[data-entrada=toque] #hud > :is(#placar, #placarJogo, #fase, #banner, #feed, #gasFesta, #joy) { visibility: hidden; }
+html.movel.roda-on[data-entrada=toque] #metas { visibility: hidden; }
+@media (max-width: 720px) { html.movel.roda-on[data-entrada=toque] #acoesToque :is(#tTropas, #tForma) { visibility: hidden; } }
+/* no ficha.css essas duas caixas são display: contents; na fila elas precisam existir de verdade */
+html.movel[data-entrada=toque]:not(.hud-off):not(.cena-fim) #hud > :is(.col-esq, .quadro-radar) { display: block; }
+/* moral pequena: preenchimento liso, os 10 cortes sumiam nesse tamanho */
+html.movel[data-entrada=toque] #hud .pt-moral .moral { width: 84px; height: 13px; }
+html.movel[data-entrada=toque] #hud .pt-moral .trilha { inset: 3px 5px; -webkit-mask-image: none; mask-image: none; }
+/* celular pequeno: a faixa desce um pouco e as metas dão lugar pra ela enquanto aparece */
+@media (max-width: 720px) {
+  html.movel[data-entrada=toque] body #banner.banner { top: calc(var(--hud-t) + 58px) !important; }
+  html.movel[data-entrada=toque] body #feed.feed { top: calc(var(--hud-t) + 104px) !important; }
+  html.movel[data-entrada=toque] #hud:has(#banner.mostra) #metas { visibility: hidden; }
+  html.movel[data-entrada=toque] #hud .pt-moral .moral { width: 60px; }
+  html.movel[data-entrada=toque] #hud #fase[data-f=jogo] b { display: none; } /* Invasão de Sede com 4 rivais: fica o tempo e as faixas */
+}

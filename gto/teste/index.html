@@ -17,14 +17,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-aba-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icone-aba-16.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="style.css?v=20261230zl">
-<link rel="stylesheet" href="ficha.css?v=20261230zl">
+<link rel="stylesheet" href="style.css?v=20270101a">
+<link rel="stylesheet" href="ficha.css?v=20270101a">
 <link rel="stylesheet" href="logo_gto.css?v=20261230s">
 <link rel="stylesheet" href="ranking.css?v=20261230s">
 <link rel="stylesheet" href="login.css?v=20261230s">
-<link rel="stylesheet" href="anuncio.css?v=20261230zl">
-<link rel="stylesheet" href="loja.css?v=20261230zl">
-<link rel="stylesheet" href="menu.css?v=20261230zl">
+<link rel="stylesheet" href="anuncio.css?v=20270101a">
+<link rel="stylesheet" href="loja.css?v=20270101a">
+<link rel="stylesheet" href="menu.css?v=20270101a">
 <link rel="stylesheet" href="pontilhado.css?v=20261230s">
 <link rel="stylesheet" href="hud_cel.css?v=20261230s">
 </head>
@@ -382,9 +382,29 @@
 </section>
 
 <div id="versaoRodape" style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.85;pointer-events:none">versao</div><!-- GTO-fix: rodape de versao preenchido por src/versao.js (2026-12-23) -->
+<!-- GTO-fix: aviso pra navegador sem suporte (PS4 e antigos), em vez de travar no carregando (01/01). ES5 de proposito -->
+<script>
+(function(){
+  var ok=false;
+  try{
+    var gl=document.createElement('canvas').getContext('webgl2');
+    if(gl){new Function('var a;a||=1');ok=true;var l=gl.getExtension('WEBGL_lose_context');if(l)l.loseContext();}
+  }catch(e){ok=false;}
+  if(ok)return;
+  var c=document.querySelector('#abre .abre-carga'),s=document.querySelector('#abre .abre-som');
+  if(s)s.style.display='none';
+  if(!c)return;
+  var console4=/PlayStation|Nintendo|Xbox/i.test(navigator.userAgent);
+  c.innerHTML='<small>ESSE NAVEGADOR N\u00c3O RODA O GTO</small>'+
+    '<p style="font:700 16px/1.45 Archivo,Arial,sans-serif;color:#121212;margin:8px 0 0">'+
+    (console4?'O navegador do videogame n\u00e3o aguenta o 3D do jogo. Joga no celular ou no computador.':
+    'Falta suporte a 3D (WebGL 2). Atualiza o navegador, liga a acelera\u00e7\u00e3o de gr\u00e1ficos ou joga em outro aparelho.')+
+    '</p>';
+})();
+</script>
 <script src="texturas_dados.js?v=20261230s"></script>
 <script src="materiais_dados.js?v=20261230s"></script>
-<script src="dist/jogo.js?v=20261230zl"></script>
+<script src="dist/jogo.js?v=20270101a"></script>
 
 
 </body>
